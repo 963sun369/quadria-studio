@@ -353,9 +353,11 @@ dialog .btn{margin-top:16px}
     <h2>Il parle votre métier.</h2>
     <div class="tabs" role="tablist" aria-label="Métiers">
       <button role="tab" id="t-immo" aria-controls="p-immo" aria-selected="true">Agence immobilière</button>
-      <button role="tab" id="t-salon" aria-controls="p-salon" aria-selected="false" tabindex="-1">Salon & coiffure</button>
+      <button role="tab" id="t-salon" aria-controls="p-salon" aria-selected="false" tabindex="-1">Salon de coiffure & beauté</button>
       <button role="tab" id="t-garage" aria-controls="p-garage" aria-selected="false" tabindex="-1">Garage</button>
       <button role="tab" id="t-veto" aria-controls="p-veto" aria-selected="false" tabindex="-1">Clinique vétérinaire</button>
+      <button role="tab" id="t-fleur" aria-controls="p-fleur" aria-selected="false" tabindex="-1">Fleuriste</button>
+      <button role="tab" id="t-art" aria-controls="p-art" aria-selected="false" tabindex="-1">Artisan</button>
     </div>
 
     <div class="panel" role="tabpanel" id="p-immo" aria-labelledby="t-immo">
@@ -377,6 +379,16 @@ dialog .btn{margin-top:16px}
       <div><h3>Les urgences triées, l'accueil soulagé.</h3><p class="lead">L'assistant prend les rendez-vous courants et oriente immédiatement les vraies urgences vers votre ligne.</p>
         <ul><li>Rendez-vous vaccins et consultations</li><li>Rappels de vaccins automatiques <em class="soon">bientôt</em></li><li>Orientation des urgences vers l'équipe</li><li>Réponses aux questions pratiques</li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-veto" target="_blank" rel="noopener">Essayer la démo</a></div>
       <div class="quote"><div class="msg in">Hola, mi perro tiene que vacunarse, ¿tienen cita esta semana?<time>19:30</time></div><div class="msg out">¡Hola! Sí: jueves 11:00 o viernes 17:30. La vacuna anual son 65&nbsp;€.<time>19:30</time></div></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-fleur" aria-labelledby="t-fleur" hidden>
+      <div><h3>Les commandes arrivent, même les mains dans les fleurs.</h3><p class="lead">L'assistant prend la commande, le budget, la date et le mot pour la carte. Vous n'avez plus qu'à composer.</p>
+        <ul><li>Occasion, budget et date de livraison</li><li>Livraison ou retrait en boutique</li><li>Mot pour la carte noté directement</li><li>Demandes de devis pour mariages et événements</li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-fleuriste" target="_blank" rel="noopener">Essayer la démo</a></div>
+      <div class="quote"><div class="msg in">Bonjour, vous pouvez livrer un bouquet demain pour l'anniversaire de ma mère ?<time>20:47</time></div><div class="msg out">Bonjour ! Oui, livraison demain à Nice. Bouquet à 35, 55 ou 80 €, quel budget ? Et que voulez-vous écrire sur la carte ?<time>20:47</time></div></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-art" aria-labelledby="t-art" hidden>
+      <div><h3>Les urgences ne restent plus sur le répondeur.</h3><p class="lead">Plombier, électricien, chauffagiste : l'assistant trie l'urgence, note le quartier et vous transmet une demande claire.</p>
+        <ul><li>Type de panne et niveau d'urgence</li><li>Quartier et coordonnées du client</li><li>Prix du déplacement annoncé d'emblée</li><li>Demandes de devis pour les rénovations</li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-artisan" target="_blank" rel="noopener">Essayer la démo</a></div>
+      <div class="quote"><div class="msg in">Bonsoir, j'ai une fuite sous l'évier, vous pouvez passer demain ?<time>21:30</time></div><div class="msg out">Bonsoir ! Oui. Vous êtes dans quel quartier ? Le déplacement est à 39 €, offert si vous acceptez le devis.<time>21:30</time></div></div>
     </div>
   </div>
 </section>
@@ -537,7 +549,7 @@ const CONV={
     ['out','Wa 3alaykom salam ! Ah, 3andna ghedda 10h wla 16h. Brushing 150 dh.','23:47'],
     ['in','16h 3afak','23:48'],
     ['out','Mzyan, tsjjlti ghedda m3a 16h ✅ Ghadi nsiftlek tdkira sbah.','23:48']]},
-  en:{name:'Riviera Immobilier',av:'R',msgs:[
+  en:{name:'Riviera Real Estate',av:'R',msgs:[
     ['in','Hi, is the 2-bedroom near the port still available? Could I visit on Saturday?','23:47'],
     ['out','Hi! Yes, it\'s available at €1,450 a month. On Saturday I can offer 10:30 or 15:00.','23:47'],
     ['in','10:30 works','23:48'],
