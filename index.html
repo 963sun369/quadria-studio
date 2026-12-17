@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quadria Studio — L'assistant WhatsApp des commerces de proximité</title>
-<meta name="description" content="Quadria répond à vos clients sur WhatsApp, 24 h/24, en français, darija, anglais et espagnol. Devis, rendez-vous, acomptes. Installé en 48 h, sans engagement.">
+<meta name="description" content="Quadria répond à vos clients sur WhatsApp, 24 h/24, dans plus de 30 langues, darija compris. Devis, rendez-vous, acomptes. Installé en 48 h, sans engagement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -67,7 +67,8 @@ nav.scrolled{border-bottom-color:var(--line)}
 /* phone */
 .phone-col{display:flex;flex-direction:column;align-items:center;gap:18px}
 .langs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.langs button{font:600 14px var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink-2);cursor:pointer}
+.langs{max-width:400px}
+.langs button{font:600 13px var(--body);padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink-2);cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .phone{width:min(360px,100%);border-radius:44px;background:var(--ink);padding:12px;box-shadow:0 40px 80px -30px rgba(15,27,61,.55)}
 .screen{border-radius:34px;overflow:hidden;background:var(--wa-bg);height:560px;display:flex;flex-direction:column}
@@ -86,6 +87,7 @@ nav.scrolled{border-bottom-color:var(--line)}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.more-langs{font-size:13px;color:var(--ink-3);text-align:center;max-width:44ch;margin-top:-6px}
 .phone-cap{font-size:14px;color:var(--ink-3);text-align:center;max-width:34ch}
 
 /* loss calculator */
@@ -134,7 +136,8 @@ input[type=range]{width:100%;accent-color:var(--saffron);height:28px}
 .svc-tag.free{background:var(--saffron);color:var(--ink)}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:56px;align-items:stretch;max-width:860px}
+.demo-note{margin-top:24px;color:var(--ink-2)}
 .plan{background:var(--white);border:1.5px solid var(--line);border-radius:28px;padding:34px;display:flex;flex-direction:column}
 .plan.free{background:transparent;border-style:dashed;border-color:var(--ink-3)}
 .plan.pro{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -237,7 +240,7 @@ dialog .btn{margin-top:16px}
       <div class="hero-proof">
         <span>Installé en 48 h</span>
         <span>Sans engagement</span>
-        <span>Français, darija, anglais, espagnol</span>
+        <span>Plus de 30 langues, darija compris</span>
       </div>
     </div>
 
@@ -245,9 +248,18 @@ dialog .btn{margin-top:16px}
       <div class="langs" role="group" aria-label="Langue de la conversation">
         <button type="button" data-lang="fr" aria-pressed="true">Français</button>
         <button type="button" data-lang="da" aria-pressed="false">Darija</button>
+        <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
         <button type="button" data-lang="en" aria-pressed="false">English</button>
         <button type="button" data-lang="es" aria-pressed="false">Español</button>
+        <button type="button" data-lang="it" aria-pressed="false">Italiano</button>
+        <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+        <button type="button" data-lang="pt" aria-pressed="false">Português</button>
+        <button type="button" data-lang="tr" aria-pressed="false">Türkçe</button>
+        <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-lang="nl" aria-pressed="false">Nederlands</button>
       </div>
+      <p class="more-langs">Et aussi : polski, română, ελληνικά, svenska, українська, हिन्दी, 日本語, 한국어, Tiếng Việt, Bahasa Indonesia, čeština, et une dizaine d'autres.</p>
       <div class="phone" aria-live="polite">
         <div class="screen">
           <div class="wa-head">
@@ -257,7 +269,7 @@ dialog .btn{margin-top:16px}
           <div class="wa-body" id="wa-body"></div>
         </div>
       </div>
-      <p class="phone-cap">Exemple de conversation. Choisissez une langue pour la rejouer.</p>
+      <p class="phone-cap">Exemple de conversation. Choisissez une langue pour la rejouer : l'assistant en parle plus de 30.</p>
     </div>
   </div>
 </header>
@@ -298,7 +310,7 @@ dialog .btn{margin-top:16px}
 <section id="services">
   <div class="wrap">
     <h2>Tout ce qui fait venir vos clients.</h2>
-    <p class="lead" style="margin-top:20px">L'assistant WhatsApp est notre service principal. Autour de lui, on s'occupe aussi de votre image en ligne. Chaque service a une partie gratuite pour vous montrer ce qu'on peut faire.</p>
+    <p class="lead" style="margin-top:20px">L'assistant WhatsApp est notre service principal. Autour de lui, on s'occupe aussi de votre image en ligne. La démo est offerte, pour vous montrer ce que ça change.</p>
     <div class="tabs" role="tablist" aria-label="Services">
       <button role="tab" id="t-wa" aria-controls="p-wa" aria-selected="true">Assistant WhatsApp</button>
       <button role="tab" id="t-audit" aria-controls="p-audit" aria-selected="false" tabindex="-1">Audit digital</button>
@@ -308,8 +320,8 @@ dialog .btn{margin-top:16px}
 
     <div class="panel" role="tabpanel" id="p-wa" aria-labelledby="t-wa">
       <div><h3>Chaque message reçoit une réponse, à toute heure.</h3><p class="lead">L'assistant répond, donne vos prix, réserve et encaisse l'acompte. C'est le cœur de Quadria.</p>
-        <ul><li>Réponses en 4 langues, 24 h/24</li><li>Rendez-vous et acomptes</li><li>Résumé de chaque conversation</li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Démo sur vos vrais messages et calcul de vos pertes</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Abonnement à partir de 59&nbsp;€ par mois</span></div><a class="btn btn-primary" href="#tarifs">Voir les tarifs</a></div>
+        <ul><li>Plus de 30 langues, 24 h/24</li><li>Rendez-vous et acomptes</li><li>Résumé de chaque conversation</li></ul></div>
+      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Démo de 15 min sur vos vrais messages</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Abonnement à partir de 59&nbsp;€ par mois</span></div><a class="btn btn-primary" href="#tarifs">Voir les tarifs</a></div>
     </div>
     <div class="panel" role="tabpanel" id="p-audit" aria-labelledby="t-audit" hidden>
       <div><h3>Ce que voit un client quand il vous cherche.</h3><p class="lead">Fiche Google, site, avis, réseaux, vitesse de réponse : on passe tout au crible et on classe les problèmes par ce qu'ils vous coûtent.</p>
@@ -319,12 +331,12 @@ dialog .btn{margin-top:16px}
     <div class="panel" role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" hidden>
       <div><h3>Vos offres, vos prix, vos concurrents.</h3><p class="lead">On compare votre offre à celle des concurrents de votre quartier, et on vous dit quoi changer pour vendre plus.</p>
         <ul><li>Analyse de 5 concurrents proches</li><li>Positionnement et prix</li><li>Message et visuels</li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Comparaison avec votre concurrent le plus proche</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Audit complet et recommandations, 290&nbsp;€</span></div><a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Demander l'audit</a></div>
+      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Échange de 15 min sur votre situation</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Audit complet et recommandations, 290&nbsp;€</span></div><a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Demander l'audit</a></div>
     </div>
     <div class="panel" role="tabpanel" id="p-cm" aria-labelledby="t-cm" hidden>
       <div><h3>Vos réseaux tenus, sans y passer vos soirées.</h3><p class="lead">Instagram, Facebook, Google : on publie pour vous et on répond aux commentaires. Les messages privés passent par votre assistant.</p>
         <ul><li>Calendrier de publications</li><li>Photos et vidéos de votre activité</li><li>Bilan mensuel des résultats</li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>3 publications d'essai prêtes à poster</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>À partir de 390&nbsp;€ par mois</span></div><a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">En parler</a></div>
+      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Échange de 15 min sur vos réseaux</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>À partir de 390&nbsp;€ par mois</span></div><a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">En parler</a></div>
     </div>
   </div>
 </section>
@@ -364,26 +376,13 @@ dialog .btn{margin-top:16px}
 
 <section id="tarifs">
   <div class="wrap">
-    <h2>Commencez gratuitement. Payez quand ça rapporte.</h2>
-    <p class="lead" style="margin-top:20px">Faites votre audit et voyez l'assistant sur votre cas avant de dépenser un euro. Sans engagement, résiliable à tout moment.</p>
+    <h2>Des prix d'attaque. Sans engagement.</h2>
+    <p class="lead" style="margin-top:20px">Un abonnement qui coûte moins qu'un seul client perdu par mois. Vous arrêtez quand vous voulez.</p>
     <div class="billing" role="group" aria-label="Facturation">
       <button type="button" data-bill="m" aria-pressed="true">Mensuel</button>
       <button type="button" data-bill="y" aria-pressed="false">Annuel, 2 mois offerts</button>
     </div>
     <div class="plans">
-      <div class="plan free">
-        <div class="plan-name">Découverte</div>
-        <div class="plan-for">Pour voir si ça vaut le coup</div>
-        <div class="price">0&nbsp;€</div>
-        <div class="price-note">Pour toujours</div>
-        <ul>
-          <li>Score de votre présence en ligne sur 100</li>
-          <li>Vos 3 problèmes les plus urgents</li>
-          <li>Calcul de vos demandes perdues</li>
-          <li>Démo de 15 min sur vos vrais messages</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://audit-ia-quadria.vercel.app" target="_blank" rel="noopener">Faire mon audit gratuit</a>
-      </div>
       <div class="plan">
         <div class="plan-name">Starter</div>
         <div class="plan-for">Pour ne plus rater de message</div>
@@ -414,10 +413,7 @@ dialog .btn{margin-top:16px}
         <a class="btn btn-saffron" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Démarrer avec Pro</a>
       </div>
     </div>
-    <div class="launch">
-      <div><strong>Offre de lancement</strong> : le premier mois offert pour nos 10 premiers clients.</div>
-      <a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">En profiter</a>
-    </div>
+    <p class="demo-note">La démo de 15 minutes est offerte : vous voyez l'assistant fonctionner sur votre cas avant de vous décider.</p>
   </div>
 </section>
 
@@ -447,9 +443,9 @@ dialog .btn{margin-top:16px}
       <details><summary>Combien de temps prend la mise en place ?</summary><p>48 h pour un assistant qui répond et donne vos prix. 3 à 5 jours ouvrés si on ajoute la réservation et le paiement d'acompte.</p></details>
       <details><summary>Est-ce que je garde mon numéro WhatsApp ?</summary><p>Oui. L'assistant est branché sur votre numéro professionnel actuel. Vos clients ne voient aucune différence, sauf qu'on leur répond tout de suite.</p></details>
       <details><summary>Et si l'assistant ne sait pas répondre ?</summary><p>Il le dit au client, prend ses coordonnées et vous prévient aussitôt. Il n'invente pas de prix ni de disponibilités.</p></details>
-      <details><summary>Il parle vraiment darija ?</summary><p>Oui, en lettres latines comme on l'écrit sur WhatsApp, et il suit quand le client mélange darija et français. Il répond aussi en anglais et en espagnol.</p></details>
+      <details><summary>Quelles langues parle-t-il ?</summary><p>Plus de 30, dont le français, la darija, l'arabe, l'anglais, l'espagnol, l'italien, l'allemand, le portugais, le turc, le russe, le chinois, le néerlandais, le polonais, le roumain, le grec, le suédois, l'ukrainien, l'hindi, le japonais, le coréen, le vietnamien, l'indonésien et le tchèque. Il répond dans la langue du client et suit quand celui-ci mélange darija et français.</p></details>
       <details><summary>Je peux arrêter quand je veux ?</summary><p>Oui, l'abonnement est sans engagement. Vous arrêtez d'un message et on vous rend vos données.</p></details>
-      <details><summary>Qu'est-ce qui est vraiment gratuit ?</summary><p>Le score de votre audit et vos 3 problèmes prioritaires, le calculateur de pertes et la démo de 15 minutes. Le rapport complet, les audits marketing et le community management sont payants.</p></details>
+      <details><summary>Qu'est-ce qui est gratuit ?</summary><p>La démo de 15 minutes sur votre cas, le score de votre audit avec vos 3 problèmes prioritaires, et le calculateur de pertes. Tout le reste est payant, à prix d'attaque.</p></details>
     </div>
   </div>
 </section>
@@ -525,13 +521,53 @@ const CONV={
     ['in','Hola, mi perro tiene que vacunarse. ¿Tienen cita esta semana?','23:47'],
     ['out','¡Hola! Sí: jueves a las 11:00 o viernes a las 17:30. La vacuna anual cuesta 65\u00a0€.','23:47'],
     ['in','El viernes, por favor','23:48'],
-    ['out','Reservado el viernes a las 17:30 ✅ Le enviaremos un recordatorio el jueves.','23:48']]}
+    ['out','Reservado el viernes a las 17:30 ✅ Le enviaremos un recordatorio el jueves.','23:48']]},
+  ar:{name:'مطعم الياسمين',av:'ي',rtl:1,msgs:[
+    ['in','مساء الخير، هل عندكم طاولة لأربعة أشخاص الليلة؟','23:47'],
+    ['out','مساء النور! نعم، عندنا طاولة الساعة 20:30 أو 21:15.','23:47'],
+    ['in','20:30 من فضلك','23:48'],
+    ['out','تم الحجز الليلة الساعة 20:30 ✅ سنرسل لك تذكيرًا قبل ساعة.','23:48']]},
+  it:{name:'Salone Bella',av:'B',msgs:[
+    ['in','Ciao, avete posto domani per un taglio?','23:47'],
+    ['out','Ciao! Sì, domani alle 10:00 o alle 16:30. Il taglio costa 35\u00a0€.','23:47'],
+    ['in','Alle 16:30, grazie','23:48'],
+    ['out','Prenotato per domani alle 16:30 ✅ Ti mandiamo un promemoria in mattinata.','23:48']]},
+  de:{name:'Autowerkstatt Riviera',av:'A',msgs:[
+    ['in','Hallo, was kostet ein Ölwechsel für einen Golf 7?','23:47'],
+    ['out','Hallo! Ölwechsel mit Filter kostet 95\u00a0€. Passt Ihnen morgen um 9 oder um 14 Uhr?','23:47'],
+    ['in','14 Uhr bitte','23:48'],
+    ['out','Gebucht für morgen 14 Uhr ✅ Eine Anzahlung von 20\u00a0€ sichert den Termin:','23:48','Anzahlung bezahlen']]},
+  pt:{name:'Imobiliária Atlântico',av:'A',msgs:[
+    ['in','Olá, o T2 perto do porto ainda está disponível? Posso visitar no sábado?','23:47'],
+    ['out','Olá! Sim, está disponível por 1450\u00a0€ por mês. No sábado tenho 10h30 ou 15h.','23:47'],
+    ['in','10h30 está ótimo','23:48'],
+    ['out','Visita marcada para sábado às 10h30 ✅ Enviamos a morada na sexta-feira.','23:48']]},
+  tr:{name:'Kuaför Defne',av:'D',msgs:[
+    ['in','Merhaba, yarın fön için yeriniz var mı?','23:47'],
+    ['out','Merhaba! Evet, yarın 10:00 veya 16:00 uygun. Fön 25\u00a0€.','23:47'],
+    ['in','16:00 lütfen','23:48'],
+    ['out','Yarın 16:00 için randevunuz alındı ✅ Sabah size hatırlatma göndereceğiz.','23:48']]},
+  ru:{name:'Ветклиника «Солнце»',av:'С',msgs:[
+    ['in','Здравствуйте, можно записать собаку на прививку на этой неделе?','23:47'],
+    ['out','Здравствуйте! Да: четверг в 11:00 или пятница в 17:30. Ежегодная прививка стоит 65\u00a0€.','23:47'],
+    ['in','Пятница, пожалуйста','23:48'],
+    ['out','Записали вас на пятницу, 17:30 ✅ Напомним в четверг.','23:48']]},
+  zh:{name:'玫瑰花店',av:'玫',msgs:[
+    ['in','你好，明天可以送一束玫瑰花吗？','23:47'],
+    ['out','你好！可以，明天上午或下午送达。12枝玫瑰一束45欧元。','23:47'],
+    ['in','下午，谢谢','23:48'],
+    ['out','已为您预订明天下午送达 ✅ 请点击支付订金：','23:48','支付订金']]},
+  nl:{name:'Kapsalon Noor',av:'N',msgs:[
+    ['in','Hoi, hebben jullie morgen nog plek voor een knipbeurt?','23:47'],
+    ['out','Hoi! Ja, morgen om 10:00 of 16:30. Knippen kost 35\u00a0€.','23:47'],
+    ['in','16:30 graag','23:48'],
+    ['out','Geboekt voor morgen 16:30 ✅ Je krijgt \'s ochtends een herinnering.','23:48']]},
 };
 const body=document.getElementById('wa-body');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let run=0;
-function bubble(m){
-  const d=document.createElement('div');d.className='msg '+m[0];
+function bubble(m,rtl){
+  const d=document.createElement('div');d.className='msg '+m[0];if(rtl){d.dir='rtl';d.lang='ar'}
   d.textContent=m[1];
   if(m[3]){d.appendChild(document.createElement('br'));const p=document.createElement('span');p.className='pay';p.textContent=m[3];d.appendChild(p)}
   const t=document.createElement('time');t.textContent=m[2];d.appendChild(t);return d;
@@ -545,7 +581,7 @@ async function play(lang){
   for(const m of c.msgs){
     if(id!==run)return;
     if(m[0]==='out'&&!reduce){const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';body.appendChild(ty);await wait(1100);if(id!==run)return;ty.remove()}
-    body.appendChild(bubble(m));await wait(m[0]==='in'?900:1300);
+    body.appendChild(bubble(m,c.rtl));await wait(m[0]==='in'?900:1300);
   }
 }
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{
