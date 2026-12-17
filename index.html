@@ -125,6 +125,8 @@ input[type=range]{width:100%;accent-color:var(--saffron);height:28px}
 .panel h3{font-size:34px;margin-bottom:16px}
 .panel ul{list-style:none;margin-top:22px}
 .panel li{padding:12px 0;border-bottom:1px solid var(--paper-2);display:flex;gap:12px}
+.soon{font-style:normal;font-size:12px;font-weight:600;background:var(--paper-2);color:var(--ink-2);padding:2px 8px;border-radius:999px;margin-left:6px;white-space:nowrap}
+.demo-link{margin-top:22px}
 .panel li::before{content:"✓";color:var(--majorelle);font-weight:700}
 .quote{background:var(--wa-bg);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .quote .msg{animation:none;max-width:90%}
@@ -232,7 +234,7 @@ dialog .btn{margin-top:16px}
   <div class="wrap hero-grid">
     <div>
       <h1><span class="time">23 h 47.</span> Un client vous écrit. Quadria lui répond.</h1>
-      <p class="lead">Un assistant sur votre WhatsApp qui répond à chaque message, donne vos prix, réserve les rendez-vous et encaisse l'acompte. Pendant que vous travaillez, et même quand vous dormez.</p>
+      <p class="lead">Vos clients vous écrivent sur WhatsApp : ils reçoivent aussitôt le lien de votre assistant, qui donne vos prix et réserve le rendez-vous. Pendant que vous travaillez, et même quand vous dormez.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Réserver une démo gratuite</a>
         <a class="btn btn-ghost" href="#pertes">Calculer ce que je perds</a>
@@ -240,7 +242,7 @@ dialog .btn{margin-top:16px}
       <div class="hero-proof">
         <span>Installé en 48 h</span>
         <span>Sans engagement</span>
-        <span>Plus de 30 langues, darija compris</span>
+        <span>Votre numéro WhatsApp ne change pas</span>
       </div>
     </div>
 
@@ -269,7 +271,7 @@ dialog .btn{margin-top:16px}
           <div class="wa-body" id="wa-body"></div>
         </div>
       </div>
-      <p class="phone-cap">Exemple de conversation. Choisissez une langue pour la rejouer : l'assistant en parle plus de 30.</p>
+      <p class="phone-cap">Exemple de conversation avec l'option IA, qui répond dans plus de 30 langues. Choisissez-en une pour la rejouer.</p>
     </div>
   </div>
 </header>
@@ -319,8 +321,8 @@ dialog .btn{margin-top:16px}
     </div>
 
     <div class="panel" role="tabpanel" id="p-wa" aria-labelledby="t-wa">
-      <div><h3>Chaque message reçoit une réponse, à toute heure.</h3><p class="lead">L'assistant répond, donne vos prix, réserve et encaisse l'acompte. C'est le cœur de Quadria.</p>
-        <ul><li>Plus de 30 langues, 24 h/24</li><li>Rendez-vous et acomptes</li><li>Résumé de chaque conversation</li></ul></div>
+      <div><h3>Chaque message reçoit une réponse, à toute heure.</h3><p class="lead">L'assistant répond, donne vos prix et réserve le rendez-vous. C'est le cœur de Quadria.</p>
+        <ul><li>Réponse immédiate, 24 h/24</li><li>Vos prix et vos rendez-vous</li><li>Résumé de chaque conversation</li></ul></div>
       <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Démo de 15 min sur vos vrais messages</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Abonnement à partir de 59&nbsp;€ par mois</span></div><a class="btn btn-primary" href="#tarifs">Voir les tarifs</a></div>
     </div>
     <div class="panel" role="tabpanel" id="p-audit" aria-labelledby="t-audit" hidden>
@@ -353,22 +355,22 @@ dialog .btn{margin-top:16px}
 
     <div class="panel" role="tabpanel" id="p-immo" aria-labelledby="t-immo">
       <div><h3>Chaque acquéreur rappelé, chaque visite calée.</h3><p class="lead">Les demandes arrivent le soir et le week-end, quand l'agence est fermée. L'assistant qualifie le projet et propose un créneau de visite.</p>
-        <ul><li>Questions de qualification : budget, secteur, délai, financement</li><li>Créneaux de visite pris dans votre agenda</li><li>Fiche acquéreur envoyée à l'agent concerné</li><li>Relance automatique après la visite</li></ul></div>
+        <ul><li>Questions de qualification : budget, secteur, délai, financement</li><li>Proposition de créneaux de visite</li><li>Fiche acquéreur envoyée à l'agent concerné</li><li>Relance automatique après la visite <em class="soon">bientôt</em></li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-immo" target="_blank" rel="noopener">Essayer la démo</a></div>
       <div class="quote"><div class="msg in">Bonjour, le T3 rue de France est toujours dispo ? On peut visiter samedi ?<time>21:12</time></div><div class="msg out">Bonjour ! Oui, il est disponible, 1 450&nbsp;€ charges comprises. Samedi je peux vous proposer 10 h 30 ou 15 h. Vous cherchez pour quand ?<time>21:12</time></div><div class="msg in">10h30 parfait, pour janvier<time>21:13</time></div></div>
     </div>
     <div class="panel" role="tabpanel" id="p-salon" aria-labelledby="t-salon" hidden>
       <div><h3>Un agenda plein et moins de rendez-vous oubliés.</h3><p class="lead">Vos clientes réservent à toute heure. Un acompte bloque le créneau, et un rappel part la veille.</p>
-        <ul><li>Réservation selon les disponibilités de chaque coiffeuse</li><li>Acompte en ligne au moment de réserver</li><li>Rappel la veille sur WhatsApp</li><li>Demande d'avis Google après le passage</li></ul></div>
+        <ul><li>Choix de la prestation, de la coiffeuse et du créneau</li><li>Acompte en ligne au moment de réserver <em class="soon">bientôt</em></li><li>Rappel la veille sur WhatsApp <em class="soon">bientôt</em></li><li>Demande d'avis Google après le passage <em class="soon">bientôt</em></li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-salon" target="_blank" rel="noopener">Essayer la démo</a></div>
       <div class="quote"><div class="msg in">Salam, 3andkom blassa ghedda l brushing ?<time>22:40</time></div><div class="msg out">Wa 3alaykom salam ! Ah, ghedda 10h wla 16h. Brushing 150 dh.<time>22:40</time></div><div class="msg in">16h 3afak<time>22:41</time></div></div>
     </div>
     <div class="panel" role="tabpanel" id="p-garage" aria-labelledby="t-garage" hidden>
       <div><h3>Le devis part pendant que vous êtes sous la voiture.</h3><p class="lead">Les mains dans le moteur, vous ne pouvez pas répondre. L'assistant donne vos tarifs et propose un passage.</p>
-        <ul><li>Devis à partir de votre grille de prix</li><li>Prise de rendez-vous à l'atelier</li><li>Message quand le véhicule est prêt</li><li>Facture envoyée sur WhatsApp</li></ul></div>
+        <ul><li>Devis à partir de votre grille de prix</li><li>Prise de rendez-vous à l'atelier</li><li>Message quand le véhicule est prêt <em class="soon">bientôt</em></li><li>Facture envoyée sur WhatsApp <em class="soon">bientôt</em></li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-garage" target="_blank" rel="noopener">Essayer la démo</a></div>
       <div class="quote"><div class="msg in">Bonjour, vidange + plaquettes avant sur une Clio 4, c'est combien ?<time>12:05</time></div><div class="msg out">Bonjour ! Vidange avec filtre 89&nbsp;€, plaquettes avant 120&nbsp;€, pose comprise. Demain 9 h ou 14 h, ça vous va ?<time>12:05</time></div></div>
     </div>
     <div class="panel" role="tabpanel" id="p-veto" aria-labelledby="t-veto" hidden>
       <div><h3>Les urgences triées, l'accueil soulagé.</h3><p class="lead">L'assistant prend les rendez-vous courants et oriente immédiatement les vraies urgences vers votre ligne.</p>
-        <ul><li>Rendez-vous vaccins et consultations</li><li>Rappels de vaccins automatiques</li><li>Orientation des urgences vers l'équipe</li><li>Réponses aux questions pratiques</li></ul></div>
+        <ul><li>Rendez-vous vaccins et consultations</li><li>Rappels de vaccins automatiques <em class="soon">bientôt</em></li><li>Orientation des urgences vers l'équipe</li><li>Réponses aux questions pratiques</li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-veto" target="_blank" rel="noopener">Essayer la démo</a></div>
       <div class="quote"><div class="msg in">Hola, mi perro tiene que vacunarse, ¿tienen cita esta semana?<time>19:30</time></div><div class="msg out">¡Hola! Sí: jueves 11:00 o viernes 17:30. La vacuna anual son 65&nbsp;€.<time>19:30</time></div></div>
     </div>
   </div>
@@ -405,8 +407,8 @@ dialog .btn{margin-top:16px}
         <div class="price-note" data-m="" data-y="Facturé 1 428&nbsp;€ par an"></div>
         <ul>
           <li>Tout Starter, messages illimités</li>
-          <li>Acompte encaissé à la réservation</li>
-          <li>Relances et rappels automatiques</li>
+          <li>Acompte encaissé à la réservation <em class="soon">bientôt</em></li>
+          <li>Relances et rappels automatiques <em class="soon">bientôt</em></li>
           <li>Fichier clients complet</li>
           <li>Support prioritaire sur WhatsApp</li>
         </ul>
@@ -440,10 +442,10 @@ dialog .btn{margin-top:16px}
   <div class="wrap">
     <h2>Vos questions.</h2>
     <div class="faq-list">
-      <details><summary>Combien de temps prend la mise en place ?</summary><p>48 h pour un assistant qui répond et donne vos prix. 3 à 5 jours ouvrés si on ajoute la réservation et le paiement d'acompte.</p></details>
-      <details><summary>Est-ce que je garde mon numéro WhatsApp ?</summary><p>Oui. L'assistant est branché sur votre numéro professionnel actuel. Vos clients ne voient aucune différence, sauf qu'on leur répond tout de suite.</p></details>
+      <details><summary>Combien de temps prend la mise en place ?</summary><p>48 h pour un assistant qui répond, donne vos prix et prend les rendez-vous. Il est adapté à vos prestations et à vos tarifs.</p></details>
+      <details><summary>Est-ce que je garde mon numéro WhatsApp ?</summary><p>Oui, et votre application WhatsApp Business aussi. Un message automatique répond tout de suite à vos clients et les envoie vers votre assistant. Vous continuez à lire et à répondre comme avant.</p></details>
       <details><summary>Et si l'assistant ne sait pas répondre ?</summary><p>Il le dit au client, prend ses coordonnées et vous prévient aussitôt. Il n'invente pas de prix ni de disponibilités.</p></details>
-      <details><summary>Quelles langues parle-t-il ?</summary><p>Plus de 30, dont le français, la darija, l'arabe, l'anglais, l'espagnol, l'italien, l'allemand, le portugais, le turc, le russe, le chinois, le néerlandais, le polonais, le roumain, le grec, le suédois, l'ukrainien, l'hindi, le japonais, le coréen, le vietnamien, l'indonésien et le tchèque. Il répond dans la langue du client et suit quand celui-ci mélange darija et français.</p></details>
+      <details><summary>Quelles langues parle-t-il ?</summary><p>L'assistant standard répond en français. Avec l'option IA, il en parle plus de 30, dont le français, la darija, l'arabe, l'anglais, l'espagnol, l'italien, l'allemand, le portugais, le turc, le russe, le chinois, le néerlandais, le polonais, le roumain, le grec, le suédois, l'ukrainien, l'hindi, le japonais, le coréen, le vietnamien, l'indonésien et le tchèque. Il répond dans la langue du client et suit quand celui-ci mélange darija et français.</p></details>
       <details><summary>Je peux arrêter quand je veux ?</summary><p>Oui, l'abonnement est sans engagement. Vous arrêtez d'un message et on vous rend vos données.</p></details>
       <details><summary>Qu'est-ce qui est gratuit ?</summary><p>La démo de 15 minutes sur votre cas, le score de votre audit avec vos 3 problèmes prioritaires, et le calculateur de pertes. Tout le reste est payant, à prix d'attaque.</p></details>
     </div>
