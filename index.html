@@ -96,8 +96,8 @@ nav.scrolled{border-bottom-color:var(--line)}
 .calc .lead{color:#B9C2DA}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;align-items:start}
 .field{margin-bottom:30px}
-.field label{display:flex;justify-content:space-between;font-weight:500;margin-bottom:12px;color:#DCE2F0}
-.field output{font:700 18px var(--display);color:var(--saffron)}
+.field label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-weight:500;margin-bottom:12px;color:#DCE2F0}
+.field output{font:700 18px var(--display);color:var(--saffron);white-space:nowrap}
 input[type=range]{width:100%;accent-color:var(--saffron);height:28px}
 .result{background:#1A2850;border-radius:28px;padding:40px}
 .result-num{font:800 clamp(52px,7vw,84px)/1 var(--display);color:var(--saffron);letter-spacing:-.03em}
@@ -284,20 +284,20 @@ dialog .btn{margin-top:16px}
 <section class="calc" id="pertes">
   <div class="wrap">
     <h2>Combien vous coûtent les messages sans réponse ?</h2>
-    <p class="lead" style="margin-top:20px">Un client qui attend trop écrit au concurrent. Réglez les curseurs avec vos chiffres, c'est gratuit et rien n'est enregistré.</p>
+    <p class="lead" style="margin-top:20px">Un client qui attend trop va voir ailleurs. Répondez à 4 questions simples : on vous montre combien ça vous coûte chaque mois. Gratuit, rien n'est enregistré.</p>
     <div class="calc-grid">
       <form id="calc" onsubmit="return false">
-        <div class="field"><label for="c-msg">Messages reçus par semaine <output id="o-msg">40</output></label><input type="range" id="c-msg" min="5" max="300" step="5" value="40"></div>
-        <div class="field"><label for="c-miss">Part qui attend plus d'une heure <output id="o-miss">25 %</output></label><input type="range" id="c-miss" min="5" max="80" step="5" value="25"></div>
-        <div class="field"><label for="c-conv">Part de demandes qui deviennent clients <output id="o-conv">30 %</output></label><input type="range" id="c-conv" min="5" max="80" step="5" value="30"></div>
-        <div class="field"><label for="c-cart">Panier moyen <output id="o-cart">80&nbsp;€</output></label><input type="range" id="c-cart" min="20" max="2000" step="10" value="80"></div>
+        <div class="field"><label for="c-msg">Combien de messages recevez-vous par semaine ? <output id="o-msg">40 messages</output></label><input type="range" id="c-msg" min="5" max="300" step="5" value="40"></div>
+        <div class="field"><label for="c-miss">Sur 10 messages, combien attendent plus d'une heure votre réponse ? <output id="o-miss">3 sur 10</output></label><input type="range" id="c-miss" min="1" max="9" step="1" value="3"></div>
+        <div class="field"><label for="c-conv">Sur 10 personnes qui vous écrivent, combien finissent par réserver ? <output id="o-conv">3 sur 10</output></label><input type="range" id="c-conv" min="1" max="9" step="1" value="3"></div>
+        <div class="field"><label for="c-cart">Combien dépense un client en moyenne chez vous ? <output id="o-cart">80 €</output></label><input type="range" id="c-cart" min="20" max="2000" step="10" value="80"></div>
       </form>
       <div class="result">
         <div class="result-num" id="r-num">1 040&nbsp;€</div>
         <p>de chiffre d'affaires qui vous échappe chaque mois, à peu près.</p>
         <div class="compare" id="r-cmp">Quadria Pro coûte 79&nbsp;€ par mois.</div>
         <a class="btn btn-saffron" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Récupérer ces clients</a>
-        <p class="fine">Estimation : messages × 4,33 semaines × part en attente × part convertie × panier moyen. Ce n'est pas une promesse de résultat.</p>
+        <p class="fine">Le calcul : les messages du mois qui attendent trop × ceux qui auraient réservé × ce qu'ils dépensent. C'est une estimation, pas une promesse de résultat.</p>
       </div>
     </div>
   </div>
@@ -620,8 +620,8 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g,' ');
 function calc(){
   const msg=+$('c-msg').value, miss=+$('c-miss').value, conv=+$('c-conv').value, cart=+$('c-cart').value;
-  $('o-msg').textContent=msg; $('o-miss').textContent=miss+' %'; $('o-conv').textContent=conv+' %'; $('o-cart').textContent=fmt(cart)+' €';
-  const loss=msg*4.33*(miss/100)*(conv/100)*cart;
+  $('o-msg').textContent=msg+' messages'; $('o-miss').textContent=miss+' sur 10'; $('o-conv').textContent=conv+' sur 10'; $('o-cart').textContent=fmt(cart)+' €';
+  const loss=msg*4.33*(miss/10)*(conv/10)*cart;
   $('r-num').textContent=fmt(loss)+' €';
   $('r-cmp').textContent=loss>79
     ? 'Quadria Pro coûte 79\u00a0€ par mois, soit '+Math.max(1,Math.round(loss/79))+' fois moins que ce que vous perdez.'
