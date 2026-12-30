@@ -696,7 +696,7 @@ document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click'
   play(b.dataset.lang);
 }));
 play('fr');
-(async()=>{const order=['fr','da','en','es','ar','it'];let k=0;while(true){await new Promise(r=>setTimeout(r,10500));if(!autoCycle)break;k=(k+1)%order.length;const l=order[k];document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));const btn=document.querySelector('.langs button[data-lang="'+l+'"]');btn&&btn.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});play(l)}})();
+(async()=>{const order=['fr','da','en','es','ar','it'];let k=0;while(true){await new Promise(r=>setTimeout(r,10500));if(!autoCycle)break;k=(k+1)%order.length;const l=order[k];document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));const btn=document.querySelector('.langs button[data-lang="'+l+'"]');if(btn){const bar=btn.parentElement,x=btn.getBoundingClientRect(),y=bar.getBoundingClientRect();bar.scrollBy({left:x.left<y.left?x.left-y.left:x.right>y.right?x.right-y.right:0,behavior:'smooth'})}play(l)}})();
 
 // Loss calculator
 const $=id=>document.getElementById(id);
