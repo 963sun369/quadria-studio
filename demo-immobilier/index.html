@@ -107,7 +107,7 @@ body.top #open{display:none}
 <label>Surface en m²<input id="e-surf" type="number" inputmode="numeric" min="10" max="600"></label>
 <label class="wide">Ajuster la surface<input id="e-range" type="range" min="10" max="300"></label>
 <div class="wide ori"><div><b>L’orientation, pour montrer la bonne lumière</b><p style="font-size:15px">Tapez l’adresse, on lit la forme de l’immeuble dans les données publiques. Ou tournez la boussole.</p>
-<div class="ad"><label>Adresse du bien<input id="o-a" maxlength="90" autocomplete="street-address" placeholder="12 rue Bonaparte, Nice"></label><button type="button" class="go alt" id="o-b">Trouver</button></div><p id="o-m" role="status" style="font-size:15px;margin-top:8px"></p></div>
+<div class="ad"><label>Adresse du bien<input id="o-a" maxlength="90" autocomplete="street-address" placeholder="20 avenue Jean Médecin, Nice"></label><button type="button" class="go alt" id="o-b">Trouver</button></div><p id="o-m" role="status" style="font-size:15px;margin-top:8px"></p></div>
 <div class="bou"><svg id="o-s" viewBox="-60 -60 120 120" role="img" aria-label="Boussole du séjour"></svg><label class="sr-o">Orientation du séjour<input type="range" id="o-r" min="0" max="355" step="5" value="180"></label></div></div>
 </div>
 <div class="out"><p id="e-l">Fourchette estimée</p><output id="val" aria-live="polite"></output>
@@ -163,7 +163,7 @@ footer{background:var(--b);color:#fff;padding-bottom:110px!important}footer a{co
 <button class="go s-nav-vieux" id="open" aria-expanded="false" aria-controls="chat">Parlons de votre projet</button>
 <div id="chat" role="dialog" aria-label="Assistant de l'agence" hidden><header><h3>Assistant automatique</h3><button id="x" aria-label="Fermer">×</button></header><p id="cm" aria-live="polite"></p><div id="ch"></div>
 <form id="cf"><label>Votre nom<input id="c-name" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="c-tel" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go">Être rappelé</button></form></div>
-<script src="../demo-commun/wa.js?1"></script><script src="../demo-commun/site.js?1"></script>
+<script src="../demo-commun/wa.js?1"></script><script src="../demo-commun/site.js?2"></script>
 <script>SITE({nom:'data-t="name"',metier:'immo',vif:'var(--b)',survif:'#fff',fond:'var(--bg)',encre:'var(--ink)',rayon:'6px',cube:['#e08aa9','#a80f58','#4a0a29'],apres:'#panel',cacher:['nav'],go:['Vendre','vendre'],
 pages:{acheter:['Acheter',['#biens']],louer:['Louer',['#biens']],'faire-louer':['Faire louer',['#estimer']],vendre:['Vendre',['#estimer']],projet:['Nous parler',['#projet']],visite:['Visite 3D',['header.hero'],'hors'],recu:['Demandes reçues',['#recu'],'pro']},
 accueil:{photo:'https://images.unsplash.com/photo-1690776337418-f5816dc723a4?w=1800&h=1000&fit=crop&q=70&auto=format',pos:'60% 60%',titre:'Trouver, ou confier, au bord de la mer',texte:'Une petite agence de quartier. Dites-nous ce que vous voulez faire, on vous évite tout le reste.',boutons:[['Je cherche un bien','acheter'],['Je confie un bien','vendre']],
@@ -293,8 +293,8 @@ function boussole(){let h0=null,h1=null;for(let h=5;h<22;h+=.25){const s=sunInfo
 $('o-r').oninput=e=>{ori=+e.target.value;$('o-m').textContent=boussole()};$('o-m').textContent=boussole();
 $('o-a').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('o-b').click()}};
 $('o-b').onclick=async()=>{const q=$('o-a').value.trim();if(q.length<6){$('o-m').textContent='Indiquez le numéro, la rue et la ville.';return}$('o-m').textContent='Recherche…';
- try{const g=await(await fetch('https://data.geopf.fr/geocodage/search?limit=1&q='+encodeURIComponent(q))).json(),f=g.features&&g.features[0];if(!f)throw 1;const[x,y]=f.geometry.coordinates,k=Math.cos(y*Math.PI/180),d=.00035;
- const w=await(await fetch(`https://data.geopf.fr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&count=40&bbox=${y-d},${x-d/k},${y+d},${x+d/k},EPSG:4326`)).json();
+ try{const g=await(await fetch('https://data.geopf.fr/geocodage/search?limit=1&q='+encodeURIComponent(q))).json(),f=g.features&&g.features[0];if(!f)throw 1;if(f.properties.type!=='housenumber'){$('o-m').textContent=`Le numéro n’est pas dans la base publique pour ${f.properties.label}. Vérifiez-le, ou tournez la boussole.`;return}const[x,y]=f.geometry.coordinates,k=Math.cos(y*Math.PI/180),d=.00035;
+ const w=await(await fetch(`https://data.geopf.fr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDTOPO_V3:batiment&outputFormat=application/json&count=60&bbox=${x-d/k},${y-d},${x+d/k},${y+d},CRS:84`)).json();
  let best=null;for(const b of w.features||[]){const P=b.geometry.type==='Polygon'?[b.geometry.coordinates]:b.geometry.coordinates;for(const p of P){const a=p[0].map(c=>[(c[0]-x)*k,c[1]-y]);let cx=0,cy=0;a.forEach(c=>{cx+=c[0]/a.length;cy+=c[1]/a.length});const D=Math.hypot(cx,cy);if(!best||D<best.D)best={D,a,cx,cy}}}
  if(!best)throw 2;let L=0,an=0;for(let i=1;i<best.a.length;i++){const u=best.a[i-1],v=best.a[i],l=Math.hypot(v[0]-u[0],v[1]-u[1]),A=((Math.atan2(v[0]-u[0],v[1]-u[1])*180/Math.PI+90)%180+180)%180;if(l>L){L=l;an=A}}
  // des deux façades longues, on propose la plus ensoleillée

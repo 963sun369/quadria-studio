@@ -12,7 +12,7 @@ window.SITE = o => {
   tete.innerHTML = `<strong>${nom}</strong><button type="button" class="s-menu" aria-expanded="false">Menu</button><div class="s-l"><button type="button" data-va="accueil">Accueil</button>${men.filter(k => k !== o.go[1]).map(k => `<button type="button" data-va="${k}">${o.pages[k][0]}</button>`).join('')}<button type="button" class="s-go" data-va="${o.go[1]}">${o.go[0]}</button></div>`;
   const ac = document.createElement('section'); ac.className = 'ac'; const a = o.accueil;
   const garde = (a.garde || []).flatMap(s => [...document.querySelectorAll(s)]), aussi = (a.aussi || []).flatMap(s => [...document.querySelectorAll(s)]);
-  ac.innerHTML = `${garde.length ? '' : `<div class="ac-h" style="--p:url('${a.photo}');--pos:${a.pos || '50% 50%'}"><div><h1>${a.titre}</h1><p>${a.texte}</p><div class="ac-b">${a.boutons.map((b, i) => `<button type="button" class="s-go${i ? ' b' : ''}" data-va="${b[1]}">${b[0]}</button>`).join('')}</div></div></div>`}
+  ac.innerHTML = `${garde.length ? '' : `<div class="ac-h" style="--p:url('${a.photo}');--pos:${a.pos || '50% 50%'}"><div><h1>${a.titre.replace(/ (?=[?:!;])/g, '\u00a0')}</h1><p>${a.texte}</p><div class="ac-b">${a.boutons.map((b, i) => `<button type="button" class="s-go${i ? ' b' : ''}" data-va="${b[1]}">${b[0]}</button>`).join('')}</div></div></div>`}
 <dl class="ac-i">${a.infos.map(i => `<div><dt>${i[0]}</dt><dd>${i[1]}</dd></div>`).join('')}</dl>${a.plus || ''}
 <div class="ac-p"><h2>${a.sous}</h2><ul>${a.liste.map(l => `<li><button type="button" data-va="${l[2]}"><b>${l[0]}</b>${l[1]}</button></li>`).join('')}</ul></div>
 <p style="padding:0 max(5vw,16px) 34px;max-width:none"><small>Adresse, horaires et équipe d’exemple. ${a.credit || 'Photo d’illustration : Unsplash.'}</small></p>`;
