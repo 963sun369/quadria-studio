@@ -29,7 +29,7 @@ h1,h2,h3{font-stretch:118%;letter-spacing:-.02em}
 .coupes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 12px;margin-top:22px}#fam{margin-top:26px}#coupes .pill{border-color:var(--ink)}
 .coupes button{border:0;background:none;padding:0;text-align:left;display:grid;gap:6px;align-content:start}
 .coupes span{display:block;overflow:hidden;border-radius:6px;outline:0 solid var(--ink);transition:outline-width .15s}
-.coupes img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#cfc8b8;filter:grayscale(1) contrast(1.06);transition:scale .5s,filter .4s}.coupes button:hover img,.coupes [aria-pressed=true] img{filter:none}.coupes button:hover img{scale:1.04}
+.coupes img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#cfc8b8;filter:grayscale(1) contrast(1.06);transition:scale .5s,filter .4s}.coupes img.des{filter:none;object-position:top}.coupes button:hover img,.coupes [aria-pressed=true] img{filter:none}.coupes button:hover img{scale:1.04}
 .coupes b{font-size:18px;font-stretch:112%;line-height:1.15;margin-top:6px}.coupes [aria-pressed=true] span{outline:6px solid #b8893a}
 #resa{background:#141821;color:#f1eee8}#resa .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(30px,6vw,90px);align-items:start}
 #ch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px;font-size:20px}#ch strong{font-stretch:112%}#resa .pill small{opacity:.8;margin-left:7px;font-size:14px}#resa .note{margin-top:10px;font-size:15px;color:#c9c5bb}
@@ -54,7 +54,7 @@ h1,h2,h3{font-stretch:118%;letter-spacing:-.02em}
 <p id="cue">Faites défiler pour entrer<i></i></p>
 <div id="pret"><h1>Votre fauteuil est prêt</h1><div class="row"><a class="go" href="#resa">Réserver</a><a class="go cl" href="#coupes">Choisir ma coupe</a></div></div></div></div>
 <div id="page">
-<section class="band" id="coupes"><div class="in"><h2>Montrez-nous la coupe</h2><p class="lead">Touchez celle que vous voulez. Le barbier la voit avant votre arrivée.</p><div class="row" id="fam" role="group" aria-label="Familles de coupes"></div><div class="coupes" id="lc" role="group" aria-label="Coupes"></div><p style="margin-top:22px"><small>Photos d’exemple : Unsplash et MotionSites. Chaque salon y met ses propres réalisations.</small></p></div></section>
+<section class="band" id="coupes"><div class="in"><h2>Montrez-nous la coupe</h2><p class="lead">Touchez celle que vous voulez. Le barbier la voit avant votre arrivée.</p><div class="row" id="fam" role="group" aria-label="Familles de coupes"></div><div class="coupes" id="lc" role="group" aria-label="Coupes"></div><p style="margin-top:22px"><small>Photos d’exemple : Unsplash et MotionSites. Dessins : Quadria Studio. Chaque salon y met ses propres réalisations.</small></p></div></section>
 <section class="band" id="resa"><div class="in"><div><h2>Réservez votre place</h2><p class="lead">Ajoutez les soins que vous voulez, le ticket s’imprime à mesure. Vous payez sur place.</p>
 <div id="ch"></div><div class="row" id="opt" style="margin-top:12px"></div>
 <div id="soins"></div>
@@ -106,8 +106,9 @@ const D=28,K=25,L=40,
 C=[['ras','Coupe rase','Tondeuse, nuque fondue',K,30,0],['1582852629465-2dc90cbcc6d2','Crew cut','Court, un peu de dessus',K,30,0],['1746177517042-aebcf6a34e6f','Taper','Fondu léger aux tempes',D,40,0],['1797257113736-0b3aab93889b','Dégradé bas','Part juste au-dessus de l’oreille',D,40,0],['1628337868220-19208d39cbaf','Dégradé américain','Contours nets, barbe reliée',D,40,0],['1618049049816-43a00d5b0c3d','Dégradé haut','Côtés à blanc, volume dessus',D,40,0],['1568339434343-2a640a1a9946','Dégradé et motif','Traits dessinés au rasoir',35,50,0],['1673118306669-ba0aa4189636','French crop','Frange courte et droite',D,40,0],['1792636893217-4a317c0e4661','Crop texturé','Dessus décoiffé, côtés ras',D,40,0],
 ['gomine','Gominé arrière','Longueurs plaquées',K,30,1],['1441781748960-cde3a7202d3c','Raie sur le côté','Le classique, net',K,30,1],['1611420745411-ed8fee30b8fb','Raie rasée','Raie marquée au rasoir',D,40,1],['1587776535733-b4c80a99ef82','Quiff','Volume relevé devant',D,40,1],['1701851435849-70a9dd60b9a7','Banane','Haute, à la Elvis',D,45,1],['1629189784191-9afdcbcb0398','Undercut','Dessus long, côtés courts',D,40,1],
 ['mulet','Mulet moderne','Court devant, long derrière',D,45,2],['1562696676-727312caede0','Crête','Côtés rasés',D,45,2],['1741352423933-43ce171ea6ed','Rideaux années 90','Raie au milieu, mèches souples',D,40,2],['1660247539720-b713500f701a','Bro flow','Mi-long vers l’arrière',L,45,2],['1611695434398-4f4b330623e6','Carré homme','Longueur à la mâchoire',L,45,2],['1626362393027-d721d524ec44','Chignon','Long, attaché derrière',L,45,2],
-['boucle','Boucles sur le dessus','Côtés fondus',D,45,3],['1568927198336-e9ae04365910','Broccoli','Boucles épaisses, côtés ras',D,45,3],['1720467818294-b294350fc5fb','Waves 360','Vagues plaquées, contours nets',D,40,3],['1559925073-ffe31c1afaee','Afro courte','Ronde et nette',D,40,3],['1793486743299-0c4c6f7ca161','Afro ronde','Volume plein, forme sculptée',35,50,3],['1744636574936-9b3de5c85d0d','High top','Dessus carré, côtés à blanc',35,50,3],['1589911914849-118310a258d0','Vanilles courtes','Torsades à deux brins',60,90,3],['1796424489638-2c2a969e81bb','Nattes collées','Tressées au ras du crâne',60,90,3],['1703712975416-ae6076e68c3b','Locks courtes','Reprise des racines',60,90,3],['1768682282372-31b01eecd273','Locks longues','Reprise et entretien',70,120,3]];
-const FA=['Toutes','Courtes et dégradées','Classiques','Longues','Afro, boucles et tresses'];
+['boucle','Boucles sur le dessus','Côtés fondus',D,45,3],['1568927198336-e9ae04365910','Broccoli','Boucles épaisses, côtés ras',D,45,3],['1720467818294-b294350fc5fb','Waves 360','Vagues plaquées, contours nets',D,40,3],['1559925073-ffe31c1afaee','Afro courte','Ronde et nette',D,40,3],['1793486743299-0c4c6f7ca161','Afro ronde','Volume plein, forme sculptée',35,50,3],['1744636574936-9b3de5c85d0d','High top','Dessus carré, côtés à blanc',35,50,3],['1589911914849-118310a258d0','Vanilles courtes','Torsades à deux brins',60,90,3],['1796424489638-2c2a969e81bb','Nattes collées','Tressées au ras du crâne',60,90,3],['1703712975416-ae6076e68c3b','Locks courtes','Reprise des racines',60,90,3],['1768682282372-31b01eecd273','Locks longues','Reprise et entretien',70,120,3],
+['../catalogue-coupes/enfants/bol.svg','Bol doux, enfant','Frange arrondie',18,30,4],['../catalogue-coupes/enfants/degrade.svg','Petit dégradé, enfant','Court et facile',18,30,4],['../catalogue-coupes/enfants/brosse.svg','Petite brosse, enfant','Dessus relevé',18,30,4],['../catalogue-coupes/enfants/raie.svg','Raie de côté, enfant','Pour les grands jours',18,30,4],['../catalogue-coupes/enfants/boucles-taper.svg','Boucles et taper, enfant','Boucles dessus, côtés fondus',18,30,4],['../catalogue-coupes/enfants/mi-long.svg','Mi-long, enfant','Raie au milieu',18,30,4],['../catalogue-coupes/enfants/crete.svg','Petite crête, enfant','Avec un peu de gel',18,30,4],['../catalogue-coupes/enfants/afro.svg','Afro courte, enfant','Ronde et nette',18,30,4],['../catalogue-coupes/enfants/nattes.svg','Nattes collées, enfant','Tressées au ras',45,60,4]];
+const FA=['Toutes','Courtes et dégradées','Classiques','Longues','Afro, boucles et tresses','Enfants'];
 // prestations : [groupe, note, [nom, prix (0 = sur devis), minutes]…]
 const SO=[['Barbe et rasage','',['Taille et contours',15,20],['Taille et serviette chaude',20,25],['Rasage à l’ancienne',25,25],['Crâne à la lame',25,25]],
 ['Épilation du visage','Trois zones ou plus : le prix baisse tout seul sur le ticket.',['Oreilles',8,5],['Nez',8,5],['Sourcils',8,10],['Pommettes',8,5],['Nuque',8,5]],
@@ -115,7 +116,7 @@ const SO=[['Barbe et rasage','',['Taille et contours',15,20],['Taille et serviet
 ['Soins du visage','',['Masque noir',25,20],['Gommage et hydratation',30,25],['Soin complet à la vapeur',40,35]],
 ['Cheveux','',['Shampoing et massage',5,10],['Soin à la kératine',8,10],['Défrisage',30,30],['Permanente boucles',0,75]]];
 const SV=SO.flatMap((g,k)=>g.slice(2).map(a=>[...a,k]));
-const src=(k,w)=>/\d/.test(k)?`https://images.unsplash.com/photo-${k}?w=${w}&h=${w*1.25}&fit=crop&crop=faces&q=68&auto=format`:k+'.webp';
+const src=(k,w)=>k.endsWith('.svg')?k:/\d/.test(k)?`https://images.unsplash.com/photo-${k}?w=${w}&h=${w*1.25}&fit=crop&crop=faces&q=68&auto=format`:k+'.webp';
 const d0=new Date(),J=[1,2,3,4,5].map(i=>new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i)).filter(d=>d.getDay()&&!(d.getDate()===1&&d.getMonth()===0)).map(d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})),HR=['10 h','11 h 30','14 h','16 h 30','18 h'];
 let c=0,pl=new Set,j=0,hr=0,fa=0,enf=false; // c : -1 sans coupe, -2 photo envoyée par le client
 const pil=(id,l,on)=>$(id).innerHTML=l.map((t,i)=>`<button type="button" class="pill" data-i="${i}" aria-pressed="${on(i)}">${t}</button>`).join('');
@@ -123,17 +124,17 @@ const val=n=>Q.dh()?Math.round(n*5/10)*10:n,fr=n=>n.toLocaleString('fr-FR')+(Q.d
 const nc=()=>c===-1?'Sans coupe':c===-2?'Autre coupe, photo à envoyer':C[c][1];
 // lignes du ticket, avec les remises de formule calculées toutes seules
 function lignes(){const o=[];let m=0;
- if(c!==-1){const b=c<0?28:C[c][3];o.push([nc()+(enf?', enfant':''),val(enf?18:b)]);m+=enf?30:c<0?40:C[c][4]}
+ if(c!==-1){const g=c>=0&&C[c][5]===4,b=c<0?28:C[c][3];o.push([nc()+(enf&&!g?', enfant':''),val(enf&&!g?18:b)]);m+=enf&&!g?30:c<0?40:C[c][4]}
  const P=[...pl].sort((a,b)=>a-b);for(const i of P){o.push([SV[i][0],SV[i][1]?val(SV[i][1]):null]);m+=SV[i][2]}
- if(c!==-1&&!enf&&P.some(i=>SV[i][3]===0))o.push(['Formule coupe et barbe',-val(6),1]);
+ if(c!==-1&&!enf&&!(c>=0&&C[c][5]===4)&&P.some(i=>SV[i][3]===0))o.push(['Formule coupe et barbe',-val(6),1]);
  const z=P.filter(i=>SV[i][3]===1).length;if(z>2)o.push([`Formule ${z} zones`,-val(z*2-2),1]);
  return{o,m,t:o.reduce((s,l)=>s+(l[1]||0),0),d:o.some(l=>l[1]===null)}}
 const tot=()=>{const{t,d}=lignes();return d?(t?fr(t)+' + devis':'Sur devis'):fr(t)};
-function galerie(){pil('fam',FA,i=>i===fa);$('lc').innerHTML=C.map((a,i)=>fa&&a[5]!==fa-1?'':`<button type="button" data-i="${i}" aria-pressed="${i===c}"><span><img src="${src(a[0],360)}" alt="Exemple : ${a[1]}" width="360" height="450" loading="lazy"></span><b>${a[1]}</b>${a[2]}<br>${Q.money(a[3])}, ${du(a[4])}</button>`).join('')}
+function galerie(){pil('fam',FA,i=>i===fa);$('lc').innerHTML=C.map((a,i)=>fa&&a[5]!==fa-1?'':`<button type="button" data-i="${i}" aria-pressed="${i===c}"><span><img src="${src(a[0],360)}" alt="Exemple : ${a[1]}"${a[5]===4?' class="des"':''} width="360" height="450" loading="lazy"></span><b>${a[1]}</b>${a[2]}<br>${Q.money(a[3])}, ${du(a[4])}</button>`).join('')}
 function ui(imp){
  document.querySelectorAll('#lc [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===c));
  $('ch').innerHTML=`<span>Coupe : <strong>${nc()}</strong></span><a class="pill" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center" href="#coupes">Changer</a>`;
- pil('opt',['Une autre, j’envoie ma photo','Sans coupe','Pour un enfant de moins de 12 ans'],i=>i===0?c===-2:i===1?c===-1:enf);
+ pil('opt',['Une autre, j’envoie ma photo','Sans coupe','Pour un enfant de moins de 12 ans'],i=>i===0?c===-2:i===1?c===-1:enf||(c>=0&&C[c][5]===4));
  let n=0;$('soins').innerHTML=SO.map(g=>`<fieldset><legend>${g[0]}</legend><div class="row">${g.slice(2).map(a=>{const i=n++;return`<button type="button" class="pill" data-i="${i}" aria-pressed="${pl.has(i)}">${a[0]}<small>${a[1]?Q.money(a[1]):'sur devis'}</small></button>`}).join('')}</div>${g[1]?`<p class="note">${g[1]}</p>`:''}</fieldset>`).join('');
  pil('jours',J,i=>i===j);pil('heures',HR,i=>i===hr);
  const{o,m}=lignes(),nom=document.querySelector('[data-nom]').textContent;
@@ -141,7 +142,7 @@ function ui(imp){
  if(imp&&!Q.calm){$('tk').classList.remove('imp');void $('tk').offsetWidth;$('tk').classList.add('imp')}}
 const clic=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;fn(+b.dataset.i);$('fait').textContent='';ui(1);const n=$(id).querySelector(`[data-i="${b.dataset.i}"]`);n&&n.focus({preventScroll:true})};
 clic('lc',i=>c=i);clic('jours',i=>j=i);clic('heures',i=>hr=i);clic('fam',i=>{fa=i;galerie()});
-clic('opt',i=>{if(i===2){enf=!enf;if(enf&&c===-1)c=-2}else{const v=i?-1:-2;c=c===v?0:v;if(c===-1)enf=false}});
+clic('opt',i=>{if(i===2){if(c>=0&&C[c][5]===4){c=0;enf=false;return}enf=!enf;if(enf&&c===-1)c=-2}else{const v=i?-1:-2;c=c===v?0:v;if(c===-1)enf=false}});
 clic('soins',i=>{const on=!pl.has(i);if(on&&SV[i][3]===0&&i<3)[0,1,2].forEach(k=>pl.delete(k));on?pl.add(i):pl.delete(i)});
 $('f').onsubmit=e=>{e.preventDefault();const{o,m}=lignes();if(!o.length){$('fait').textContent='Choisissez une coupe ou un soin d’abord.';return}
  Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`${o.filter(l=>!l[2]).map((l,i)=>i?l[0].toLowerCase():l[0]).join(' + ')}. ${J[j]}, ${HR[hr]}. Environ ${du(m)}. Total ${tot()}`);e.target.reset();$('fait').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit le salon</a>'};
