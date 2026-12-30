@@ -4,7 +4,7 @@
 <title>Démo immobilier Quadria</title>
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Quadria Studio"><meta property="og:url" content="https://quadria.studio/demo-immobilier/">
-<meta property="og:title" content="Visitez cet appartement en 3D"><meta property="og:description" content="Changez l’heure, faites le tour des pièces, estimez votre bien. Démonstration Quadria Studio.">
+<meta property="og:title" content="Une agence où l’on trouve, et où l’on confie"><meta property="og:description" content="Acheter, louer, vendre, faire louer : à chacun son parcours, avec visite 3D et estimation. Démonstration Quadria Studio.">
 <meta property="og:image" content="https://quadria.studio/demo-immobilier/apercu.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="Site de démonstration pour agence immobilière, par Quadria Studio. On visite un appartement niçois en 3D, pièce par pièce ou en visite guidée, et un curseur change l'heure : le soleil se déplace dans les pièces. Il contient aussi un plan, une estimation en ligne, des biens filtrables, un assistant de contact et la liste des demandes reçues. Aussi : visite virtuelle, modèle de site immobilier.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Manrope:wght@700;800&display=swap">
@@ -25,7 +25,7 @@ label[hidden]{display:none!important}label{display:grid;gap:5px;font-weight:600;
 :focus-visible{outline:3px solid var(--bt);outline-offset:3px}
 svg{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="../demo-commun/site.css?1"></head><body>
 <style>
 .demo{background:#21131c;color:#fff;padding:0 max(5vw,16px)}
 .demo summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:15px}
@@ -70,17 +70,17 @@ body.top #open{display:none}
 <nav><strong data-t="name">Maison Vérane</strong><a href="#projet">Votre projet</a><a href="#biens">Les biens</a><a href="#agence">L'agence</a><a class="go" href="#estimer">Estimer mon bien</a></nav>
 <header class="hero"><div class="see">
 <div class="view"><canvas id="v3" tabindex="0" role="img" aria-label="Visite en 3D de l'appartement. Flèches du clavier pour regarder autour."></canvas></div>
-<div class="tl"><h1>Entrez, faites le tour, changez l'heure</h1><p>Un appartement bourgeois niçois recréé en 3D. Faites glisser l'image pour regarder autour de vous.</p></div>
+<div class="tl"><h1>L’appartement traversant, comme si vous y étiez</h1><p>Un appartement bourgeois niçois recréé en 3D. Faites glisser l'image pour regarder autour de vous.</p></div>
 <p id="ld" role="status">Ouverture de l'appartement…</p>
 <div class="pw"><div class="plan" id="plan"></div></div>
 <div class="dock"><div class="rooms" id="rooms" role="group" aria-label="Pièces"></div>
 <div class="hour"><label for="hr">Heure de la visite</label><output id="ho" for="hr"></output><input id="hr" type="range" min="6.5" max="23" step="0.05" value="17"><small id="sol"></small></div>
 <button class="pl" id="play">Visite guidée</button></div></div>
-<div class="sub"><p id="lead"></p><button class="go" data-ask="visit">Visiter pour de vrai</button></div></header>
+<div class="sub"><p><span id="lead"></span><br><small>Pour un vrai bien, l’agence donne le plan, les photos et l’orientation : la visite se construit à partir de là.</small></p><button class="go" data-ask="visit">Visiter pour de vrai</button></div></header>
 <style>
 .est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);margin-top:28px;align-items:start}
 .fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.wide{grid-column:1/-1}input[type=range]{padding:0;border:0;accent-color:var(--bt);background:none}
+.wide{grid-column:1/-1}.ori{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px;align-items:center;border-top:1.5px solid var(--line);padding-top:18px}.ad{display:flex;gap:10px;align-items:end;margin-top:12px}.ad label{flex:1}.bou svg{width:100%}.bou{text-align:center}.sr-o{font-size:14px}@media(max-width:560px){.ori{grid-template-columns:minmax(0,1fr)}.bou{max-width:210px;margin:auto}}input[type=range]{padding:0;border:0;accent-color:var(--bt);background:none}
 .out{background:var(--soft);border-radius:10px;padding:clamp(20px,3vw,34px);display:grid;gap:16px}
 .out output{font:800 clamp(26px,3.2vw,38px)/1.1 Manrope,Figtree,sans-serif;color:var(--bt)}
 .out form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end}
@@ -94,7 +94,7 @@ body.top #open{display:none}
 <section class="band" id="projet" style="padding-bottom:0"><div class="in"><h2>Quel est votre projet ?</h2><p style="margin-top:10px">Acheter, louer, vendre ou céder en viager : les questions changent selon votre réponse, et le bon interlocuteur vous rappelle.</p>
 <div class="pj" id="pj" role="group" aria-label="Votre projet"></div><div class="pq" id="pq" hidden><div id="pqs" style="display:grid;gap:18px"></div>
 <form id="pf"><label>Votre nom<input id="p-n" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="p-t" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go">Être rappelé</button></form></div><p id="pd" role="status" style="margin-top:14px"></p></div></section>
-<section class="band" id="estimer"><div class="in"><h2>Combien vaut votre bien ?</h2>
+<section class="band" id="estimer"><div class="in"><h2 id="et0">Combien vaut votre bien ?</h2>
 <p style="margin-top:10px">Votre code postal, quelques critères, et une fourchette immédiate. Un agent l'affine ensuite sur place.</p>
 <div class="est"><div class="fm">
 <label>Type de bien<select id="e-type"><option value="1">Appartement</option><option value="1.12">Maison ou villa</option></select></label>
@@ -106,21 +106,28 @@ body.top #open{display:none}
 <label>Stationnement<select id="e-pk"><option value="1">Aucun</option><option value="1.03">Place de parking</option><option value="1.05">Garage fermé</option></select></label>
 <label>Surface en m²<input id="e-surf" type="number" inputmode="numeric" min="10" max="600"></label>
 <label class="wide">Ajuster la surface<input id="e-range" type="range" min="10" max="300"></label>
+<div class="wide ori"><div><b>L’orientation, pour montrer la bonne lumière</b><p style="font-size:15px">Tapez l’adresse, on lit la forme de l’immeuble dans les données publiques. Ou tournez la boussole.</p>
+<div class="ad"><label>Adresse du bien<input id="o-a" maxlength="90" autocomplete="street-address" placeholder="12 rue Bonaparte, Nice"></label><button type="button" class="go alt" id="o-b">Trouver</button></div><p id="o-m" role="status" style="font-size:15px;margin-top:8px"></p></div>
+<div class="bou"><svg id="o-s" viewBox="-60 -60 120 120" role="img" aria-label="Boussole du séjour"></svg><label class="sr-o">Orientation du séjour<input type="range" id="o-r" min="0" max="355" step="5" value="180"></label></div></div>
 </div>
-<div class="out"><p>Fourchette estimée</p><output id="val" aria-live="polite"></output>
-<form id="f"><label>Votre nom<input id="f-name" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="f-tel" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go">Affiner avec un agent</button></form>
+<div class="out"><p id="e-l">Fourchette estimée</p><output id="val" aria-live="polite"></output>
+<form id="f"><label>Votre nom<input id="f-name" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="f-tel" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go" id="e-go">Affiner avec un agent</button></form>
 <p id="done" role="status"></p>
 <p><small>Calcul d'exemple, avec des prix au m² approximatifs et non officiels. Chaque agence y met ses propres références.</small></p></div>
 </div></div></section>
 <style>
-.homes{background:var(--b);color:#fff}.homes article{color:var(--ink)}.homes .fil button{color:var(--ink)}.homes .fil [aria-pressed=true]{background:#21131c;color:#fff;border-color:#fff}
+.crit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 50px;align-items:end;margin:0 0 18px}.cr-l{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.cr-l output{font:800 26px/1 Manrope,Figtree,sans-serif}.crit input{height:44px;accent-color:#fff}
+.alerte{background:var(--card);color:var(--ink);border-radius:10px;padding:clamp(20px,3vw,34px);margin-top:24px;display:grid;gap:10px}.alerte>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;align-items:end}
+@media(max-width:760px){.crit{grid-template-columns:minmax(0,1fr)}}.homes{background:var(--b);color:#fff}.homes article{color:var(--ink)}.homes .fil button{color:var(--ink)}.homes .fil [aria-pressed=true]{background:#21131c;color:#fff;border-color:#fff}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.fil button{min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:0 16px}.fil [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}#list article:nth-child(6n+1),#list article:nth-child(6n+5){grid-column:span 2}
 #list article{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .ph{position:relative}.ph img{display:block;width:100%;height:290px;object-fit:cover}#list .ph b{position:absolute;left:16px;bottom:16px;background:#21131c;color:#fff;font-size:15px;padding:5px 12px;border-radius:4px}@media(max-width:980px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}#list article:nth-child(n){grid-column:auto}}@media(max-width:600px){#list{grid-template-columns:minmax(0,1fr)}.ph img{height:230px}}.bd{padding:18px;display:grid;gap:8px;flex:1;align-content:start}.bd b{font-size:19px;color:var(--bt)}
 .bd button{justify-self:start;margin-top:6px}
 </style>
-<section class="band homes" id="biens"><div class="in"><h2>Des lieux qui se racontent</h2><p style="margin-top:10px">Chaque bien a son histoire. Certains se vendent, d’autres se louent ou se cèdent en viager. Deux ne se montrent que sur demande.</p><div class="fil" id="fil"></div><div id="list"></div>
+<section class="band homes" id="biens"><div class="in"><h2 id="bt">Que cherchez-vous ?</h2><p style="margin-top:10px">Dites d’abord votre budget. On ne vous montre que ce qui tient dedans.</p><div class="fil" id="fil"></div>
+<div class="crit"><label><span class="cr-l"><span>Budget maximum</span><output id="b-o" for="b-r"></output></span><input type="range" id="b-r"></label><div><b>Pièces, au moins</b><div class="fil" id="b-p" style="margin:8px 0 0"></div></div></div><p id="b-n" role="status" style="margin:0 0 20px;font-weight:600"></p><div id="list"></div>
+<form id="al" class="alerte"><h3>Rien ne va encore ? On vous prévient</h3><p>Laissez votre recherche : dès qu’un bien correspond, l’agence vous écrit.</p><div><label>Votre nom<input id="al-n" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="al-t" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go">Me prévenir</button></div><p id="ald" role="status"></p></form>
 <p style="margin-top:20px"><small>Biens et prix fictifs. Le premier est un modèle 3D, les autres des photos d’illustration : Vita Vilcina, Keren Fedida, Alexey Aladashvili, Nabih El Boustani, sur Unsplash.</small></p></div></section>
 <style>
 .team{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
@@ -153,10 +160,16 @@ footer{background:var(--b);color:#fff;padding-bottom:110px!important}footer a{co
 #ch{display:grid;gap:8px}#ch button{min-height:46px;text-align:left;border:1.5px solid var(--line);border-radius:6px;background:none;padding:8px 14px}
 #cf{display:grid;gap:10px}#cf[hidden]{display:none}
 </style>
-<button class="go" id="open" aria-expanded="false" aria-controls="chat">Parlons de votre projet</button>
+<button class="go s-nav-vieux" id="open" aria-expanded="false" aria-controls="chat">Parlons de votre projet</button>
 <div id="chat" role="dialog" aria-label="Assistant de l'agence" hidden><header><h3>Assistant automatique</h3><button id="x" aria-label="Fermer">×</button></header><p id="cm" aria-live="polite"></p><div id="ch"></div>
 <form id="cf"><label>Votre nom<input id="c-name" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="c-tel" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go">Être rappelé</button></form></div>
-<script src="../demo-commun/wa.js?1"></script>
+<script src="../demo-commun/wa.js?1"></script><script src="../demo-commun/site.js?1"></script>
+<script>SITE({nom:'data-t="name"',metier:'immo',vif:'var(--b)',survif:'#fff',fond:'var(--bg)',encre:'var(--ink)',rayon:'6px',cube:['#e08aa9','#a80f58','#4a0a29'],apres:'#panel',cacher:['nav'],go:['Vendre','vendre'],
+pages:{acheter:['Acheter',['#biens']],louer:['Louer',['#biens']],'faire-louer':['Faire louer',['#estimer']],vendre:['Vendre',['#estimer']],projet:['Nous parler',['#projet']],visite:['Visite 3D',['header.hero'],'hors'],recu:['Demandes reçues',['#recu'],'pro']},
+accueil:{photo:'https://images.unsplash.com/photo-1690776337418-f5816dc723a4?w=1800&h=1000&fit=crop&q=70&auto=format',pos:'60% 60%',titre:'Trouver, ou confier, au bord de la mer',texte:'Une petite agence de quartier. Dites-nous ce que vous voulez faire, on vous évite tout le reste.',boutons:[['Je cherche un bien','acheter'],['Je confie un bien','vendre']],
+infos:[['Agence','8 quai des Deux-Emmanuel, <span data-t="city"></span>'],['Ouvert','Du lundi au samedi, 9 h à 18 h 30'],['Le soir et le week-end','Le site répond et prend vos demandes']],
+sous:'Quatre portes, une seule question à la fois',liste:[['Acheter','Votre budget d’abord, puis seulement ce qui tient dedans.','acheter'],['Louer','Vide, meublé, et le loyer maximum que vous fixez.','louer'],['Vendre','Une fourchette tout de suite, un agent sur place ensuite.','vendre'],['Faire louer','Le loyer possible, et qui s’occupe de quoi.','faire-louer']],aussi:['#agence'],credit:'Photo du port de Nice : Unsplash.'},
+guide:[['visite','Un appartement se visite en 3D. Le soleil bouge avec l’heure.'],['vendre','Tapez une adresse : on trouve l’orientation de l’immeuble tout seul.'],['acheter','Fixez un budget, les biens se trient tout seuls.'],['recu','Voici ce que l’agence reçoit quand quelqu’un remplit un formulaire.']],vue:k=>window.IMMO&&IMMO(k)})</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -178,7 +191,7 @@ const DEP='Ain,Aisne,Allier,Alpes-de-Haute-Provence,Hautes-Alpes,Alpes-Maritimes
 const PM={75:9400,92:6600,94:5000,93:3900,78:4400,91:3200,95:3100,77:3100,6:5200,74:4800,73:3900,69:4000,13:3700,83:4300,33:4000,34:3300,31:3300,44:3500,35:3400,64:3400,67:3200,38:2700,17:3500,56:3200,85:3000,59:2700,20:3600,84:2700,40:3000};
 const ASK={est:['Faire estimer mon bien','Demande d’estimation'],visit:['Visiter un bien','Demande de visite'],conf:['Voir les biens confidentiels','Accès aux biens confidentiels'],hum:['Parler à quelqu’un','Souhaite être rappelé']};
 const KEY='quadria-immo-v1',base=()=>({name:'Maison Vérane',preset:'nice',city:'Nice',col:0});
-const fresh=()=>({c:base(),h:17,e:{type:'1',q:0,etat:'1',surf:75,cp:'06300',pc:2,et:'1',ex:'1',pk:'1'},f:-1,leads:[['09:12','Nadia B., 06 55 55 01 55','Demande de visite, La villa sous la vigne',0],['08:40','Paul R., 06 55 55 01 32','Demande d’estimation, appartement de 68 m²',0]]});
+const fresh=()=>({c:base(),h:17,e:{type:'1',q:0,etat:'1',surf:75,cp:'06300',pc:2,et:'1',ex:'1',pk:'1'},f:0,leads:[['09:12','Nadia B., 06 55 55 01 55','Demande de visite, La villa sous la vigne',0],['08:40','Paul R., 06 55 55 01 32','Demande d’estimation, appartement de 68 m²',0]]});
 let S=fresh(),ask=null,about='';
 const m=()=>M[S.c.preset],money=n=>(Math.round(n/m().r)*m().r).toLocaleString('fr-FR')+' '+m().cur;
 const price=h=>m().q[h[0]][1]*h[1]*(h[5]==='villa'?1.12:1);
@@ -209,7 +222,7 @@ function fields(){$('s-name').value=S.c.name;$('s-city').value=S.c.city;$('s-pre
  $('e-q').value=S.e.q;$('e-type').value=S.e.type;$('e-cp').value=S.e.cp;$('e-pc').selectedIndex=S.e.pc;$('e-et').value=S.e.et;$('e-ex').value=S.e.ex;$('e-pk').value=S.e.pk;$('e-etat').value=S.e.etat;$('e-surf').value=S.e.surf;$('e-range').value=S.e.surf}
 const FR=()=>S.c.preset!=='casa',dep=()=>{const c=S.e.cp;if(!/^\d{5}$/.test(c))return null;const o=+c.slice(0,3);if(OM[o])return[o,OM[o]];const d=+c.slice(0,2);return DEP[d-1]?[d,DEP[d-1]]:null};
 const pm=()=>{if(!FR())return m().q[S.e.q][1];const d=dep();return d?PM[d[0]]||2100:0};
-const span=()=>{const v=pm()*S.e.surf*S.e.type*S.e.etat*(S.e.type==='1'?S.e.et:1)*S.e.ex*S.e.pk*[1.06,1.03,1,1,.98,.97][S.e.pc];return v&&S.e.surf>=10?`${money(v*.93)} à ${money(v*1.07)}`:''};
+let louerA=false;const span=()=>{const v=(louerA?.0042:1)*pm()*S.e.surf*S.e.type*S.e.etat*(S.e.type==='1'?S.e.et:1)*S.e.ex*S.e.pk*[1.06,1.03,1,1,.98,.97][S.e.pc];return v&&S.e.surf>=10?`${louerA?dix(v*.93):money(v*.93)} à ${louerA?dix(v*1.07)+' par mois':money(v*1.07)}`:''};
 function calc(){const d=dep();$('lq').hidden=FR();$('lcp').hidden=!FR();$('let').hidden=S.e.type!=='1';$('dep').textContent=d?d[1]:S.e.cp.length>4?'Code postal inconnu':'5 chiffres';$('val').textContent=span()||(FR()&&!d?'Indiquez votre code postal':'Indiquez au moins 10 m²')}
 const DL=['À vendre','À louer','En viager'],dix=n=>(Math.round(n/10)*10).toLocaleString('fr-FR')+' '+m().cur;
 const tarif=h=>h[7]===1?dix(price(h)*.0042)+' par mois':h[7]===2?money(price(h)*.25)+' de bouquet, puis '+dix(price(h)*.0022)+' par mois':money(price(h));
@@ -227,9 +240,15 @@ $('pj').onclick=e=>{const b=e.target.closest('[data-j]');if(b){pj=+b.dataset.j;p
 $('pqs').onclick=e=>{const d=e.target.dataset;if(d.q){pa[d.q]=+d.k;projet();$('pqs').querySelector(`[data-q="${d.q}"][data-k="${d.k}"]`).focus({preventScroll:true})}};
 $('pf').onsubmit=e=>{e.preventDefault();const x=PJ[pj],r=x[3].map((q,i)=>pa[i]===undefined?'':q[0].replace(' ?','')+' : '+q[1][pa[i]].toLowerCase()).filter(Boolean).join('. ');push($('p-n').value,$('p-t').value,x[2]+(r?'. '+r:''),'pd');e.target.reset();pj=-1;projet();$('pd').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’agence</a>'};
 projet();
+let bud=null,pcs=1;
+const loyer=()=>S.f===1,bmax=()=>loyer()?m().r*2.5:m().r*2000,cout=h=>h[7]===1?price(h)*.0042:h[7]===2?price(h)*.25:price(h);
 function homes(){
- $('fil').innerHTML=[['Tous',-1],['À vendre',0],['À louer',1],['En viager',2],['Confidentiels',9]].map(f=>`<button data-f="${f[1]}" aria-pressed="${f[1]===S.f}">${f[0]}</button>`).join('');
- $('list').innerHTML=H.map((h,i)=>[h,i]).filter(([h])=>S.f<0||(S.f===9?h[6]:h[7]===S.f)).map(([h,i])=>`<article><div class="ph"><img loading="lazy" src="img/${PIC[i]}.jpg" alt="${ALT[i]}"><b>${h[6]?"Confidentiel":DL[h[7]]}</b></div><div class="bd"><h3>${h[3]}</h3><p>${m().q[h[0]][0]}, ${h[1]} m², ${h[2]} pièces</p>${h[6]?`<p>Le propriétaire préfère la discrétion. Photos et prix sur demande.</p><button class="go" data-ask="conf" data-h="${i}">Demander l’accès</button>`:`<p>${h[4]}</p><b>${tarif(h)}</b>${i?`<button class="go alt" data-ask="visit" data-h="${i}">Visiter</button>`:'<button class="go" id="to3d">Visiter en 3D</button>'}`}</div></article>`).join('');
+ $('fil').innerHTML=[['Acheter',0],['Louer',1],['Viager',2]].map(f=>`<button data-f="${f[1]}" aria-pressed="${f[1]===S.f}">${f[0]}</button>`).join('');
+ const mx=bmax(),R=$('b-r');R.min=mx*.05;R.max=mx;R.step=mx/100;if(bud===null)bud=mx*(loyer()?.6:.4);R.value=bud;$('b-o').textContent=bud>=mx?'Sans limite':(loyer()?dix(bud)+' par mois':money(bud));
+ $('b-p').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===pcs}">${n}</button>`).join('');
+ const vis=H.map((h,i)=>[h,i]).filter(([h])=>h[7]===S.f),ok=vis.filter(([h])=>h[2]>=pcs&&(bud>=mx||cout(h)<=bud)),plus=vis.length-ok.length;
+ $('b-n').textContent=ok.length?`${ok.length} bien${ok.length>1?'s':''} pour vous${plus?`, ${plus} au-dessus de vos critères`:''}`:plus?`Rien dans ce budget pour l’instant. ${plus} bien${plus>1?'s':''} au-dessus de vos critères.`:'Rien pour l’instant.';
+ $('list').innerHTML=ok.map(([h,i])=>`<article><div class="ph"><img loading="lazy" src="img/${PIC[i]}.jpg" alt="${ALT[i]}"><b>${h[6]?"Confidentiel":DL[h[7]]}</b></div><div class="bd"><h3>${h[3]}</h3><p>${m().q[h[0]][0]}, ${h[1]} m², ${h[2]} pièces</p>${h[6]?`<p>Le propriétaire préfère la discrétion. Photos et prix sur demande.</p><button class="go" data-ask="conf" data-h="${i}">Demander l’accès</button>`:`<p>${h[4]}</p><b>${tarif(h)}</b>${i?`<button class="go alt" data-ask="visit" data-h="${i}">Visiter</button>`:'<button class="go" id="to3d">Visiter en 3D</button>'}`}</div></article>`).join('');
 }
 function leads(){$('leads').innerHTML=S.leads.map(l=>`<li class="${l[3]?'new':''}"><time>${esc(l[0])}</time><b>${esc(l[1])}</b><span>${esc(l[2])}</span></li>`).join('')}
 function push(n,t,w,el){WA.put($(el),S.c.name||'Votre agence',['Nom : '+n.trim(),'Téléphone : '+t.trim(),'Demande : '+w]);const d=new Date();S.leads=[[String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),n.trim()+', '+t.trim(),w,1],...S.leads.map(l=>[l[0],l[1],l[2],0])].slice(0,6);leads()}
@@ -244,26 +263,45 @@ function chat(k,h){
 const shut=()=>{$('chat').hidden=true;$('open').setAttribute('aria-expanded','false');$('open').focus({preventScroll:true})};
 $('s-name').oninput=e=>{S.c.name=e.target.value;look();save()};
 $('s-city').oninput=e=>{S.c.city=e.target.value;look();save()};
-$('s-preset').onchange=e=>{S.c.preset=e.target.value;S.c.city=m().city;S.f=-1;S.e.q=0;all();save()};
+$('s-preset').onchange=e=>{S.c.preset=e.target.value;S.c.city=m().city;S.f=0;bud=null;S.e.q=0;all();save()};
 $('sw').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){S.c.col=+i;look();save()}};
 $('s-reset').onclick=()=>{S=fresh();all();save()};
 for(const [i,k] of [['e-type','type'],['e-etat','etat'],['e-et','et'],['e-ex','ex'],['e-pk','pk']])$(i).onchange=e=>{S.e[k]=e.target.value;calc()};
 $('e-q').onchange=e=>{S.e.q=+e.target.value;calc()};$('e-cp').oninput=e=>{S.e.cp=e.target.value=e.target.value.replace(/\D/g,'');calc()};$('e-pc').onchange=e=>{S.e.pc=e.target.selectedIndex;calc()};
 for(const i of ['e-surf','e-range'])$(i).oninput=e=>{S.e.surf=Math.min(600,Math.max(0,+e.target.value||0));$(i==='e-surf'?'e-range':'e-surf').value=S.e.surf;calc()};
-$('f').onsubmit=e=>{e.preventDefault();if(!span())return;push($('f-name').value,$('f-tel').value,`Demande d’estimation, ${$('e-type').selectedOptions[0].text.toLowerCase()} de ${S.e.surf} m², ${$('e-pc').value} pièces, ${FR()?S.e.cp+' '+dep()[1]:m().q[S.e.q][0]}, ${span()}`,'done');e.target.reset();$('done').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’agence</a>'};
-$('fil').onclick=e=>{const f=e.target.dataset.f;if(f!==undefined){S.f=+f;homes()}};
+$('f').onsubmit=e=>{e.preventDefault();if(!span())return;push($('f-name').value,$('f-tel').value,`${louerA?'Souhaite faire louer':'Souhaite vendre'}, ${$('e-type').selectedOptions[0].text.toLowerCase()} de ${S.e.surf} m², ${$('e-pc').value} pièces, ${FR()?S.e.cp+' '+dep()[1]:m().q[S.e.q][0]}, séjour ${CARD(ori)}, ${span()}`,'done');e.target.reset();$('done').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’agence</a>'};
+$('fil').onclick=e=>{const f=e.target.dataset.f;if(f!==undefined){S.f=+f;bud=null;homes()}};$('b-r').oninput=e=>{bud=+e.target.value;homes()};$('b-p').onclick=e=>{const n=e.target.dataset.n;if(n){pcs=+n;homes()}};
+$('al').onsubmit=e=>{e.preventDefault();push($('al-n').value,$('al-t').value,`Recherche : ${['achat','location','viager'][S.f]}, ${pcs} pièces au moins, budget ${$('b-o').textContent}`,'ald');e.target.reset();$('ald').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’agence</a>'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)chat(b.dataset.ask,b.dataset.h===undefined?0:+b.dataset.h)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chat').hidden)shut()});
 $('hr').oninput=e=>hour(+e.target.value);
 $('rooms').onclick=$('plan').onclick=e=>{const b=e.target.closest('[data-r]');if(b)enter(+b.dataset.r)};
 $('play').onclick=()=>{if(!V3)return;const on=!V3.st.play;V3.play(on);$('play').textContent=on?'Arrêter la visite':'Visite guidée'};
 $('v3').onkeydown=e=>{const k={ArrowLeft:[.14,0],ArrowRight:[-.14,0],ArrowUp:[0,.09],ArrowDown:[0,-.09]}[e.key];if(k&&V3){e.preventDefault();V3.look(...k)}};
-$('list').addEventListener('click',e=>{if(e.target.id==='to3d'){document.querySelector('.hero').scrollIntoView();if(V3&&!V3.st.play)$('play').click()}});
+$('list').addEventListener('click',e=>{if(e.target.id==='to3d'){SITE.va('visite');if(V3&&!V3.st.play)$('play').click()}});
 $('open').onclick=()=>$('chat').hidden?chat():shut();$('x').onclick=shut;
 $('ch').onclick=e=>{const a=e.target.dataset.a;if(a==='est'){shut();$('estimer').scrollIntoView()}else if(a)chat(a)};
 $('cf').onsubmit=e=>{e.preventDefault();push($('c-name').value,$('c-tel').value,ASK[ask][1]+(about?', '+about:''),'cm');e.target.reset();$('cf').hidden=true;$('cm').textContent='C’est noté. La demande apparaît dans la liste de l’agence, plus bas.'};
 const start=d=>{if(d&&d.c&&M[d.c.preset])S=d;else try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&M[c.preset]&&COL[c.col])S.c={...base(),...c}}catch(e){}all()};
 const io=new IntersectionObserver(e=>document.body.classList.toggle('top',e[0].isIntersecting));io.observe(document.querySelector('.hero'));
+/* orientation : forme de l'immeuble lue dans les données publiques de l'IGN */
+let ori=180;const CA=['au nord','au nord-est','à l’est','au sud-est','au sud','au sud-ouest','à l’ouest','au nord-ouest'],CARD=a=>CA[Math.round(a/45)%8];
+function boussole(){let h0=null,h1=null;for(let h=5;h<22;h+=.25){const s=sunInfo(h),d=Math.abs(((s.az-ori+540)%360)-180);if(s.el>4&&d<80){h0??=h;h1=h}}
+ $('o-s').innerHTML=`<circle r="46" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>${['N','E','S','O'].map((l,i)=>`<text x="${Math.sin(i*Math.PI/2)*54}" y="${-Math.cos(i*Math.PI/2)*54+4}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${l}</text>`).join('')}<g transform="rotate(${ori})"><path d="M-14 6h28v24h-28Z" fill="var(--soft)" stroke="currentColor" stroke-width="1.5"/><path d="M-14 6L-26-36A45 45 0 0 1 26-36L14 6Z" fill="#ffc94d" opacity=".75"/><path d="M-9 6H9" stroke="var(--b)" stroke-width="4"/></g>`;
+ $('o-r').value=ori;$('o-r').setAttribute('aria-valuetext',CARD(ori));const f=h=>Math.floor(h)+' h'+(h%1?' '+String(h%1*60).padStart(2,'0'):'');
+ return `Séjour ${CARD(ori)} : ${h0?`soleil direct d’environ ${f(h0)} à ${f(h1)}, au printemps, sans immeuble en face`:'peu de soleil direct, une lumière égale toute la journée'}.`}
+$('o-r').oninput=e=>{ori=+e.target.value;$('o-m').textContent=boussole()};$('o-m').textContent=boussole();
+$('o-a').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('o-b').click()}};
+$('o-b').onclick=async()=>{const q=$('o-a').value.trim();if(q.length<6){$('o-m').textContent='Indiquez le numéro, la rue et la ville.';return}$('o-m').textContent='Recherche…';
+ try{const g=await(await fetch('https://data.geopf.fr/geocodage/search?limit=1&q='+encodeURIComponent(q))).json(),f=g.features&&g.features[0];if(!f)throw 1;const[x,y]=f.geometry.coordinates,k=Math.cos(y*Math.PI/180),d=.00035;
+ const w=await(await fetch(`https://data.geopf.fr/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=BDTOPO_V3:batiment&outputFormat=application/json&srsName=EPSG:4326&count=40&bbox=${y-d},${x-d/k},${y+d},${x+d/k},EPSG:4326`)).json();
+ let best=null;for(const b of w.features||[]){const P=b.geometry.type==='Polygon'?[b.geometry.coordinates]:b.geometry.coordinates;for(const p of P){const a=p[0].map(c=>[(c[0]-x)*k,c[1]-y]);let cx=0,cy=0;a.forEach(c=>{cx+=c[0]/a.length;cy+=c[1]/a.length});const D=Math.hypot(cx,cy);if(!best||D<best.D)best={D,a,cx,cy}}}
+ if(!best)throw 2;let L=0,an=0;for(let i=1;i<best.a.length;i++){const u=best.a[i-1],v=best.a[i],l=Math.hypot(v[0]-u[0],v[1]-u[1]),A=((Math.atan2(v[0]-u[0],v[1]-u[1])*180/Math.PI+90)%180+180)%180;if(l>L){L=l;an=A}}
+ // des deux façades longues, on propose la plus ensoleillée
+ ori=Math.round((Math.abs(an-180)<Math.abs(((an+180)%360)-180)?an:(an+180)%360)/5)*5%360;const cp=f.properties.postcode;if(FR()&&cp){S.e.cp=cp;$('e-cp').value=cp;calc()}
+ const t=boussole();$('o-m').textContent=`${f.properties.label}. ${t} Si le séjour donne de l’autre côté, tournez la boussole.`}catch(e){$('o-m').textContent='Adresse ou immeuble introuvable. Tournez la boussole vers la fenêtre du séjour.'}};
+window.IMMO=k=>{if(k==='acheter'||k==='louer'){S.f=k==='louer'?1:0;bud=null;homes()}if(k==='vendre'||k==='faire-louer'){louerA=k==='faire-louer';$('et0').textContent=louerA?'À combien louer votre bien ?':'Combien vaut votre bien ?';$('e-l').textContent=louerA?'Loyer estimé, hors charges':'Fourchette estimée';$('e-go').textContent=louerA?'Parler de la location':'Affiner avec un agent';calc()}};
+IMMO(location.hash.slice(1));
 open3d();const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script><script>/* si le téléphone recharge la page, on revient au même endroit */

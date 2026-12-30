@@ -20,243 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#EEF1F6; --paper-2:#E3E8F1; --white:#FFFFFF;
-  --ink:#0F1B3D; --ink-2:#44506E; --ink-3:#77809A;
-  --majorelle:#2F44C8; --majorelle-deep:#1F2F94;
-  --saffron:#FF6D1A; --wa-out:#D9FDD3; --wa-bg:#EFE7DD;
-  --line:#CBD3E2;
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-  --body:"Instrument Sans",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{font-family:var(--body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
-a{color:inherit}
-img,svg{display:block}
-:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
-h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;max-width:18ch}
-.lead{font-size:19px;color:var(--ink-2);max-width:56ch}
-section{padding:112px 0}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 var(--body);text-decoration:none;padding:17px 26px;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--majorelle);color:#fff}
-.btn-primary:hover{background:var(--majorelle-deep)}
-.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-ghost:hover{background:var(--ink);color:var(--paper)}
-.btn-saffron{background:var(--saffron);color:var(--ink)}
-.btn-saffron:hover{background:#FF8540}
-
-/* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(238,241,246,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
-nav.scrolled{border-bottom-color:var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px var(--display);letter-spacing:-.03em}
-.logo img{display:block;height:50px;width:auto;flex:none}
-footer .logo img{height:56px}
-.nav-links{display:flex;gap:30px;align-items:center}
-.nav-links a{text-decoration:none;font-weight:500;color:var(--ink-2)}
-.nav-links a:hover{color:var(--ink)}
-.nav-links .btn{padding:12px 20px;font-size:15px;color:#fff}
-@media(max-width:820px){.nav-links a:not(.btn){display:none}.nav-links{gap:10px}.nav-links .btn{padding:10px 14px;font-size:14px}}
-.retour-lang{background:var(--ink);color:#fff;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font:600 15px var(--body)}.retour-lang a{color:#fff;border:1.5px solid #fff;border-radius:999px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
-.site-lang select{font:600 14px var(--body);color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:9px 12px;cursor:pointer;max-width:150px}
-@media(max-width:480px){.retour-lang{padding:8px;gap:6px;font-size:14px}.retour-lang a{padding:0 12px}.nav-links .btn{display:none}.site-lang select{max-width:140px}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .btn,[dir=rtl] summary,[dir=rtl] .price,[dir=rtl] .result-num{font-family:"IBM Plex Sans Arabic",var(--body);letter-spacing:0}
-[dir=rtl] summary{padding:24px 0 24px 40px}[dir=rtl] summary::after{right:auto;left:4px}
-.msg time{text-align:end}
-
-/* hero */
-.hero{padding:64px 0 96px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(44px,6.6vw,86px);font-weight:800}
-.hero h1 .time{display:block;color:var(--majorelle)}
-.hero .lead{margin:28px 0 36px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero-proof{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--ink-2);font-size:15px}
-.hero-proof span{display:flex;align-items:center;gap:8px}
-.hero-proof span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--saffron)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:40px}}
-
-/* phone */
-.phone-col{display:flex;flex-direction:column;align-items:center;gap:18px}
-.langs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;max-width:min(380px,100%);padding:2px 24px 6px 2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
-.langs::-webkit-scrollbar{display:none}
-.hero-grid>*,.phone-col{min-width:0;max-width:100%}.phone-col .langs{width:100%}
-.langs button{flex:none}
-.langs-head{font-weight:600;font-size:14px;color:var(--ink-2);margin-bottom:-8px}
-.missed{margin:28px 0 0;max-width:430px;background:linear-gradient(160deg,#1A2850,#0F1B3D);color:#fff;border-radius:26px;padding:18px 18px 16px;box-shadow:0 24px 50px -28px rgba(15,27,61,.7)}
-.missed-time{font:800 34px/1 var(--display);letter-spacing:-.02em;margin:2px 4px 12px;opacity:.95}
-.nrow{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border-radius:16px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.3}
-.nrow b{display:block;font-size:12px;opacity:.7;font-weight:600}
-.ico{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
-.ico.wa{background:#25D366}.ico.call{background:#E5484D}
-.ico.wa::before{content:"";width:14px;height:14px;border-radius:50%;border:2.5px solid #fff}
-.ico.call::before{content:"✕";color:#fff;font-weight:700;font-size:14px;font-style:normal}
-.missed-cap{font-size:14px;color:#B9C2DA;margin:10px 4px 0;line-height:1.45}
-.hero .lead{margin-top:24px}
-.hero-text{display:flex;flex-direction:column;align-items:flex-start}
-@media(min-width:901px){.hero-text .missed{order:5;margin-top:32px}.hero-text h1{order:1}.hero-text .lead{order:2}.hero-text .hero-ctas{order:3}.hero-text .hero-proof{order:4}}
-.langs button{font:600 13px var(--body);padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink-2);cursor:pointer}
-.langs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.phone{width:min(360px,100%);border-radius:44px;background:var(--ink);padding:12px;box-shadow:0 40px 80px -30px rgba(15,27,61,.55)}
-.screen{border-radius:34px;overflow:hidden;background:var(--wa-bg);height:560px;display:flex;flex-direction:column}
-.wa-head{background:#075E54;color:#fff;padding:18px 18px 14px;display:flex;align-items:center;gap:12px}
-.wa-av{width:38px;height:38px;border-radius:50%;background:var(--saffron);color:var(--ink);display:grid;place-items:center;font:800 15px var(--display)}
-.wa-name{font-weight:600;font-size:16px;line-height:1.2}
-.wa-status{font-size:13px;opacity:.8}
-.wa-body{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
-.msg{max-width:82%;padding:8px 11px 6px;border-radius:10px;font-size:15px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .25s ease-out both}
-.msg time{display:block;text-align:right;font-size:11px;color:#667;margin-top:2px}
-.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
-.msg.out{background:var(--wa-out);align-self:flex-end;border-top-right-radius:2px}
-.msg .pay{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8px;background:#fff;color:#075E54;font-weight:600;font-size:14px}
-.typing{align-self:flex-end;background:var(--wa-out);border-radius:10px;padding:10px 14px;display:flex;gap:4px}
-.typing i{width:6px;height:6px;border-radius:50%;background:#7a8;animation:blink 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
-.more-langs{font-size:13px;color:var(--ink-3);text-align:center;max-width:44ch;margin-top:-6px}
-.phone-cap{font-size:14px;color:var(--ink-3);text-align:center;max-width:34ch}
-
-/* loss calculator */
-.calc{background:var(--ink);color:#fff}
-.calc h2{color:#fff}
-.calc .lead{color:#B9C2DA}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px;align-items:start}
-.field{margin-bottom:30px}
-.field label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-weight:500;margin-bottom:12px;color:#DCE2F0}
-.field output{font:700 18px var(--display);color:var(--saffron);white-space:nowrap}
-input[type=range]{width:100%;accent-color:var(--saffron);height:28px}
-.result{background:#1A2850;border-radius:28px;padding:40px}
-.result-num{font:800 clamp(52px,7vw,84px)/1 var(--display);color:var(--saffron);letter-spacing:-.03em}
-.result p{color:#B9C2DA;margin-top:14px}
-.result .compare{margin-top:28px;padding-top:24px;border-top:1px solid #2E3D6B;color:#fff}
-.result .btn{margin-top:28px}
-.fine{font-size:13px;color:#8C96B3;margin-top:18px}
-@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px;counter-reset:s}
-.step{border-top:2px solid var(--ink);padding-top:22px}
-.step::before{counter-increment:s;content:counter(s);font:800 44px/1 var(--display);color:var(--majorelle);display:block;margin-bottom:18px}
-.step h3{font-size:24px;margin-bottom:10px}
-.step p{color:var(--ink-2)}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-
-/* trades */
-.trades{background:var(--white)}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:48px 0 32px}
-.tabs button{font:600 16px var(--body);padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink-2);cursor:pointer}
-.tabs button .pn{display:block;font-weight:600}.tabs button .pd{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:2px}
-#services .tabs button{border-radius:18px;text-align:start;padding:12px 18px}
-.tabs button[aria-selected="true"]{background:var(--majorelle);border-color:var(--majorelle);color:#fff}
-.panel{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.panel[hidden]{display:none}
-.panel h3{font-size:34px;margin-bottom:16px}
-.panel ul{list-style:none;margin-top:22px}
-.panel li{padding:12px 0;border-bottom:1px solid var(--paper-2);display:flex;gap:12px}
-.soon{font-style:normal;font-size:12px;font-weight:600;background:var(--paper-2);color:var(--ink-2);padding:2px 8px;border-radius:999px;margin-left:6px;white-space:nowrap}
-.demo-link{margin-top:22px}
-.panel li::before{content:"✓";color:var(--majorelle);font-weight:700}
-.quote{background:var(--wa-bg);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px}
-.quote .msg{animation:none;max-width:90%}
-@media(max-width:820px){.panel{grid-template-columns:1fr}}
-
-.svc-box{background:var(--white);border:1.5px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.svc-row{display:flex;gap:14px;align-items:baseline}
-.svc-tag{flex:none;font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff}
-.svc-tag.free{background:var(--saffron);color:var(--ink)}
-
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;align-items:stretch}
-.custom{margin-top:20px;border:1.5px solid var(--ink);border-radius:24px;padding:24px 28px;display:grid;grid-template-columns:1fr auto auto;gap:16px 28px;align-items:center}
-.custom strong{display:block;font:700 22px var(--display);margin-bottom:4px}
-.custom span{color:var(--ink-2)}
-.custom-price{font:800 24px var(--display);white-space:nowrap}
-@media(max-width:820px){.custom{grid-template-columns:1fr}}
-.demo-note{margin-top:24px;color:var(--ink-2)}
-.plan{background:var(--white);border:1.5px solid var(--line);border-radius:28px;padding:34px;display:flex;flex-direction:column}
-.plan.free{background:transparent;border-style:dashed;border-color:var(--ink-3)}
-.plan.pro{background:var(--ink);border-color:var(--ink);color:#fff}
-.plan-name{font:700 22px var(--display)}
-.plan-for{color:var(--ink-2);margin-top:4px}
-.plan.pro .plan-for{color:#B9C2DA}
-.price{font:800 56px/1 var(--display);margin:26px 0 4px;letter-spacing:-.03em}
-.price small{font:500 17px var(--body);letter-spacing:0;color:var(--ink-3)}
-.plan.pro .price small{color:#B9C2DA}
-.price-note{font-size:14px;color:var(--ink-3);min-height:22px}
-.plan.pro .price-note{color:#B9C2DA}
-.plan ul{list-style:none;margin:26px 0 30px;flex:1}
-.plan li{padding:8px 0;display:flex;gap:10px}
-.plan li::before{content:"✓";color:var(--majorelle);font-weight:700}
-.plan.pro li::before{color:var(--saffron)}
-.plan .btn{justify-content:center}
-.plan.pro .badge{align-self:flex-start;background:var(--saffron);color:var(--ink);font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:18px}
-.plans.two{grid-template-columns:1.15fr 1fr}
-.plans.two .price-note{font-size:18px;font-weight:600;color:var(--ink)}
-.plans.two .plan.pro .price-note{color:#fff}
-.plan-fine{font-size:14px;color:#B9C2DA;margin-top:14px}
-.custom .btn{justify-content:center}
-.your-loss{margin-top:20px;font-weight:600}
-.your-loss a{color:var(--majorelle)}
-.launch{margin-top:28px;background:var(--saffron);border-radius:20px;padding:20px 26px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-weight:500}
-.launch strong{font-family:var(--display);font-size:20px}
-@media(max-width:900px){.plans,.plans.two{grid-template-columns:1fr}}
-
-/* promises + founder */
-.promise-grid{display:block;max-width:860px}
-.promises{list-style:none;margin-top:40px}
-.promises li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
-.promises strong{font-family:var(--display);font-size:20px}
-.promises span{color:var(--ink-2)}
-.founder{background:var(--white);border-radius:28px;padding:36px}
-.founder-av{width:64px;height:64px;border-radius:50%;background:var(--majorelle);color:#fff;display:grid;place-items:center;font:800 24px var(--display);margin-bottom:20px}
-.founder blockquote{font:500 21px/1.45 var(--display);letter-spacing:-.01em}
-.founder cite{display:block;margin-top:20px;font-style:normal;color:var(--ink-2)}
-@media(max-width:860px){.promise-grid{grid-template-columns:1fr}.promises li{grid-template-columns:1fr;gap:4px}}
-
-/* faq */
-.faq{background:var(--white)}
-.faq-list{margin-top:48px;max-width:820px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font:700 20px var(--display);position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:30px;font-weight:500;color:var(--majorelle);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 24px;color:var(--ink-2);max-width:66ch}
-
-/* final */
-.final{text-align:center}
-.final h2{margin:0 auto;max-width:20ch}
-.final .lead{margin:22px auto 36px}
-.final .hero-ctas{justify-content:center}
-
-footer{background:var(--ink);color:#B9C2DA;padding:56px 0 40px;font-size:15px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
-footer .logo{color:#fff}
-footer a{color:#DCE2F0;text-decoration:none;margin-left:20px;display:inline-block;padding:12px 0}
-.logo{min-height:44px}
-footer a:hover{color:#fff}
-.legal{margin-top:28px;padding-top:20px;border-top:1px solid #24335F;font-size:13px;color:#8C96B3}
-
-dialog{border:0;border-radius:24px;padding:36px;max-width:560px;width:calc(100% - 32px);color:var(--ink)}
-dialog::backdrop{background:rgba(15,27,61,.5)}
-dialog h3{font-size:26px;margin-bottom:16px}
-dialog p{color:var(--ink-2);margin-bottom:10px;font-size:15px}
-dialog .btn{margin-top:16px}
-
-.wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);z-index:60}
-
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="/commun/q.css?1">
 </head>
 <body>
 
@@ -266,9 +30,8 @@ dialog .btn{margin-top:16px}
       <img src="/logo/quadria-studio.svg" alt="Quadria Studio" width="161" height="50">
     </a>
     <div class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#pertes">Vos pertes</a>
-      <a href="#metiers">Métiers</a>
+      <a href="#metiers">Mon métier</a>
+      <a href="#bilan">Bilan</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#faq">Questions</a>
       <label class="site-lang"><span class="sr">Langue</span><select id="site-lang" class="notranslate" translate="no" aria-label="Langue du site / Language">
@@ -279,22 +42,14 @@ dialog .btn{margin-top:16px}
     </div>
   </div>
 </nav>
-
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
       <h1><span class="time">23 h 47.</span> Un client vous écrit. Quadria lui répond.</h1>
-      <div class="missed" role="img" aria-label="Écran de téléphone à 23 h 47 avec des messages et un appel restés sans réponse">
-        <div class="missed-time">23:47</div>
-        <div class="nrow"><i class="ico wa"></i><div><b>WhatsApp</b><span>Karim : Vous faites les vidanges ?</span></div></div>
-        <div class="nrow"><i class="ico wa"></i><div><b>WhatsApp</b><span>Sofia : Il reste une place samedi ?</span></div></div>
-        <div class="nrow"><i class="ico call"></i><div><b>Appel manqué</b><span>06 •• •• •• 41</span></div></div>
-        <p class="missed-cap">Le soir, le week-end, pendant un rendez-vous : ces messages restent sans réponse. Le lendemain matin, ces clients ont souvent réservé ailleurs.</p>
-      </div>
-      <p class="lead">Vos clients vous écrivent sur WhatsApp : ils reçoivent aussitôt le lien de votre assistant, qui donne vos prix et réserve le rendez-vous. Pendant que vous travaillez, et même quand vous dormez.</p>
+      <p class="lead">Vos clients écrivent, appellent, réservent. On vous donne le site, l'assistant et les outils de votre métier pour ne plus en perdre.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Réserver une démo gratuite</a>
-        <a class="btn btn-ghost" href="#pertes">Calculer ce que je perds</a>
+        <a class="btn btn-primary" href="#metiers">Voir pour mon métier</a>
+        <a class="btn btn-ghost" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Réserver une démo gratuite</a>
       </div>
       <div class="hero-proof">
         <span>Installé en 48 h</span>
@@ -332,137 +87,11 @@ dialog .btn{margin-top:16px}
     </div>
   </div>
 </header>
-
-<section class="calc" id="pertes">
-  <div class="wrap">
-    <h2>Combien vous coûtent les messages sans réponse ?</h2>
-    <p class="lead" style="margin-top:20px">Un client qui attend trop va voir ailleurs. Répondez à 4 questions simples : on vous montre combien ça vous coûte chaque mois. Gratuit, rien n'est enregistré.</p>
-    <div class="calc-grid">
-      <form id="calc" onsubmit="return false">
-        <div class="field"><label for="c-msg">Combien de messages recevez-vous par semaine ? <output id="o-msg">40 messages</output></label><input type="range" id="c-msg" min="5" max="300" step="5" value="40"></div>
-        <div class="field"><label for="c-miss">Sur 10 messages, combien attendent plus d'une heure votre réponse ? <output id="o-miss">3 sur 10</output></label><input type="range" id="c-miss" min="1" max="9" step="1" value="3"></div>
-        <div class="field"><label for="c-conv">Sur 10 personnes qui vous écrivent, combien finissent par réserver ? <output id="o-conv">3 sur 10</output></label><input type="range" id="c-conv" min="1" max="9" step="1" value="3"></div>
-        <div class="field"><label for="c-cart">Combien dépense un client en moyenne chez vous ? <output id="o-cart">80 €</output></label><input type="range" id="c-cart" min="20" max="2000" step="10" value="80"></div>
-      </form>
-      <div class="result">
-        <div class="result-num" id="r-num">1 040&nbsp;€</div>
-        <p>de chiffre d'affaires qui vous échappe chaque mois, à peu près.</p>
-        <div class="compare" id="r-cmp">L'assistant coûte 49&nbsp;€ par mois.</div>
-        <a class="btn btn-saffron" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Récupérer ces clients</a>
-        <p class="fine">Le calcul : les messages du mois qui attendent trop × ceux qui auraient réservé × ce qu'ils dépensent. C'est une estimation, pas une promesse de résultat.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="comment">
-  <div class="wrap">
-    <h2>Trois étapes, et vous n'y touchez plus.</h2>
-    <div class="steps">
-      <div class="step"><h3>On regarde votre cas</h3><p>15 minutes en visio. Vous nous dites vos services, vos prix et vos horaires. On vous montre l'assistant sur vos vrais messages.</p></div>
-      <div class="step"><h3>On l'installe</h3><p>En 48 h, adapté à vos prestations, vos prix et vos horaires. Votre numéro WhatsApp reste le même.</p></div>
-      <div class="step"><h3>Il répond, vous encaissez</h3><p>Vous recevez un résumé de chaque conversation. Vous reprenez la main quand vous voulez, d'un message.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <h2>Tout ce qui fait venir vos clients.</h2>
-    <p class="lead" style="margin-top:20px">L'assistant WhatsApp est notre service principal. Autour de lui, on s'occupe aussi de votre image en ligne. La démo est offerte, pour vous montrer ce que ça change.</p>
-    <div class="tabs" role="tablist" aria-label="Services">
-      <button role="tab" id="t-wa" aria-controls="p-wa" aria-selected="true"><span class="pn">Quadria Booking</span><small class="pd">Assistant WhatsApp</small></button>
-      <button role="tab" id="t-audit" aria-controls="p-audit" aria-selected="false" tabindex="-1"><span class="pn">Quadria Audit</span><small class="pd">Audit digital</small></button>
-      <button role="tab" id="t-mkt" aria-controls="p-mkt" aria-selected="false" tabindex="-1"><span class="pn">Quadria Marketing</span><small class="pd">Audit marketing</small></button>
-      <button role="tab" id="t-cm" aria-controls="p-cm" aria-selected="false" tabindex="-1"><span class="pn">Quadria Social</span><small class="pd">Community management</small></button>
-      <button role="tab" id="t-ins" aria-controls="p-ins" aria-selected="false" tabindex="-1"><span class="pn">Quadria Insights</span><small class="pd">Études de marché</small></button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-wa" aria-labelledby="t-wa">
-      <div><h3>Chaque message reçoit une réponse, à toute heure.</h3><p class="lead">L'assistant répond, donne vos prix et réserve le rendez-vous. C'est le cœur de Quadria.</p>
-        <ul><li>Réponse immédiate, 24 h/24</li><li>Vos prix et vos rendez-vous</li><li>Résumé de chaque conversation</li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Démo de 15 min sur vos vrais messages</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Site avec assistant : 790&nbsp;€. Assistant seul : 149&nbsp;€. Puis 49&nbsp;€ par mois</span></div><a class="btn btn-primary" href="#tarifs">Voir les tarifs</a></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-audit" aria-labelledby="t-audit" hidden>
-      <div><h3>Ce que voit un client quand il vous cherche.</h3><p class="lead">Fiche Google, site, avis, réseaux, vitesse de réponse : on passe tout au crible et on classe les problèmes par ce qu'ils vous coûtent.</p>
-        <ul><li>Fiche Google et avis clients</li><li>Site : vitesse, mobile, référencement local</li><li>Temps de réponse aux messages</li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Votre score sur 100 et vos 3 problèmes les plus urgents</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Rapport complet et plan d'action pas à pas, 149&nbsp;€, déduits si vous vous abonnez</span></div><a class="btn btn-primary" href="https://audit-ia-quadria.vercel.app" target="_blank" rel="noopener">Faire l'audit gratuit</a></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-mkt" aria-labelledby="t-mkt" hidden>
-      <div><h3>Vos offres, vos prix, vos concurrents.</h3><p class="lead">On compare votre offre à celle des concurrents de votre quartier, et on vous dit quoi changer pour vendre plus.</p>
-        <ul><li>Analyse de 5 concurrents proches</li><li>Positionnement et prix</li><li>Message et visuels</li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Échange de 15 min sur votre situation</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Audit complet et recommandations, 290&nbsp;€</span></div><a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Demander l'audit</a></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-cm" aria-labelledby="t-cm" hidden>
-      <div><h3>Vos réseaux tenus, sans y passer vos soirées.</h3><p class="lead">Instagram, Facebook, Google : on publie pour vous et on répond aux commentaires. Les messages privés passent par votre assistant.</p>
-        <ul><li>Calendrier de publications</li><li>Photos et vidéos de votre activité</li><li>Bilan mensuel des résultats</li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Échange de 15 min sur vos réseaux</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>En option de l'assistant : 2 publications par mois, 79&nbsp;€ par mois</span></div><a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">En parler</a></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-ins" aria-labelledby="t-ins" hidden>
-      <div><h3>Comprendre votre marché, vos clients et votre image.</h3><p class="lead">Des études de marché qualitatives et quantitatives, menées par une chercheuse en marketing, pour décider sur des faits plutôt qu'à l'intuition.</p>
-        <ul><li>Études qualitatives : entretiens et groupes de discussion</li><li>Études quantitatives : questionnaires et analyse des résultats</li><li>Satisfaction client et test produit</li><li>Diagnostic et suivi de votre image de marque</li><li>Social listening : ce que l'on dit de vous sur les réseaux et les sites d'avis</li><li>Questionnaire de satisfaction envoyé sur WhatsApp <em class="soon">bientôt</em></li></ul></div>
-      <div class="svc-box"><div class="svc-row"><span class="svc-tag free">Gratuit</span><span>Échange de 15 min sur ce que vous voulez savoir de vos clients</span></div><div class="svc-row"><span class="svc-tag">Payant</span><span>Baromètre et études sur devis</span></div><a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">En parler</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="trades" id="metiers">
-  <div class="wrap">
-    <h2>Il parle votre métier.</h2>
-    <div class="tabs" role="tablist" aria-label="Métiers">
-      <button role="tab" id="t-immo" aria-controls="p-immo" aria-selected="true">Agence immobilière</button>
-      <button role="tab" id="t-salon" aria-controls="p-salon" aria-selected="false" tabindex="-1">Salon de coiffure & beauté</button>
-      <button role="tab" id="t-barb" aria-controls="p-barb" aria-selected="false" tabindex="-1">Barbier</button>
-      <button role="tab" id="t-garage" aria-controls="p-garage" aria-selected="false" tabindex="-1">Garage</button>
-      <button role="tab" id="t-veto" aria-controls="p-veto" aria-selected="false" tabindex="-1">Clinique vétérinaire</button>
-      <button role="tab" id="t-fleur" aria-controls="p-fleur" aria-selected="false" tabindex="-1">Fleuriste</button>
-      <button role="tab" id="t-art" aria-controls="p-art" aria-selected="false" tabindex="-1">Artisan</button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="p-immo" aria-labelledby="t-immo">
-      <div><h3>Chaque acquéreur rappelé, chaque visite calée.</h3><p class="lead">Les demandes arrivent le soir et le week-end, quand l'agence est fermée. L'assistant qualifie le projet et propose un créneau de visite.</p>
-        <ul><li>Questions de qualification : budget, secteur, délai, financement</li><li>Proposition de créneaux de visite</li><li>Fiche acquéreur envoyée à l'agent concerné</li><li>Relance automatique après la visite <em class="soon">bientôt</em></li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-immo" target="_blank" rel="noopener">Essayer la démo</a> <a class="btn btn-ghost demo-link" href="/demo-immobilier/" target="_blank" rel="noopener">Voir un site d'agence</a></div>
-      <div class="quote"><div class="msg in">Bonjour, le T3 rue de France est toujours dispo ? On peut visiter samedi ?<time>21:12</time></div><div class="msg out">Bonjour ! Oui, il est disponible, 1 450&nbsp;€ charges comprises. Samedi je peux vous proposer 10 h 30 ou 15 h. Vous cherchez pour quand ?<time>21:12</time></div><div class="msg in">10h30 parfait, pour janvier<time>21:13</time></div></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-salon" aria-labelledby="t-salon" hidden>
-      <div><h3>Un agenda plein et moins de rendez-vous oubliés.</h3><p class="lead">Vos clientes réservent à toute heure, choisissent leur prestation et même leur coiffeuse.</p>
-        <ul><li>Choix de la prestation, de la coiffeuse et du créneau</li><li>Coupe et couleur à essayer sur soi, ongles sur modèle</li><li>Onglerie, nail art, soins du visage et du corps</li><li>Carnet de soins selon la nature du cheveu</li><li>Acompte en ligne au moment de réserver <em class="soon">bientôt</em></li><li>Rappel la veille sur WhatsApp <em class="soon">bientôt</em></li><li>Demande d'avis Google après le passage <em class="soon">bientôt</em></li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-salon" target="_blank" rel="noopener">Essayer la démo</a> <a class="btn btn-ghost demo-link" href="/demo-salon/" target="_blank" rel="noopener">Voir un site de salon</a></div>
-      <div class="quote"><div class="msg in">Bonsoir, vous avez une place demain pour un brushing ?<time>22:40</time></div><div class="msg out">Bonsoir ! Oui, demain à 10 h ou 16 h. Le brushing est à 25 €.<time>22:40</time></div><div class="msg in">16 h, merci<time>22:41</time></div></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-barb" aria-labelledby="t-barb" hidden>
-      <div><h3>Le client pousse la porte avant même de venir.</h3><p class="lead">Il entre dans votre salon depuis son téléphone, montre la coupe qu'il veut et ajoute ses soins. Vous recevez tout sur WhatsApp.</p>
-        <ul><li>40 coupes en images, enfants compris</li><li>Barbe, épilation du visage, couleur et soins</li><li>Total et durée calculés avant de venir</li><li>Votre nom sur la façade</li></ul><a class="btn btn-primary demo-link" href="/demo-barbier/" target="_blank" rel="noopener">Voir un site de barbier</a></div>
-      <div class="quote"><div class="msg in">Bonsoir, un dégradé bas et la barbe samedi, c'est possible ?<time>22:15</time></div><div class="msg out">Bonsoir ! Oui, samedi à 11 h 30 ou 16 h 30. Coupe et barbe à 37 €, comptez une heure.<time>22:15</time></div><div class="msg in">11 h 30, parfait<time>22:16</time></div></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-garage" aria-labelledby="t-garage" hidden>
-      <div><h3>Le devis part pendant que vous êtes sous la voiture.</h3><p class="lead">Les mains dans le moteur, vous ne pouvez pas répondre. L'assistant donne vos tarifs et propose un passage.</p>
-        <ul><li>Devis à partir de votre grille de prix</li><li>Prise de rendez-vous à l'atelier</li><li>Message quand le véhicule est prêt <em class="soon">bientôt</em></li><li>Facture envoyée sur WhatsApp <em class="soon">bientôt</em></li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-garage" target="_blank" rel="noopener">Essayer la démo</a> <a class="btn btn-ghost demo-link" href="/demo-garage/" target="_blank" rel="noopener">Voir un site de garage</a></div>
-      <div class="quote"><div class="msg in">Bonjour, vidange + plaquettes avant sur une Clio 4, c'est combien ?<time>12:05</time></div><div class="msg out">Bonjour ! Vidange avec filtre 89&nbsp;€, plaquettes avant 120&nbsp;€, pose comprise. Demain 9 h ou 14 h, ça vous va ?<time>12:05</time></div></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-veto" aria-labelledby="t-veto" hidden>
-      <div><h3>Les urgences triées, l'accueil soulagé.</h3><p class="lead">L'assistant prend les rendez-vous courants et oriente immédiatement les vraies urgences vers votre ligne.</p>
-        <ul><li>Rendez-vous vaccins et consultations</li><li>Rappels de vaccins automatiques <em class="soon">bientôt</em></li><li>Orientation des urgences vers l'équipe</li><li>Réponses aux questions pratiques</li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-veto" target="_blank" rel="noopener">Essayer la démo</a> <a class="btn btn-ghost demo-link" href="/demo-veterinaire/" target="_blank" rel="noopener">Voir un site de clinique</a></div>
-      <div class="quote"><div class="msg in">Bonjour, mon chien doit faire son vaccin. Vous avez un rendez-vous cette semaine ?<time>19:30</time></div><div class="msg out">Bonjour ! Oui : jeudi à 11 h ou vendredi à 17 h 30. Le vaccin annuel est à 65 €.<time>19:30</time></div></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-fleur" aria-labelledby="t-fleur" hidden>
-      <div><h3>Vos clients composent leur bouquet, vous n'avez plus qu'à le réaliser.</h3><p class="lead">Ambiance de couleurs, choix des fleurs, emballage, budget, date et mot pour la carte : la commande arrive complète.</p>
-        <ul><li>Bouquet sur mesure : couleurs, fleurs et emballage</li><li>Occasion, budget et date de livraison</li><li>Livraison ou retrait en boutique</li><li>Mot pour la carte noté directement</li><li>Demandes de devis pour mariages et événements</li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-fleuriste" target="_blank" rel="noopener">Essayer la démo</a> <a class="btn btn-ghost demo-link" href="/demo-fleuriste/" target="_blank" rel="noopener">Voir un site de fleuriste</a></div>
-      <div class="quote"><div class="msg in">Bonjour, vous pouvez livrer un bouquet demain pour l'anniversaire de ma mère ?<time>20:47</time></div><div class="msg out">Bonjour ! Oui, livraison demain à Nice. Bouquet à 35, 55 ou 80 €, quel budget ? Et que voulez-vous écrire sur la carte ?<time>20:47</time></div></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-art" aria-labelledby="t-art" hidden>
-      <div><h3>Les urgences ne restent plus sur le répondeur.</h3><p class="lead">Plombier, électricien, chauffagiste : l'assistant trie l'urgence, note le quartier et vous transmet une demande claire.</p>
-        <ul><li>Type de panne et niveau d'urgence</li><li>Quartier et coordonnées du client</li><li>Prix du déplacement annoncé d'emblée</li><li>Demandes de devis pour les rénovations</li></ul><a class="btn btn-primary demo-link" href="https://typebot.co/quadria-demo-artisan" target="_blank" rel="noopener">Essayer la démo</a> <a class="btn btn-ghost demo-link" href="/demo-artisan/" target="_blank" rel="noopener">Voir un site d'artisan</a></div>
-      <div class="quote"><div class="msg in">Bonsoir, j'ai une fuite sous l'évier, vous pouvez passer demain ?<time>21:30</time></div><div class="msg out">Bonsoir ! Oui. Vous êtes dans quel quartier ? Le déplacement est à 39 €, offert si vous acceptez le devis.<time>21:30</time></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="tarifs">
-  <div class="wrap">
-    <h2>Un prix pour démarrer, puis 49&nbsp;€ par mois.</h2>
-    <p class="lead" style="margin-top:20px">Vous ne ratez plus les demandes qui arrivent pendant que vous travaillez. L'abonnement est sans engagement : vous arrêtez quand vous voulez.</p>
-    <p class="your-loss"><span id="r-loss">Vous ne savez pas ce que vous coûtent les messages sans réponse ?</span> <a href="#pertes">Faire le calcul</a></p>
-    <div class="plans two">
+<section class="choix" id="metiers"><div class="wrap choix-in"><div><h2>Quel est votre métier&nbsp;?</h2><p class="lead" style="margin-top:18px">Chaque métier a sa propre maison chez Quadria : ses outils, ses mots et ses démonstrations.</p>
+<select id="metier" aria-label="Quel est votre métier ?"><option value="">Choisir dans la liste</option><option value="immo">Agence immobilière</option><option value="styling">Salon de coiffure &amp; beauté</option><option value="barbier">Barbier</option><option value="automobile">Garage</option><option value="clinique">Clinique vétérinaire</option><option value="floral">Fleuriste</option><option value="habitat">Artisan</option></select></div>
+<div class="carte vide" id="carte" aria-live="polite"><img src="/logo/symbole.svg" alt="" width="110" height="110"><p>Votre maison s'affiche ici.</p></div></div></section>
+<section class="volets" style="padding-top:88px"><div class="wrap">
+<details class="vol" id="tarifs"><summary>Un prix pour démarrer, puis 49&nbsp;€ par mois.<small>Site complet, assistant seul, options&nbsp;: tout est écrit. Sans engagement.</small></summary><div class="vol-c"><div class="plans two">
       <div class="plan pro">
         <span class="badge">Lancement : 490&nbsp;€ pour les 3 premiers clients</span>
         <div class="plan-name">Le site qui répond</div>
@@ -499,29 +128,27 @@ dialog .btn{margin-top:16px}
       <div class="custom-price">79&nbsp;€ /mois</div>
       <a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">En parler</a>
     </div>
+    <div class="total"><strong style="font:700 22px var(--display)">Ce que vous payez chaque mois</strong><p><span>Assistant et rapport</span><b>49&nbsp;€</b></p><p><span>Publications, si vous prenez l'option</span><b>+ 79&nbsp;€</b></p><p><span>Avec l'option</span><b>128&nbsp;€</b></p><small>Ces publications sont gratuites à diffuser. La publicité payante n'est pas comprise : si vous en voulez, son budget va directement à Meta ou à Google.</small></div>
     <p class="demo-note"><strong>Le site est à vous.</strong> <span>L'hébergement est à votre nom et à votre charge : environ 4&nbsp;€ par mois, payés directement à l'hébergeur. Si vous arrêtez l'abonnement, vous gardez tout, sauf l'assistant et le rapport.</span></p>
-    <p class="demo-note">La démo de 15 minutes est offerte : vous voyez l'assistant fonctionner sur votre cas avant de vous décider.</p>
-  </div>
-</section>
-
-<section id="engagements">
-  <div class="wrap promise-grid">
-    <div>
-      <h2>Ce qu'on vous garantit, noir sur blanc.</h2>
-      <ul class="promises">
+    <p class="demo-note">La démo de 15 minutes est offerte : vous voyez l'assistant fonctionner sur votre cas avant de vous décider.</p><p class="your-loss"><span id="r-loss">Vous ne savez pas ce que vous coûtent les messages sans réponse&nbsp;?</span> <a href="#pertes">Faire le calcul</a></p></div></details>
+<details class="vol" id="pertes"><summary>Combien vous coûtent les messages sans réponse&nbsp;?<small>Quatre questions, le calcul se fait sous vos yeux.</small></summary><div class="vol-c"><div class="cal"><form onsubmit="return false" novalidate><div class="field"><label for="c-msg">Combien de messages recevez-vous par semaine ?</label><div class="stp"><button type="button" data-p="-1" aria-label="Moins">−</button><input type="number" inputmode="numeric" id="c-msg" min="1" max="500" step="5" value="40"><button type="button" data-p="1" aria-label="Plus">+</button><span>messages par semaine</span></div></div><div class="field"><label for="c-miss">Sur 10 messages, combien attendent plus d'une heure votre réponse ?</label><div class="stp"><button type="button" data-p="-1" aria-label="Moins">−</button><input type="number" inputmode="numeric" id="c-miss" min="0" max="10" step="1" value="3"><button type="button" data-p="1" aria-label="Plus">+</button><span>sur 10</span></div></div><div class="field"><label for="c-conv">Sur 10 personnes qui vous écrivent, combien finissent par réserver ?</label><div class="stp"><button type="button" data-p="-1" aria-label="Moins">−</button><input type="number" inputmode="numeric" id="c-conv" min="0" max="10" step="1" value="3"><button type="button" data-p="1" aria-label="Plus">+</button><span>sur 10</span></div></div><div class="field"><label for="c-cart">Combien dépense un client en moyenne chez vous ?</label><div class="stp"><button type="button" data-p="-1" aria-label="Moins">−</button><input type="number" inputmode="numeric" id="c-cart" min="5" max="20000" step="10" value="80"><button type="button" data-p="1" aria-label="Plus">+</button><span>€</span></div></div></form>
+<div aria-live="polite"><ol class="ch"><li><b id="k1"></b><span>messages par mois</span></li><li><b id="k2"></b><span>attendent trop longtemps</span></li><li><b id="k3"></b><span>auraient réservé chez vous</span></li><li><b id="k4"></b><span>ce que dépense chacun</span></li></ol>
+<div class="result-num" id="r-num"></div><p>de chiffre d'affaires qui vous échappe chaque mois, à peu près.</p><p class="compare" id="r-cmp"></p><a class="btn btn-saffron" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Récupérer ces clients</a><p class="fine">Un mois compte un peu plus de 4 semaines. Le total est arrondi à la dizaine. C'est une estimation, pas une promesse de résultat.</p></div></div></div></details>
+<details class="vol" id="bilan"><summary>Par où commencer&nbsp;? Un bilan offert vous le dit<small>Votre fiche Google, vos avis, votre site et vos concurrents, regardés comme un client les voit.</small></summary><div class="vol-c"><div class="deux"><div class="boite"><h3>Le bilan offert</h3><div class="px">Offert</div><ul><li><span>Fiche Google et avis clients</span></li><li><span>Votre score sur 100</span></li><li><span>Vos 3 problèmes les plus urgents</span></li><li><span>Refait tous les 3 mois si vous êtes client, pour voir l'évolution</span></li></ul><a class="btn btn-primary" href="https://audit-ia-quadria.vercel.app" target="_blank" rel="noopener">Faire mon bilan</a></div>
+<div class="boite b"><h3>Le bilan approfondi</h3><div class="px">500&nbsp;€</div><ul><li><span>5 concurrents de votre quartier comparés : offres, prix, avis</span></li><li><span>Ce que vos clients disent de vous, classé par thème</span></li><li><span>Un plan d'action daté, expliqué de vive voix</span></li></ul><a class="btn btn-saffron" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">En parler 15 minutes</a></div></div>
+<p style="margin-top:22px;padding:0">Besoin d'une vraie étude, avec entretiens et questionnaires&nbsp;? Elle est menée par une chercheuse en marketing, sur devis.</p></div></details>
+<details class="vol" id="comment"><summary>En place en 48 h, et vous n'y touchez plus<small>Trois étapes, dont une seule vous demande un quart d'heure.</small></summary><div class="vol-c"><div class="steps">
+      <div class="step"><h3>On regarde votre cas</h3><p>15 minutes en visio. Vous nous dites vos services, vos prix et vos horaires. On vous montre l'assistant sur vos vrais messages.</p></div>
+      <div class="step"><h3>On l'installe</h3><p>En 48 h, adapté à vos prestations, vos prix et vos horaires. Votre numéro WhatsApp reste le même.</p></div>
+      <div class="step"><h3>Il répond, vous encaissez</h3><p>Vous recevez un résumé de chaque conversation. Vous reprenez la main quand vous voulez, d'un message.</p></div>
+    </div></div></details>
+<details class="vol" id="engagements"><summary>Ce qu'on vous garantit, noir sur blanc<small>Sans engagement, vos données et votre numéro restent à vous.</small></summary><div class="vol-c"><ul class="promises">
         <li><strong>Sans engagement</strong><span>Vous arrêtez quand vous voulez, sans frais, d'un simple message.</span></li>
         <li><strong>Vos données restent à vous</strong><span>En cas d'arrêt, on vous rend votre fichier clients en CSV.</span></li>
         <li><strong>Votre numéro ne change pas</strong><span>Vos clients écrivent au même WhatsApp qu'avant.</span></li>
         <li><strong>Vous gardez la main</strong><span>Vous lisez tout, et vous reprenez une conversation à tout moment.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <h2>Vos questions.</h2>
-    <div class="faq-list">
+      </ul></div></details>
+<details class="vol" id="faq"><summary>Vos questions, nos réponses<small>Numéro, langues, arrêt, propriété du site.</small></summary><div class="vol-c"><div class="faq-list">
       <details><summary>Combien de temps prend la mise en place ?</summary><p>48 h pour un assistant qui répond, donne vos prix et prend les rendez-vous. Il est adapté à vos prestations et à vos tarifs. Pour un site complet, on fixe la date de livraison ensemble avant de commencer.</p></details>
       <details><summary>Est-ce que je garde mon numéro WhatsApp ?</summary><p>Oui, et votre application WhatsApp Business aussi. Un message automatique répond tout de suite à vos clients et les envoie vers votre assistant. Vous continuez à lire et à répondre comme avant.</p></details>
       <details><summary>Et si mes clients m'écrivent sur Instagram, Messenger ou par SMS ?</summary><p>L'assistant fonctionne partout : c'est un simple lien. On le place dans vos réponses automatiques Instagram et Messenger, sur votre fiche Google, votre site ou vos SMS. Même assistant, mêmes prix, sur tous vos canaux.</p></details>
@@ -530,22 +157,18 @@ dialog .btn{margin-top:16px}
       <details><summary>Je peux arrêter quand je veux ?</summary><p>Oui, l'abonnement est sans engagement. Vous arrêtez d'un message et on vous rend vos données.</p></details>
       <details><summary>Le site est-il à moi si j'arrête ?</summary><p>Oui. Le site, le nom de domaine et l'hébergement sont à votre nom dès le départ. Si vous arrêtez l'abonnement, votre site reste en ligne tant que vous payez l'hébergeur, environ 4&nbsp;€ par mois. Seuls l'assistant et le rapport mensuel s'arrêtent.</p></details>
       <details><summary>Qu'est-ce qui est gratuit ?</summary><p>La démo de 15 minutes sur votre cas, le score de votre audit avec vos 3 problèmes prioritaires, et le calculateur de pertes. Tout le reste est payant, avec le prix annoncé avant de commencer.</p></details>
-    </div>
-  </div>
-</section>
-
+    </div></div></details>
+</div></section>
 <section class="final">
   <div class="wrap">
-    <h2>Ce soir, qui va répondre à vos clients ?</h2>
+    <h2>Ce soir, qui va répondre à vos clients&nbsp;?</h2>
     <p class="lead">15 minutes pour voir l'assistant sur votre propre activité. Gratuit, sans carte bancaire.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Réserver ma démo</a>
       <a class="btn btn-ghost js-wa" href="https://wa.me/33771419959" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
     </div>
   </div>
-</section>
-
-<footer>
+</section><footer>
   <div class="wrap">
     <div class="foot">
       <a href="#" class="logo" style="margin:0"><img src="/logo/quadria-studio-fond-sombre.svg" alt="Quadria Studio" width="180" height="56"></a>
@@ -564,7 +187,7 @@ dialog .btn{margin-top:16px}
   <p><strong>Éditeur :</strong> Quadria Studio, Aymar Slaoui, Nice (France). Contact : slaoui.aymar@gmail.com.</p>
   <p><strong>Statut et SIRET :</strong> en cours d'immatriculation.</p>
   <p><strong>Directeur de la publication :</strong> Aymar Slaoui.</p>
-  <p><strong>Hébergement :</strong> Render Services, Inc., 525 Brannan Street, San Francisco, CA 94107, États-Unis.</p>
+  <p><strong>Hébergement :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
   <form method="dialog"><button class="btn btn-primary">Fermer</button></form>
 </dialog>
 <dialog id="d-privacy">
@@ -579,51 +202,12 @@ dialog .btn{margin-top:16px}
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.13 1.59 5.94L.06 24l6.33-1.65a11.88 11.88 0 0 0 5.66 1.44h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.49-8.41"/></svg>
 </a>
 
-<script>
-
-// ---- Site translation (FR source; EN/ES/AR hand-translated; others via Google Translate) ----
-const I18N_ROWS={"Bonjour, le T3 rue de France est toujours dispo ? On peut visiter samedi ?": ["Hello, is the 2-bedroom on rue de France still available? Could we visit on Saturday?", "Hola, ¿el piso de 2 dormitorios de la rue de France sigue disponible? ¿Podemos visitarlo el sábado?", "مرحبًا، هل ما زالت الشقة ذات الغرفتين في شارع فرنسا متاحة؟ هل يمكننا زيارتها يوم السبت؟"], "Bonjour ! Oui, il est disponible, 1 450 € charges comprises. Samedi je peux vous proposer 10 h 30 ou 15 h. Vous cherchez pour quand ?": ["Hello! Yes, it's available, €1,450 with charges included. On Saturday I can offer 10:30 or 15:00. When are you looking to move?", "¡Hola! Sí, está disponible, 1450 € gastos incluidos. El sábado puedo ofrecerle las 10:30 o las 15:00. ¿Para cuándo lo busca?", "مرحبًا! نعم، متاحة بـ1450 يورو شاملة الرسوم. يوم السبت يمكنني أن أقترح 10:30 أو 15:00. متى تريدون الانتقال؟"], "10h30 parfait, pour janvier": ["10:30 is perfect, for January", "Las 10:30 perfecto, para enero", "10:30 ممتاز، لشهر يناير"], "Bonsoir, vous avez une place demain pour un brushing ?": ["Good evening, do you have a slot tomorrow for a blow-dry?", "Buenas noches, ¿tienen hueco mañana para un brushing?", "مساء الخير، هل لديكم موعد غدًا لتصفيف الشعر؟"], "Bonsoir ! Oui, demain à 10 h ou 16 h. Le brushing est à 25 €.": ["Good evening! Yes, tomorrow at 10:00 or 16:00. A blow-dry is €25.", "¡Buenas noches! Sí, mañana a las 10:00 o a las 16:00. El brushing cuesta 25 €.", "مساء النور! نعم، غدًا الساعة 10:00 أو 16:00. التصفيف بـ25 يورو."], "16 h, merci": ["16:00, thank you", "A las 16:00, gracias", "الساعة 16:00، شكرًا"], "Bonjour, vidange + plaquettes avant sur une Clio 4, c'est combien ?": ["Hello, how much for an oil change and front brake pads on a Clio 4?", "Hola, ¿cuánto cuesta el cambio de aceite y las pastillas delanteras de un Clio 4?", "مرحبًا، كم يكلّف تغيير الزيت وفحمات الفرامل الأمامية لسيارة كليو 4؟"], "Bonjour ! Vidange avec filtre 89 €, plaquettes avant 120 €, pose comprise. Demain 9 h ou 14 h, ça vous va ?": ["Hello! Oil change with filter €89, front pads €120, fitting included. Does tomorrow at 9:00 or 14:00 suit you?", "¡Hola! Cambio de aceite con filtro 89 €, pastillas delanteras 120 €, montaje incluido. ¿Le va bien mañana a las 9:00 o a las 14:00?", "مرحبًا! تغيير الزيت مع الفلتر 89 يورو، والفحمات الأمامية 120 يورو مع التركيب. هل يناسبكم غدًا الساعة 9:00 أو 14:00؟"], "Bonjour, mon chien doit faire son vaccin. Vous avez un rendez-vous cette semaine ?": ["Hello, my dog is due for a vaccination. Do you have an appointment this week?", "Hola, mi perro tiene que vacunarse. ¿Tienen cita esta semana?", "مرحبًا، كلبي يحتاج إلى التطعيم. هل لديكم موعد هذا الأسبوع؟"], "Bonjour ! Oui : jeudi à 11 h ou vendredi à 17 h 30. Le vaccin annuel est à 65 €.": ["Hello! Yes: Thursday at 11:00 or Friday at 17:30. The yearly vaccination is €65.", "¡Hola! Sí: jueves a las 11:00 o viernes a las 17:30. La vacuna anual cuesta 65 €.", "مرحبًا! نعم: الخميس الساعة 11:00 أو الجمعة الساعة 17:30. التطعيم السنوي بـ65 يورو."], "Bonjour, vous pouvez livrer un bouquet demain pour l'anniversaire de ma mère ?": ["Hello, can you deliver a bouquet tomorrow for my mother's birthday?", "Hola, ¿pueden entregar un ramo mañana para el cumpleaños de mi madre?", "مرحبًا، هل يمكنكم توصيل باقة غدًا لعيد ميلاد أمي؟"], "Bonjour ! Oui, livraison demain à Nice. Bouquet à 35, 55 ou 80 €, quel budget ? Et que voulez-vous écrire sur la carte ?": ["Hello! Yes, delivery tomorrow in Nice. Bouquets at €35, €55 or €80, what's your budget? And what would you like on the card?", "¡Hola! Sí, entrega mañana en Niza. Ramos de 35, 55 u 80 €, ¿qué presupuesto tiene? ¿Y qué quiere escribir en la tarjeta?", "مرحبًا! نعم، التوصيل غدًا في نيس. باقات بـ35 أو 55 أو 80 يورو، ما ميزانيتكم؟ وماذا تريدون أن نكتب على البطاقة؟"], "Bonsoir, j'ai une fuite sous l'évier, vous pouvez passer demain ?": ["Good evening, I have a leak under the sink, can you come tomorrow?", "Buenas noches, tengo una fuga debajo del fregadero, ¿puede venir mañana?", "مساء الخير، عندي تسرّب تحت المغسلة، هل يمكنكم المجيء غدًا؟"], "Bonsoir ! Oui. Vous êtes dans quel quartier ? Le déplacement est à 39 €, offert si vous acceptez le devis.": ["Good evening! Yes. Which neighbourhood are you in? The call-out is €39, free if you accept the quote.", "¡Buenas noches! Sí. ¿En qué barrio está? El desplazamiento cuesta 39 €, gratis si acepta el presupuesto.", "مساء النور! نعم. في أي حي أنتم؟ التنقل بـ39 يورو، ومجاني إذا قبلتم عرض السعر."], "Voir un site de fleuriste": ["See a florist website", "Ver una web de floristería", "شاهد موقع محل زهور"], "Voir un site de garage": ["See a garage website", "Ver una web de taller", "شاهد موقع ورشة سيارات"], "Voir un site d'artisan": ["See a tradesperson website", "Ver una web de profesional", "شاهد موقع حرفي"], "Voir un site de clinique": ["See a clinic website", "Ver una web de clínica", "شاهد موقع عيادة بيطرية"], "Services": ["Services", "Servicios", "الخدمات"], "Vos pertes": ["Your losses", "Sus pérdidas", "خسائرك"], "Métiers": ["Industries", "Sectores", "المهن"], "Tarifs": ["Pricing", "Precios", "الأسعار"], "Questions": ["FAQ", "Preguntas", "الأسئلة"], "Réserver une démo": ["Book a demo", "Reservar una demo", "احجز عرضًا تجريبيًا"], "23 h 47.": ["11:47 p.m.", "23:47.", "الساعة 23:47."], "Un client vous écrit. Quadria lui répond.": ["A customer messages you. Quadria replies.", "Un cliente le escribe. Quadria le responde.", "زبون يراسلك. Quadria تردّ عليه."], "Vos clients vous écrivent sur WhatsApp : ils reçoivent aussitôt le lien de votre assistant, qui donne vos prix et réserve le rendez-vous. Pendant que vous travaillez, et même quand vous dormez.": ["Your customers message you on WhatsApp: they instantly receive the link to your assistant, which gives your prices and books the appointment. While you work, and even while you sleep.", "Sus clientes le escriben por WhatsApp: reciben al instante el enlace de su asistente, que da sus precios y reserva la cita. Mientras usted trabaja, e incluso mientras duerme.", "يراسلك زبائنك على واتساب، فيتلقّون فورًا رابط مساعدك الذي يعرض أسعارك ويحجز الموعد. أثناء عملك، وحتى أثناء نومك."], "Réserver une démo gratuite": ["Book a free demo", "Reservar una demo gratuita", "احجز عرضًا تجريبيًا مجانيًا"], "Calculer ce que je perds": ["Calculate what I'm losing", "Calcular lo que pierdo", "احسب ما أخسره"], "Installé en 48 h": ["Set up in 48 hours", "Instalado en 48 h", "جاهز خلال 48 ساعة"], "Sans engagement": ["No commitment", "Sin compromiso", "بدون التزام"], "Votre numéro WhatsApp ne change pas": ["Your WhatsApp number stays the same", "Su número de WhatsApp no cambia", "رقم واتساب الخاص بك لا يتغيّر"], "Exemple avec l'option IA (bientôt disponible), qui répondra dans plus de 30 langues. Choisissez-en une pour la rejouer.": ["Example with the AI option (coming soon), which will reply in over 30 languages. Pick one to replay it.", "Ejemplo con la opción IA (próximamente), que responderá en más de 30 idiomas. Elija uno para volver a verlo.", "مثال مع خيار الذكاء الاصطناعي (قريبًا)، الذي سيردّ بأكثر من 30 لغة. اختر لغة لإعادة المحادثة."], "Combien vous coûtent les messages sans réponse ?": ["How much do unanswered messages cost you?", "¿Cuánto le cuestan los mensajes sin respuesta?", "كم تكلّفك الرسائل التي تبقى بلا ردّ؟"], "Un client qui attend trop va voir ailleurs. Répondez à 4 questions simples : on vous montre combien ça vous coûte chaque mois. Gratuit, rien n'est enregistré.": ["A customer who waits too long goes elsewhere. Answer 4 simple questions and we'll show you what it costs you each month. Free, nothing is saved.", "Un cliente que espera demasiado se va a otro sitio. Responda a 4 preguntas sencillas y le mostramos cuánto le cuesta cada mes. Gratis, no se guarda nada.", "الزبون الذي ينتظر طويلًا يذهب إلى غيرك. أجب عن 4 أسئلة بسيطة، وسنُريك كم يكلّفك ذلك كل شهر. مجانًا، ولا يُحفظ أي شيء."], "Combien de messages recevez-vous par semaine ?": ["How many messages do you get per week?", "¿Cuántos mensajes recibe por semana?", "كم رسالة تتلقّى في الأسبوع؟"], "Sur 10 messages, combien attendent plus d'une heure votre réponse ?": ["Out of 10 messages, how many wait more than an hour for your reply?", "De cada 10 mensajes, ¿cuántos esperan más de una hora su respuesta?", "من كل 10 رسائل، كم رسالة تنتظر ردّك أكثر من ساعة؟"], "Sur 10 personnes qui vous écrivent, combien finissent par réserver ?": ["Out of 10 people who message you, how many end up booking?", "De cada 10 personas que le escriben, ¿cuántas acaban reservando?", "من كل 10 أشخاص يراسلونك، كم شخصًا يحجز في النهاية؟"], "Combien dépense un client en moyenne chez vous ?": ["How much does a customer spend with you on average?", "¿Cuánto gasta un cliente de media en su negocio?", "كم ينفق الزبون عندك في المتوسط؟"], "de chiffre d'affaires qui vous échappe chaque mois, à peu près.": ["in revenue slipping away every month, roughly.", "de facturación que se le escapa cada mes, aproximadamente.", "من الإيرادات تضيع منك كل شهر تقريبًا."], "Récupérer ces clients": ["Win these customers back", "Recuperar estos clientes", "استرجع هؤلاء الزبائن"], "Le calcul : les messages du mois qui attendent trop × ceux qui auraient réservé × ce qu'ils dépensent. C'est une estimation, pas une promesse de résultat.": ["The math: messages per month that wait too long × those who would have booked × what they spend. It's an estimate, not a promise of results.", "El cálculo: mensajes del mes que esperan demasiado × los que habrían reservado × lo que gastan. Es una estimación, no una promesa de resultados.", "طريقة الحساب: رسائل الشهر التي تنتظر طويلًا × من كانوا سيحجزون × ما ينفقونه. إنه تقدير، وليس وعدًا بنتيجة."], "Trois étapes, et vous n'y touchez plus.": ["Three steps, then you never touch it again.", "Tres pasos, y no tiene que tocar nada más.", "ثلاث خطوات، ثم لا تحتاج إلى أي تدخّل."], "On regarde votre cas": ["We look at your business", "Analizamos su caso", "ندرس حالتك"], "15 minutes en visio. Vous nous dites vos services, vos prix et vos horaires. On vous montre l'assistant sur vos vrais messages.": ["A 15-minute video call. You tell us your services, prices and opening hours. We show you the assistant on your real messages.", "15 minutos por videollamada. Nos cuenta sus servicios, precios y horarios. Le mostramos el asistente con sus mensajes reales.", "15 دقيقة عبر مكالمة فيديو. تخبرنا بخدماتك وأسعارك ومواعيد العمل، ونُريك المساعد على رسائلك الحقيقية."], "On l'installe": ["We set it up", "Lo instalamos", "نقوم بتركيبه"], "En 48 h, adapté à vos prestations, vos prix et vos horaires. Votre numéro WhatsApp reste le même.": ["Within 48 hours, tailored to your services, prices and hours. Your WhatsApp number stays the same.", "En 48 h, adaptado a sus servicios, precios y horarios. Su número de WhatsApp sigue siendo el mismo.", "خلال 48 ساعة، مُكيَّف مع خدماتك وأسعارك ومواعيدك. ويبقى رقم واتساب الخاص بك كما هو."], "Il répond, vous encaissez": ["It replies, you get paid", "Él responde, usted cobra", "هو يردّ، وأنت تكسب"], "Vous recevez un résumé de chaque conversation. Vous reprenez la main quand vous voulez, d'un message.": ["You get a summary of every conversation. Take back control whenever you like, with a single message.", "Recibe un resumen de cada conversación. Retoma el control cuando quiera, con un solo mensaje.", "تتلقّى ملخّصًا لكل محادثة، ويمكنك استعادة التحكّم متى شئت برسالة واحدة."], "Tout ce qui fait venir vos clients.": ["Everything that brings customers in.", "Todo lo que atrae a sus clientes.", "كل ما يجلب لك الزبائن."], "L'assistant WhatsApp est notre service principal. Autour de lui, on s'occupe aussi de votre image en ligne. La démo est offerte, pour vous montrer ce que ça change.": ["The WhatsApp assistant is our core service. Around it, we also take care of your online image. The demo is free, to show you the difference it makes.", "El asistente de WhatsApp es nuestro servicio principal. A su alrededor, también cuidamos su imagen en internet. La demo es gratuita, para mostrarle lo que cambia.", "مساعد واتساب هو خدمتنا الأساسية، ونهتمّ إلى جانبه بصورتك على الإنترنت. العرض التجريبي مجاني لنُريك الفرق."], "Assistant WhatsApp": ["WhatsApp assistant", "Asistente de WhatsApp", "مساعد واتساب"], "Audit digital": ["Digital audit", "Auditoría digital", "تدقيق رقمي"], "Audit marketing": ["Marketing audit", "Auditoría de marketing", "تدقيق تسويقي"], "Community management": ["Social media management", "Gestión de redes sociales", "إدارة مواقع التواصل"], "Chaque message reçoit une réponse, à toute heure.": ["Every message gets a reply, at any hour.", "Cada mensaje recibe una respuesta, a cualquier hora.", "كل رسالة تحصل على ردّ، في أي ساعة."], "L'assistant répond, donne vos prix et réserve le rendez-vous. C'est le cœur de Quadria.": ["The assistant replies, gives your prices and books the appointment. It's the heart of Quadria.", "El asistente responde, da sus precios y reserva la cita. Es el corazón de Quadria.", "المساعد يردّ ويعرض أسعارك ويحجز الموعد. إنه قلب Quadria."], "Réponse immédiate, 24 h/24": ["Instant reply, 24/7", "Respuesta inmediata, 24 h", "ردّ فوري، على مدار الساعة"], "Vos prix et vos rendez-vous": ["Your prices and appointments", "Sus precios y sus citas", "أسعارك ومواعيدك"], "Résumé de chaque conversation": ["Summary of every conversation", "Resumen de cada conversación", "ملخّص لكل محادثة"], "Gratuit": ["Free", "Gratis", "مجاني"], "Démo de 15 min sur vos vrais messages": ["15-min demo on your real messages", "Demo de 15 min con sus mensajes reales", "عرض تجريبي لمدة 15 دقيقة على رسائلك الحقيقية"], "Payant": ["Paid", "De pago", "مدفوع"], "Abonnement à partir de 49 € par mois": ["Subscription from €49 per month", "Suscripción desde 49 € al mes", "اشتراك ابتداءً من 49 يورو شهريًا"], "Voir les tarifs": ["See pricing", "Ver precios", "اطّلع على الأسعار"], "Ce que voit un client quand il vous cherche.": ["What a customer sees when they look you up.", "Lo que ve un cliente cuando le busca.", "ما يراه الزبون عندما يبحث عنك."], "Fiche Google, site, avis, réseaux, vitesse de réponse : on passe tout au crible et on classe les problèmes par ce qu'ils vous coûtent.": ["Google profile, website, reviews, social media, response time: we go through everything and rank the problems by what they cost you.", "Ficha de Google, web, reseñas, redes, rapidez de respuesta: lo revisamos todo y clasificamos los problemas según lo que le cuestan.", "ملفك على Google، موقعك الإلكتروني، التقييمات، الشبكات الاجتماعية، سرعة الردّ: نفحص كل شيء ونرتّب المشاكل حسب ما تكلّفك."], "Fiche Google et avis clients": ["Google profile and customer reviews", "Ficha de Google y reseñas", "ملفك التجاري على Google وتقييمات الزبائن"], "Site : vitesse, mobile, référencement local": ["Website: speed, mobile, local SEO", "Web: velocidad, móvil, SEO local", "الموقع الإلكتروني: السرعة، العرض على الهاتف، الظهور المحلي في البحث"], "Temps de réponse aux messages": ["Message response time", "Tiempo de respuesta a los mensajes", "مدة الردّ على الرسائل"], "Votre score sur 100 et vos 3 problèmes les plus urgents": ["Your score out of 100 and your 3 most urgent problems", "Su puntuación sobre 100 y sus 3 problemas más urgentes", "نتيجتك من 100 وأكثر 3 مشاكل إلحاحًا"], "Rapport complet et plan d'action pas à pas, 149 €, déduits si vous vous abonnez": ["Full report and step-by-step action plan, €149, deducted if you subscribe", "Informe completo y plan de acción paso a paso, 149 €, descontados si se suscribe", "تقرير كامل وخطة عمل خطوة بخطوة، 149 يورو تُخصم إذا اشتركت"], "Faire l'audit gratuit": ["Take the free audit", "Hacer la auditoría gratuita", "قم بالتدقيق المجاني"], "Vos offres, vos prix, vos concurrents.": ["Your offers, your prices, your competitors.", "Sus ofertas, sus precios, sus competidores.", "عروضك، أسعارك، منافسوك."], "On compare votre offre à celle des concurrents de votre quartier, et on vous dit quoi changer pour vendre plus.": ["We compare your offer with competitors in your area and tell you what to change to sell more.", "Comparamos su oferta con la de los competidores de su barrio y le decimos qué cambiar para vender más.", "نقارن عرضك بعروض المنافسين في حيّك، ونخبرك بما يجب تغييره لتبيع أكثر."], "Analyse de 5 concurrents proches": ["Analysis of 5 nearby competitors", "Análisis de 5 competidores cercanos", "تحليل 5 منافسين قريبين"], "Positionnement et prix": ["Positioning and pricing", "Posicionamiento y precios", "التموضع والأسعار"], "Message et visuels": ["Messaging and visuals", "Mensaje y elementos visuales", "الرسالة والصور"], "Échange de 15 min sur votre situation": ["15-min chat about your situation", "Charla de 15 min sobre su situación", "محادثة لمدة 15 دقيقة حول وضعك"], "Audit complet et recommandations, 290 €": ["Full audit and recommendations, €290", "Auditoría completa y recomendaciones, 290 €", "تدقيق كامل وتوصيات، 290 يورو"], "Demander l'audit": ["Request the audit", "Solicitar la auditoría", "اطلب التدقيق"], "Vos réseaux tenus, sans y passer vos soirées.": ["Your social media handled, without giving up your evenings.", "Sus redes al día, sin pasar sus noches en ellas.", "حساباتك على مواقع التواصل مُدارة، دون أن تقضي أمسياتك عليها."], "Instagram, Facebook, Google : on publie pour vous et on répond aux commentaires. Les messages privés passent par votre assistant.": ["Instagram, Facebook, Google: we post for you and reply to comments. Private messages go through your assistant.", "Instagram, Facebook, Google: publicamos por usted y respondemos a los comentarios. Los mensajes privados pasan por su asistente.", "إنستغرام، فيسبوك، Google: ننشر نيابة عنك ونردّ على التعليقات. أمّا الرسائل الخاصة فتمرّ عبر مساعدك."], "Calendrier de publications": ["Posting calendar", "Calendario de publicaciones", "جدول المنشورات"], "Photos et vidéos de votre activité": ["Photos and videos of your business", "Fotos y vídeos de su negocio", "صور وفيديوهات لنشاطك"], "Bilan mensuel des résultats": ["Monthly results report", "Balance mensual de resultados", "تقرير شهري عن النتائج"], "Échange de 15 min sur vos réseaux": ["15-min chat about your social media", "Charla de 15 min sobre sus redes", "محادثة لمدة 15 دقيقة حول حساباتك"], "Inclus dans l'offre Premium (4 publications par mois). Formule complète à partir de 390 € par mois": ["Included in the Premium plan (4 posts per month). Full package from €390 per month", "Incluido en el plan Premium (4 publicaciones al mes). Fórmula completa desde 390 € al mes", "مُضمَّن في عرض Premium (4 منشورات شهريًا). الباقة الكاملة ابتداءً من 390 يورو شهريًا"], "En parler": ["Let's talk", "Hablemos", "لنتحدّث"], "Il parle votre métier.": ["It speaks your trade.", "Habla el idioma de su oficio.", "يتحدّث لغة مهنتك."], "Agence immobilière": ["Real estate agency", "Inmobiliaria", "وكالة عقارية"], "Salon de coiffure & beauté": ["Hair & beauty salon", "Peluquería y estética", "صالون تصفيف الشعر والتجميل"], "Garage": ["Car garage", "Taller mecánico", "ورشة سيارات"], "Clinique vétérinaire": ["Vet clinic", "Clínica veterinaria", "عيادة بيطرية"], "Fleuriste": ["Florist", "Floristería", "محل زهور"], "Artisan": ["Tradesperson", "Profesional de oficios", "أصحاب الحِرف"], "Chaque acquéreur rappelé, chaque visite calée.": ["Every buyer called back, every viewing booked.", "Cada comprador atendido, cada visita agendada.", "كل مشترٍ يُعاد الاتصال به، وكل زيارة تُحدَّد."], "Les demandes arrivent le soir et le week-end, quand l'agence est fermée. L'assistant qualifie le projet et propose un créneau de visite.": ["Enquiries come in at night and at weekends, when the agency is closed. The assistant qualifies the project and offers a viewing slot.", "Las solicitudes llegan por la noche y el fin de semana, cuando la agencia está cerrada. El asistente califica el proyecto y propone una hora de visita.", "تصل الطلبات مساءً وفي عطلة نهاية الأسبوع حين تكون الوكالة مغلقة. يقيّم المساعد المشروع ويقترح موعدًا للزيارة."], "Questions de qualification : budget, secteur, délai, financement": ["Qualifying questions: budget, area, timeline, financing", "Preguntas de calificación: presupuesto, zona, plazo, financiación", "أسئلة التقييم: الميزانية، الحي، المدة، التمويل"], "Proposition de créneaux de visite": ["Viewing slots offered", "Propuesta de horarios de visita", "اقتراح مواعيد للزيارة"], "Fiche acquéreur envoyée à l'agent concerné": ["Buyer profile sent to the right agent", "Ficha del comprador enviada al agente correspondiente", "ملف المشتري يُرسَل إلى الوكيل المعني"], "Relance automatique après la visite": ["Automatic follow-up after the viewing", "Seguimiento automático tras la visita", "متابعة تلقائية بعد الزيارة"], "bientôt": ["coming soon", "próximamente", "قريبًا"], "Voir un site d'agence": ["See an agency website", "Ver una web de agencia", "شاهد موقع وكالة"], "Essayer la démo": ["Try the demo", "Probar la demo", "جرّب العرض التجريبي"], "Un agenda plein et moins de rendez-vous oubliés.": ["A full diary and fewer missed appointments.", "Una agenda llena y menos citas olvidadas.", "جدول مواعيد ممتلئ ومواعيد منسيّة أقل."], "Vos clientes réservent à toute heure, choisissent leur prestation et même leur coiffeuse.": ["Your clients book at any hour, choose their service and even their stylist.", "Sus clientas reservan a cualquier hora, eligen su servicio e incluso su peluquera.", "تحجز زبوناتك في أي ساعة، ويخترن الخدمة وحتى مصفّفة الشعر."], "Choix de la prestation, de la coiffeuse et du créneau": ["Choice of service, stylist and time slot", "Elección del servicio, la peluquera y la hora", "اختيار الخدمة ومصفّفة الشعر والموعد"], "Acompte en ligne au moment de réserver": ["Online deposit when booking", "Anticipo en línea al reservar", "دفع عربون عبر الإنترنت عند الحجز"], "Rappel la veille sur WhatsApp": ["Reminder the day before on WhatsApp", "Recordatorio la víspera por WhatsApp", "تذكير على واتساب قبل الموعد بيوم"], "Demande d'avis Google après le passage": ["Google review request after the visit", "Solicitud de reseña en Google tras la visita", "طلب تقييم على Google بعد الزيارة"], "Le devis part pendant que vous êtes sous la voiture.": ["The quote goes out while you're under the car.", "El presupuesto sale mientras usted está bajo el coche.", "يُرسَل عرض السعر وأنت تحت السيارة."], "Les mains dans le moteur, vous ne pouvez pas répondre. L'assistant donne vos tarifs et propose un passage.": ["With your hands in the engine, you can't reply. The assistant gives your rates and offers a slot.", "Con las manos en el motor, no puede responder. El asistente da sus tarifas y propone una cita.", "يداك في المحرّك ولا تستطيع الردّ. المساعد يعرض أسعارك ويقترح موعدًا."], "Devis à partir de votre grille de prix": ["Quotes based on your price list", "Presupuestos según su tarifa", "عروض أسعار حسب لائحة أسعارك"], "Prise de rendez-vous à l'atelier": ["Workshop appointment booking", "Citas en el taller", "حجز المواعيد في الورشة"], "Message quand le véhicule est prêt": ["Message when the vehicle is ready", "Mensaje cuando el vehículo está listo", "رسالة عندما تصبح السيارة جاهزة"], "Facture envoyée sur WhatsApp": ["Invoice sent on WhatsApp", "Factura enviada por WhatsApp", "فاتورة تُرسَل عبر واتساب"], "Les urgences triées, l'accueil soulagé.": ["Emergencies sorted, front desk relieved.", "Urgencias filtradas, recepción aliviada.", "الحالات المستعجلة مُصنَّفة، والاستقبال مرتاح."], "L'assistant prend les rendez-vous courants et oriente immédiatement les vraies urgences vers votre ligne.": ["The assistant books routine appointments and immediately directs real emergencies to your phone line.", "El asistente gestiona las citas habituales y deriva al instante las urgencias reales a su teléfono.", "يحجز المساعد المواعيد العادية ويوجّه الحالات المستعجلة فورًا إلى هاتفك."], "Rendez-vous vaccins et consultations": ["Vaccination and consultation appointments", "Citas para vacunas y consultas", "مواعيد التلقيح والاستشارات"], "Rappels de vaccins automatiques": ["Automatic vaccine reminders", "Recordatorios automáticos de vacunas", "تذكير تلقائي بمواعيد التلقيح"], "Orientation des urgences vers l'équipe": ["Emergencies routed to the team", "Derivación de urgencias al equipo", "توجيه الحالات المستعجلة إلى الفريق"], "Réponses aux questions pratiques": ["Answers to practical questions", "Respuestas a preguntas prácticas", "أجوبة عن الأسئلة العملية"], "Vos clients composent leur bouquet, vous n'avez plus qu'à le réaliser.": ["Your customers design their bouquet, you just make it.", "Sus clientes diseñan su ramo, usted solo tiene que hacerlo.", "زبائنك يصمّمون باقة الزهور بأنفسهم، وما عليك إلا تنفيذها."], "Ambiance de couleurs, choix des fleurs, emballage, budget, date et mot pour la carte : la commande arrive complète.": ["Colour scheme, choice of flowers, wrapping, budget, date and card message: the order arrives complete.", "Ambiente de colores, elección de flores, envoltorio, presupuesto, fecha y mensaje para la tarjeta: el pedido llega completo.", "الألوان، اختيار الزهور، التغليف، الميزانية، التاريخ ونص بطاقة الإهداء: يصلك الطلب كاملًا."], "Bouquet sur mesure : couleurs, fleurs et emballage": ["Custom bouquet: colours, flowers and wrapping", "Ramo a medida: colores, flores y envoltorio", "باقة زهور حسب الطلب: الألوان والزهور والتغليف"], "Occasion, budget et date de livraison": ["Occasion, budget and delivery date", "Ocasión, presupuesto y fecha de entrega", "المناسبة والميزانية وتاريخ التوصيل"], "Livraison ou retrait en boutique": ["Delivery or in-store pickup", "Entrega o recogida en tienda", "التوصيل أو الاستلام من المحل"], "Mot pour la carte noté directement": ["Card message recorded directly", "Mensaje de la tarjeta anotado directamente", "تسجيل نص بطاقة الإهداء مباشرة"], "Demandes de devis pour mariages et événements": ["Quote requests for weddings and events", "Solicitudes de presupuesto para bodas y eventos", "طلبات عروض أسعار للأعراس والمناسبات"], "Les urgences ne restent plus sur le répondeur.": ["Emergencies no longer sit on voicemail.", "Las urgencias ya no se quedan en el contestador.", "الحالات المستعجلة لم تعد تبقى على المجيب الآلي."], "Plombier, électricien, chauffagiste : l'assistant trie l'urgence, note le quartier et vous transmet une demande claire.": ["Plumber, electrician, heating engineer: the assistant sorts the urgency, notes the area and sends you a clear request.", "Fontanero, electricista, calefactor: el asistente clasifica la urgencia, anota el barrio y le envía una solicitud clara.", "سبّاك، كهربائي، تقني تدفئة: يحدّد المساعد درجة الاستعجال، ويسجّل الحي، ويرسل لك طلبًا واضحًا."], "Type de panne et niveau d'urgence": ["Type of fault and urgency level", "Tipo de avería y nivel de urgencia", "نوع العطل ودرجة الاستعجال"], "Quartier et coordonnées du client": ["Customer's area and contact details", "Barrio y datos de contacto del cliente", "حيّ الزبون ومعلومات الاتصال به"], "Prix du déplacement annoncé d'emblée": ["Call-out fee stated upfront", "Precio del desplazamiento indicado desde el principio", "سعر التنقّل يُعلَن منذ البداية"], "Demandes de devis pour les rénovations": ["Quote requests for renovations", "Solicitudes de presupuesto para reformas", "طلبات عروض أسعار لأشغال التجديد"], "Des prix d'attaque. Sans engagement.": ["Sharp prices. No commitment.", "Precios imbatibles. Sin compromiso.", "أسعار تنافسية. بدون التزام."], "Un abonnement qui coûte moins qu'un seul client perdu par mois. Vous arrêtez quand vous voulez.": ["A subscription that costs less than one lost customer a month. Stop whenever you want.", "Una suscripción que cuesta menos que un solo cliente perdido al mes. Lo deja cuando quiera.", "اشتراك يكلّف أقل من زبون واحد ضائع في الشهر. يمكنك التوقّف متى شئت."], "Mensuel": ["Monthly", "Mensual", "شهري"], "Annuel, 2 mois offerts": ["Yearly, 2 months free", "Anual, 2 meses gratis", "سنوي، شهران مجانًا"], "Pour ne plus rater de demande": ["Never miss an enquiry again", "Para no perder ninguna solicitud", "حتى لا تفوتك أي طلبات"], "/mois": ["/month", "/mes", "/شهريًا"], "Assistant de réservation à vos prix": ["Booking assistant with your prices", "Asistente de reservas con sus precios", "مساعد حجز بأسعارك"], "Messages automatiques sur votre WhatsApp": ["Automatic messages on your WhatsApp", "Mensajes automáticos en su WhatsApp", "رسائل تلقائية على واتساب الخاص بك"], "Lien sur votre fiche Google et Instagram": ["Link on your Google profile and Instagram", "Enlace en su ficha de Google e Instagram", "رابط على ملفك التجاري في Google وعلى إنستغرام"], "Résumé de chaque demande": ["Summary of every enquiry", "Resumen de cada solicitud", "ملخّص لكل طلب"], "Support par e-mail": ["Email support", "Soporte por correo electrónico", "دعم عبر البريد الإلكتروني"], "Démarrer avec Essentiel": ["Start with Essentiel", "Empezar con Essentiel", "ابدأ مع Essentiel"], "Recommandé": ["Recommended", "Recomendado", "موصى به"], "Pour un assistant à votre image": ["An assistant that reflects your brand", "Un asistente a su imagen", "مساعد يعكس هويّة محلّك"], "Tout Essentiel": ["Everything in Essentiel", "Todo lo de Essentiel", "كل ما في Essentiel"], "Assistant entièrement personnalisé": ["Fully customised assistant", "Asistente totalmente personalizado", "مساعد مخصّص بالكامل"], "Suivi de vos demandes chaque semaine": ["Weekly enquiry follow-up", "Seguimiento semanal de sus solicitudes", "متابعة أسبوعية لطلباتك"], "Point mensuel de 30 min avec vous": ["30-min monthly check-in with you", "Reunión mensual de 30 min con usted", "لقاء شهري معك لمدة 30 دقيقة"], "Support prioritaire sur WhatsApp": ["Priority support on WhatsApp", "Soporte prioritario por WhatsApp", "دعم ذو أولوية عبر واتساب"], "Démarrer avec Pro": ["Start with Pro", "Empezar con Pro", "ابدأ مع Pro"], "Pour un vrai assistant dans WhatsApp": ["A real assistant inside WhatsApp", "Un verdadero asistente dentro de WhatsApp", "مساعد حقيقي داخل واتساب"], "Tout Pro": ["Everything in Pro", "Todo lo de Pro", "كل ما في Pro"], "Numéro WhatsApp dédié : l'assistant répond directement dans la conversation": ["Dedicated WhatsApp number: the assistant replies right in the chat", "Número de WhatsApp dedicado: el asistente responde directamente en la conversación", "رقم واتساب مخصّص: يردّ المساعد مباشرة داخل المحادثة"], "Community management léger : 4 publications par mois": ["Light social media management: 4 posts per month", "Gestión ligera de redes: 4 publicaciones al mes", "إدارة خفيفة لمواقع التواصل: 4 منشورات شهريًا"], "Bilan mensuel de vos résultats": ["Monthly report on your results", "Balance mensual de sus resultados", "تقرير شهري عن نتائجك"], "Démarrer avec Premium": ["Start with Premium", "Empezar con Premium", "ابدأ مع Premium"], "Sur mesure, avec accompagnement": ["Custom, with coaching", "A medida, con acompañamiento", "حسب الطلب، مع مرافقة"], "Un assistant conçu pour votre activité et un coaching individuel pour développer votre commerce. Places limitées.": ["An assistant built for your business and one-to-one coaching to grow it. Limited places.", "Un asistente diseñado para su actividad y coaching individual para hacer crecer su negocio. Plazas limitadas.", "مساعد مصمَّم لنشاطك، ومرافقة فردية لتطوير تجارتك. الأماكن محدودة."], "à partir de 390 € /mois": ["from €390 /month", "desde 390 € /mes", "ابتداءً من 390 يورو /شهريًا"], "La démo de 15 minutes est offerte : vous voyez l'assistant fonctionner sur votre cas avant de vous décider.": ["The 15-minute demo is free: you see the assistant working on your business before you decide.", "La demo de 15 minutos es gratuita: ve el asistente funcionando en su caso antes de decidir.", "العرض التجريبي لمدة 15 دقيقة مجاني: ترى المساعد يعمل على حالتك قبل أن تقرّر."], "Ce qu'on vous garantit, noir sur blanc.": ["What we guarantee you, in black and white.", "Lo que le garantizamos, por escrito.", "ما نضمنه لك، بكل وضوح."], "Vous arrêtez quand vous voulez, sans frais, d'un simple message.": ["Stop whenever you want, free of charge, with a simple message.", "Lo deja cuando quiera, sin coste, con un simple mensaje.", "تتوقّف متى شئت، دون رسوم، برسالة بسيطة."], "Vos données restent à vous": ["Your data stays yours", "Sus datos siguen siendo suyos", "بياناتك تبقى ملكك"], "En cas d'arrêt, on vous rend votre fichier clients en CSV.": ["If you stop, we give you back your customer list as a CSV file.", "Si lo deja, le devolvemos su fichero de clientes en CSV.", "إذا توقّفت، نعيد إليك ملف زبائنك بصيغة CSV."], "Votre numéro ne change pas": ["Your number stays the same", "Su número no cambia", "رقمك لا يتغيّر"], "Vos clients écrivent au même WhatsApp qu'avant.": ["Your customers message the same WhatsApp as before.", "Sus clientes escriben al mismo WhatsApp que antes.", "زبائنك يراسلون رقم واتساب نفسه كما من قبل."], "Vous gardez la main": ["You stay in control", "Usted mantiene el control", "التحكّم يبقى بيدك"], "Vous lisez tout, et vous reprenez une conversation à tout moment.": ["You read everything, and can take over a conversation at any time.", "Lo lee todo y puede retomar una conversación en cualquier momento.", "تقرأ كل شيء، ويمكنك استئناف أي محادثة في أي وقت."], "Vos questions.": ["Your questions.", "Sus preguntas.", "أسئلتكم."], "Combien de temps prend la mise en place ?": ["How long does setup take?", "¿Cuánto tarda la instalación?", "كم تستغرق عملية التركيب؟"], "48 h pour un assistant qui répond, donne vos prix et prend les rendez-vous. Il est adapté à vos prestations et à vos tarifs.": ["48 hours for an assistant that replies, gives your prices and books appointments. It's tailored to your services and rates.", "48 h para un asistente que responde, da sus precios y reserva citas. Está adaptado a sus servicios y tarifas.", "48 ساعة لمساعد يردّ ويعرض أسعارك ويحجز المواعيد، مُكيَّف مع خدماتك وأسعارك."], "Est-ce que je garde mon numéro WhatsApp ?": ["Do I keep my WhatsApp number?", "¿Conservo mi número de WhatsApp?", "هل أحتفظ برقم واتساب الخاص بي؟"], "Oui, et votre application WhatsApp Business aussi. Un message automatique répond tout de suite à vos clients et les envoie vers votre assistant. Vous continuez à lire et à répondre comme avant.": ["Yes, and your WhatsApp Business app too. An automatic message replies to your customers right away and sends them to your assistant. You keep reading and replying as before.", "Sí, y también su aplicación WhatsApp Business. Un mensaje automático responde enseguida a sus clientes y los lleva a su asistente. Usted sigue leyendo y respondiendo como antes.", "نعم، وتحتفظ أيضًا بتطبيق WhatsApp Business. رسالة تلقائية تردّ فورًا على زبائنك وتوجّههم إلى مساعدك، وتواصل القراءة والردّ كما من قبل."], "Et si mes clients m'écrivent sur Instagram, Messenger ou par SMS ?": ["What if my customers message me on Instagram, Messenger or by text?", "¿Y si mis clientes me escriben por Instagram, Messenger o SMS?", "وماذا لو راسلني زبائني على إنستغرام أو ماسنجر أو عبر رسالة نصية؟"], "L'assistant fonctionne partout : c'est un simple lien. On le place dans vos réponses automatiques Instagram et Messenger, sur votre fiche Google, votre site ou vos SMS. Même assistant, mêmes prix, sur tous vos canaux.": ["The assistant works everywhere: it's just a link. We add it to your Instagram and Messenger auto-replies, your Google profile, your website or your texts. Same assistant, same prices, on every channel.", "El asistente funciona en todas partes: es un simple enlace. Lo ponemos en sus respuestas automáticas de Instagram y Messenger, en su ficha de Google, su web o sus SMS. El mismo asistente, los mismos precios, en todos sus canales.", "المساعد يعمل في كل مكان: إنه مجرّد رابط. نضعه في ردودك التلقائية على إنستغرام وماسنجر، وفي صفحتك على Google، وموقعك، ورسائلك النصية. المساعد نفسه، والأسعار نفسها، على كل قنواتك."], "Et si l'assistant ne sait pas répondre ?": ["What if the assistant doesn't know the answer?", "¿Y si el asistente no sabe responder?", "وماذا لو لم يعرف المساعد الجواب؟"], "Il propose au client de laisser sa question et son numéro : vous la retrouvez dans votre résumé et vous le rappelez. Il n'invente jamais de prix ni de disponibilités.": ["It asks the customer to leave their question and number: you find it in your summary and call them back. It never makes up prices or availability.", "Propone al cliente dejar su pregunta y su número: usted la encuentra en su resumen y le llama. Nunca inventa precios ni disponibilidad.", "يقترح على الزبون أن يترك سؤاله ورقمه، فتجده في ملخّصك وتعاود الاتصال به. ولا يخترع أبدًا أسعارًا أو مواعيد."], "Quelles langues parle-t-il ?": ["Which languages does it speak?", "¿Qué idiomas habla?", "ما اللغات التي يتحدّثها؟"], "L'assistant standard répond en français. L'option IA, bientôt disponible, en parlera plus de 30, dont le français, la darija, l'arabe, l'anglais, l'espagnol, l'italien, l'allemand, le portugais, le turc, le russe, le chinois, le néerlandais, le polonais, le roumain, le grec, le suédois, l'ukrainien, l'hindi, le japonais, le coréen, le vietnamien, l'indonésien et le tchèque. Elle répondra dans la langue du client, même quand il mélange darija et français.": ["The standard assistant replies in French. The AI option, coming soon, will speak over 30 languages, including French, Darija, Arabic, English, Spanish, Italian, German, Portuguese, Turkish, Russian, Chinese, Dutch, Polish, Romanian, Greek, Swedish, Ukrainian, Hindi, Japanese, Korean, Vietnamese, Indonesian and Czech. It will reply in the customer's language, even when they mix Darija and French.", "El asistente estándar responde en francés. La opción IA, próximamente, hablará más de 30 idiomas, entre ellos francés, darija, árabe, inglés, español, italiano, alemán, portugués, turco, ruso, chino, neerlandés, polaco, rumano, griego, sueco, ucraniano, hindi, japonés, coreano, vietnamita, indonesio y checo. Responderá en el idioma del cliente, incluso cuando mezcle darija y francés.", "المساعد الأساسي يردّ بالفرنسية. أمّا خيار الذكاء الاصطناعي، المتوفّر قريبًا، فسيتحدّث أكثر من 30 لغة، منها الفرنسية والدارجة والعربية والإنجليزية والإسبانية والإيطالية والألمانية والبرتغالية والتركية والروسية والصينية والهولندية والبولندية والرومانية واليونانية والسويدية والأوكرانية والهندية واليابانية والكورية والفيتنامية والإندونيسية والتشيكية. وسيردّ بلغة الزبون، حتى عندما يمزج بين الدارجة والفرنسية."], "Je peux arrêter quand je veux ?": ["Can I stop whenever I want?", "¿Puedo dejarlo cuando quiera?", "هل يمكنني التوقّف متى شئت؟"], "Oui, l'abonnement est sans engagement. Vous arrêtez d'un message et on vous rend vos données.": ["Yes, there's no commitment. Stop with one message and we give you back your data.", "Sí, la suscripción no tiene compromiso. Lo deja con un mensaje y le devolvemos sus datos.", "نعم، الاشتراك بدون التزام. تتوقّف برسالة واحدة ونعيد إليك بياناتك."], "Qu'est-ce qui est gratuit ?": ["What's free?", "¿Qué es gratis?", "ما الذي يُقدَّم مجانًا؟"], "La démo de 15 minutes sur votre cas, le score de votre audit avec vos 3 problèmes prioritaires, et le calculateur de pertes. Tout le reste est payant, à prix d'attaque.": ["The 15-minute demo on your business, your audit score with your 3 priority problems, and the loss calculator. Everything else is paid, at sharp prices.", "La demo de 15 minutos con su caso, la puntuación de su auditoría con sus 3 problemas prioritarios y la calculadora de pérdidas. Todo lo demás es de pago, a precios imbatibles.", "العرض التجريبي لمدة 15 دقيقة على حالتك، ونتيجة التدقيق مع أهمّ 3 مشاكل، وحاسبة الخسائر. وكل ما تبقّى مدفوع بأسعار تنافسية."], "Ce soir, qui va répondre à vos clients ?": ["Tonight, who will answer your customers?", "Esta noche, ¿quién responderá a sus clientes?", "هذا المساء، من سيردّ على زبائنك؟"], "15 minutes pour voir l'assistant sur votre propre activité. Gratuit, sans carte bancaire.": ["15 minutes to see the assistant on your own business. Free, no credit card.", "15 minutos para ver el asistente en su propio negocio. Gratis, sin tarjeta.", "15 دقيقة لترى المساعد يعمل على نشاطك. مجانًا، ودون بطاقة بنكية."], "Réserver ma démo": ["Book my demo", "Reservar mi demo", "احجز عرضي التجريبي"], "Écrire sur WhatsApp": ["Message us on WhatsApp", "Escribir por WhatsApp", "راسلنا على واتساب"], "Mentions légales": ["Legal notice", "Aviso legal", "إشعار قانوني"], "Confidentialité": ["Privacy", "Privacidad", "الخصوصية"], "Contact": ["Contact", "Contacto", "اتصل بنا"], "© 2026 Quadria Studio. Nice, France et Casablanca, Maroc.": ["© 2026 Quadria Studio. Nice, France and Casablanca, Morocco.", "© 2026 Quadria Studio. Niza, Francia y Casablanca, Marruecos.", "© 2026 Quadria Studio. نيس، فرنسا والدار البيضاء، المغرب."], "Éditeur :": ["Publisher:", "Editor:", "الناشر:"], "Statut et SIRET :": ["Legal status and SIRET:", "Estatus y SIRET:", "الوضع القانوني ورقم SIRET:"], "en cours d'immatriculation.": ["registration in progress.", "en proceso de registro.", "التسجيل جارٍ حاليًا."], "Directeur de la publication :": ["Publication director:", "Director de la publicación:", "مدير النشر:"], "Hébergement :": ["Hosting:", "Alojamiento:", "الاستضافة:"], "Fermer": ["Close", "Cerrar", "إغلاق"], "Ce site ne dépose aucun cookie publicitaire. Le calculateur fonctionne dans votre navigateur : rien n'est envoyé ni enregistré.": ["This site sets no advertising cookies. The calculator runs in your browser: nothing is sent or saved.", "Este sitio no instala cookies publicitarias. La calculadora funciona en su navegador: no se envía ni se guarda nada.", "هذا الموقع لا يضع أي ملفات تعريف ارتباط إعلانية. الحاسبة تعمل داخل متصفّحك: لا يُرسَل ولا يُحفَظ أي شيء."], "Les rendez-vous passent par Calendly et les échanges par WhatsApp, chacun selon sa propre politique de confidentialité.": ["Appointments go through Calendly and messages through WhatsApp, each under its own privacy policy.", "Las citas pasan por Calendly y los mensajes por WhatsApp, cada uno según su propia política de privacidad.", "تمرّ المواعيد عبر Calendly والرسائل عبر واتساب، ولكلٍّ منهما سياسة الخصوصية الخاصة به."], "Pour toute demande sur vos données : slaoui.aymar@gmail.com.": ["For any request about your data: slaoui.aymar@gmail.com.", "Para cualquier solicitud sobre sus datos: slaoui.aymar@gmail.com.", "لأي طلب يتعلّق ببياناتك: slaoui.aymar@gmail.com."], "Quadria Studio, accueil": ["Quadria Studio, home", "Quadria Studio, inicio", "Quadria Studio، الصفحة الرئيسية"], "Facturation": ["Billing", "Facturación", "الفوترة"], "Langue de la conversation": ["Conversation language", "Idioma de la conversación", "لغة المحادثة"], "Quadria Studio — L'assistant WhatsApp des commerces de proximité": ["Quadria Studio — The WhatsApp assistant for local businesses", "Quadria Studio — El asistente de WhatsApp para comercios de barrio", "Quadria Studio — مساعد واتساب للمحلات التجارية المحلية"], "Études & satisfaction": ["Research & satisfaction", "Estudios y satisfacción", "الدراسات والرضا"], "Ce que vos clients pensent vraiment.": ["What your customers really think.", "Lo que sus clientes piensan de verdad.", "ما يفكّر فيه زبائنك حقًا."], "Après chaque passage, l'assistant demande à votre client son avis sur WhatsApp. Pour les projets plus larges, des études de marché menées par une chercheuse en marketing.": ["After each visit, the assistant asks your customer for feedback on WhatsApp. For bigger projects, market research led by a marketing researcher.", "Después de cada visita, el asistente pide su opinión al cliente por WhatsApp. Para proyectos más amplios, estudios de mercado dirigidos por una investigadora de marketing.", "بعد كل زيارة، يطلب المساعد رأي زبونك عبر واتساب. وللمشاريع الأكبر، دراسات سوق تُشرف عليها باحثة في التسويق."], "Baromètre de satisfaction après chaque visite": ["Satisfaction survey after every visit", "Barómetro de satisfacción tras cada visita", "مقياس الرضا بعد كل زيارة"], "Avis clients classés par thème": ["Customer feedback sorted by theme", "Opiniones de clientes clasificadas por tema", "آراء الزبائن مُصنَّفة حسب الموضوع"], "Études qualitatives et quantitatives": ["Qualitative and quantitative research", "Estudios cualitativos y cuantitativos", "دراسات نوعية وكمّية"], "Diagnostic et suivi de votre image de marque": ["Brand diagnosis and tracking", "Diagnóstico y seguimiento de su imagen de marca", "تشخيص صورة علامتك التجارية ومتابعتها"], "Échange de 15 min sur ce que vous voulez savoir de vos clients": ["15-min chat about what you want to learn from your customers", "Charla de 15 min sobre lo que quiere saber de sus clientes", "محادثة لمدة 15 دقيقة حول ما تريد معرفته عن زبائنك"], "Baromètre et études sur devis": ["Surveys and research on quote", "Barómetro y estudios bajo presupuesto", "مقياس الرضا والدراسات حسب عرض سعر"], "Écran de téléphone à 23 h 47 avec des messages et un appel restés sans réponse": ["Phone screen at 11:47 p.m. with unanswered messages and a missed call", "Pantalla de teléfono a las 23:47 con mensajes y una llamada sin responder", "شاشة هاتف في الساعة 23:47 عليها رسائل ومكالمة بلا ردّ"], "Appel manqué": ["Missed call", "Llamada perdida", "مكالمة فائتة"], "Karim : Vous faites les vidanges ?": ["Karim: Do you do oil changes?", "Karim: ¿Hacen cambios de aceite?", "كريم: هل تقومون بتغيير الزيت؟"], "Sofia : Il reste une place samedi ?": ["Sofia: Any slots left on Saturday?", "Sofía: ¿Queda hueco el sábado?", "صوفيا: هل بقي موعد يوم السبت؟"], "Le soir, le week-end, pendant un rendez-vous : ces messages restent sans réponse. Le lendemain matin, ces clients ont souvent réservé ailleurs.": ["In the evening, at weekends, during an appointment: these messages go unanswered. By the next morning, these customers have often booked elsewhere.", "Por la noche, el fin de semana, durante una cita: estos mensajes se quedan sin respuesta. A la mañana siguiente, estos clientes a menudo ya han reservado en otro sitio.", "في المساء، وفي عطلة نهاية الأسبوع، وأثناء موعد: تبقى هذه الرسائل بلا ردّ. وفي صباح اليوم التالي، يكون هؤلاء الزبائن قد حجزوا غالبًا عند غيرك."], "🌐 Rejouez la démo en 12 langues": ["🌐 Replay the demo in 12 languages", "🌐 Vea la demo en 12 idiomas", "🌐 أعد تشغيل العرض بـ12 لغة"], "Exemple avec l'option IA (bientôt disponible), qui répondra dans plus de 30 langues.": ["Example with the AI option (coming soon), which will reply in over 30 languages.", "Ejemplo con la opción IA (próximamente), que responderá en más de 30 idiomas.", "مثال مع خيار الذكاء الاصطناعي (قريبًا)، الذي سيردّ بأكثر من 30 لغة."], "Études de marché": ["Market research", "Estudios de mercado", "دراسات السوق"], "Comprendre votre marché, vos clients et votre image.": ["Understand your market, your customers and your image.", "Comprenda su mercado, sus clientes y su imagen.", "افهم سوقك وزبائنك وصورتك."], "Des études de marché qualitatives et quantitatives, menées par une chercheuse en marketing, pour décider sur des faits plutôt qu'à l'intuition.": ["Qualitative and quantitative market research, led by a marketing researcher, so you decide on facts rather than gut feeling.", "Estudios de mercado cualitativos y cuantitativos, dirigidos por una investigadora de marketing, para decidir con datos y no por intuición.", "دراسات سوق نوعية وكمّية تُشرف عليها باحثة في التسويق، لتتّخذ قراراتك بناءً على الحقائق لا على الحدس."], "Études qualitatives : entretiens et groupes de discussion": ["Qualitative research: interviews and focus groups", "Estudios cualitativos: entrevistas y grupos de discusión", "دراسات نوعية: مقابلات ومجموعات نقاش"], "Études quantitatives : questionnaires et analyse des résultats": ["Quantitative research: surveys and results analysis", "Estudios cuantitativos: cuestionarios y análisis de resultados", "دراسات كمّية: استبيانات وتحليل النتائج"], "Satisfaction client et test produit": ["Customer satisfaction and product testing", "Satisfacción del cliente y test de producto", "رضا الزبائن واختبار المنتجات"], "Questionnaire de satisfaction envoyé sur WhatsApp": ["Satisfaction survey sent on WhatsApp", "Cuestionario de satisfacción enviado por WhatsApp", "استبيان رضا يُرسَل عبر واتساب"], "Social listening : ce que l'on dit de vous sur les réseaux et les sites d'avis": ["Social listening: what people say about you on social media and review sites", "Social listening: lo que se dice de usted en redes sociales y webs de reseñas", "الإنصات الاجتماعي: ما يُقال عنك على مواقع التواصل ومواقع التقييمات"], "48 h pour un assistant qui répond, donne vos prix et prend les rendez-vous. Il est adapté à vos prestations et à vos tarifs. Pour un site complet, on fixe la date de livraison ensemble avant de commencer.": ["48 hours for an assistant that replies, gives your prices and books appointments. It's tailored to your services and rates. For a full website, we agree on the delivery date together before we start.", "48 h para un asistente que responde, da sus precios y reserva citas. Está adaptado a sus servicios y tarifas. Para una web completa, fijamos juntos la fecha de entrega antes de empezar.", "48 ساعة لمساعد يردّ ويعرض أسعارك ويحجز المواعيد، مُكيَّف مع خدماتك وأسعارك. أما الموقع الكامل، فنحدد معًا تاريخ التسليم قبل البدء."], "La démo de 15 minutes sur votre cas, le score de votre audit avec vos 3 problèmes prioritaires, et le calculateur de pertes. Tout le reste est payant, avec le prix annoncé avant de commencer.": ["The 15-minute demo on your business, your audit score with your 3 priority problems, and the loss calculator. Everything else is paid, with the price given before we start.", "La demo de 15 minutos sobre su caso, la puntuación de su auditoría con sus 3 problemas prioritarios y el calculador de pérdidas. Todo lo demás es de pago, con el precio anunciado antes de empezar.", "العرض التوضيحي لمدة 15 دقيقة على حالتك، ونتيجة التدقيق مع أهم 3 مشاكل لديك، وحاسبة الخسائر. كل ما عدا ذلك مدفوع، مع إعلان السعر قبل البدء."], "Un prix pour démarrer, puis 49 € par mois.": ["One price to start, then €49 a month.", "Un precio para empezar, luego 49 € al mes.", "سعر واحد للبدء، ثم 49 يورو شهريًا."], "Vous ne ratez plus les demandes qui arrivent pendant que vous travaillez. L'abonnement est sans engagement : vous arrêtez quand vous voulez.": ["You no longer miss the requests that come in while you're working. The subscription has no commitment: stop whenever you like.", "Ya no pierde las solicitudes que llegan mientras trabaja. La suscripción es sin compromiso: la deja cuando quiera.", "لن تفوتك بعد اليوم الطلبات التي تصل وأنت تعمل. الاشتراك دون التزام: توقف متى شئت."], "Vous ne savez pas ce que vous coûtent les messages sans réponse ?": ["Not sure what unanswered messages cost you?", "¿No sabe cuánto le cuestan los mensajes sin respuesta?", "لا تعرف كم تكلّفك الرسائل دون رد؟"], "Faire le calcul": ["Work it out", "Hacer el cálculo", "احسبها"], "Lancement : 490 € pour les 3 premiers clients": ["Launch price: €490 for the first 3 clients", "Lanzamiento: 490 € para los 3 primeros clientes", "سعر الإطلاق: 490 يورو لأول 3 عملاء"], "Le site qui répond": ["The website that answers", "La web que responde", "الموقع الذي يجيب"], "Vous n'avez pas de site, ou le vôtre ne répond à personne": ["You have no website, or yours answers no one", "No tiene web, o la suya no responde a nadie", "ليس لديك موقع، أو موقعك لا يجيب أحدًا"], "790 €": ["€790", "790 €", "790 يورو"], "149 €": ["€149", "149 €", "149 يورو"], "puis 49 € par mois": ["then €49 a month", "luego 49 € al mes", "ثم 49 يورو شهريًا"], "Vos clients ont une réponse tout de suite, même à 22 h": ["Your customers get an answer right away, even at 10 pm", "Sus clientes reciben respuesta al momento, incluso a las 22 h", "يحصل عملاؤك على رد فوري، حتى في العاشرة ليلًا"], "Leur demande arrive sur votre WhatsApp, déjà expliquée": ["Their request reaches your WhatsApp, already explained", "Su solicitud llega a su WhatsApp, ya explicada", "يصل طلبهم إلى واتساب الخاص بك مشروحًا"], "Un site à votre nom, facile à lire sur téléphone": ["A website in your name, easy to read on a phone", "Una web a su nombre, fácil de leer en el móvil", "موقع باسمك، سهل القراءة على الهاتف"], "On écrit les textes et on met tout en ligne pour vous": ["We write the text and put everything online for you", "Escribimos los textos y lo publicamos todo por usted", "نكتب النصوص وننشر كل شيء نيابة عنك"], "Chaque mois, un rapport : combien de demandes, et pour quoi": ["Every month, a report: how many requests, and what for", "Cada mes, un informe: cuántas solicitudes y para qué", "تقرير كل شهر: كم عدد الطلبات ولأي غرض"], "Demander mon site": ["Request my website", "Pedir mi web", "اطلب موقعي"], "Le prix de lancement vaut contre un témoignage et l'accord de partager vos résultats.": ["The launch price is in exchange for a testimonial and permission to share your results.", "El precio de lanzamiento es a cambio de un testimonio y del permiso para compartir sus resultados.", "سعر الإطلاق مقابل شهادة منك وموافقتك على مشاركة نتائجك."], "L'assistant seul": ["The assistant only", "Solo el asistente", "المساعد فقط"], "Vous avez déjà un bon site et vous le gardez": ["You already have a good website and you're keeping it", "Ya tiene una buena web y la conserva", "لديك موقع جيد وتريد الاحتفاظ به"], "Il s'ajoute à votre site actuel, sans rien refaire": ["Added to your current website, nothing to rebuild", "Se añade a su web actual, sin rehacer nada", "يُضاف إلى موقعك الحالي دون إعادة بناء"], "Un lien à mettre aussi sur Google et Instagram": ["A link you can also put on Google and Instagram", "Un enlace para poner también en Google e Instagram", "رابط يمكنك وضعه أيضًا على جوجل وإنستغرام"], "Ajouter l'assistant": ["Add the assistant", "Añadir el asistente", "أضف المساعد"], "En option, vos publications": ["Optional: your posts", "Opcional: sus publicaciones", "اختياري: منشوراتك"], "2 publications par mois sur vos réseaux, à ajouter quand l'assistant a fait ses preuves, après 2 mois.": ["2 posts a month on your social media, to add once the assistant has proven itself, after 2 months.", "2 publicaciones al mes en sus redes, para añadir cuando el asistente haya demostrado su valor, a los 2 meses.", "منشوران شهريًا على شبكاتك، تضيفهما بعد أن يثبت المساعد فائدته، بعد شهرين."], "79 € /mois": ["€79 /month", "79 € /mes", "79 يورو /شهر"], "L'assistant coûte 49 € par mois.": ["The assistant costs €49 a month.", "El asistente cuesta 49 € al mes.", "يكلّف المساعد 49 يورو شهريًا."], "Site avec assistant : 790 €. Assistant seul : 149 €. Puis 49 € par mois": ["Website with assistant: €790. Assistant only: €149. Then €49 a month", "Web con asistente: 790 €. Solo asistente: 149 €. Luego 49 € al mes", "موقع مع مساعد: 790 يورو. المساعد فقط: 149 يورو. ثم 49 يورو شهريًا"], "En option de l'assistant : 2 publications par mois, 79 € par mois": ["Optional with the assistant: 2 posts a month, €79 a month", "Opcional con el asistente: 2 publicaciones al mes, 79 € al mes", "اختياري مع المساعد: منشوران شهريًا، 79 يورو شهريًا"], "Le site est à vous.": ["The website is yours.", "La web es suya.", "الموقع ملكك."], "L'hébergement est à votre nom et à votre charge : environ 4 € par mois, payés directement à l'hébergeur. Si vous arrêtez l'abonnement, vous gardez tout, sauf l'assistant et le rapport.": ["Hosting is in your name and paid by you: about €4 a month, directly to the hosting company. If you stop the subscription, you keep everything except the assistant and the report.", "El alojamiento está a su nombre y a su cargo: unos 4 € al mes, pagados directamente al proveedor. Si deja la suscripción, lo conserva todo, salvo el asistente y el informe.", "الاستضافة باسمك وعلى حسابك: حوالي 4 يورو شهريًا، تُدفع مباشرة لشركة الاستضافة. إذا أوقفت الاشتراك، تحتفظ بكل شيء ما عدا المساعد والتقرير."], "Le site est-il à moi si j'arrête ?": ["Is the website mine if I stop?", "¿La web es mía si lo dejo?", "هل يبقى الموقع ملكي إذا توقفت؟"], "Oui. Le site, le nom de domaine et l'hébergement sont à votre nom dès le départ. Si vous arrêtez l'abonnement, votre site reste en ligne tant que vous payez l'hébergeur, environ 4 € par mois. Seuls l'assistant et le rapport mensuel s'arrêtent.": ["Yes. The website, the domain name and the hosting are in your name from the start. If you stop the subscription, your website stays online as long as you pay the hosting company, about €4 a month. Only the assistant and the monthly report stop.", "Sí. La web, el dominio y el alojamiento están a su nombre desde el principio. Si deja la suscripción, su web sigue en línea mientras pague al proveedor de alojamiento, unos 4 € al mes. Solo se detienen el asistente y el informe mensual.", "نعم. الموقع واسم النطاق والاستضافة باسمك منذ البداية. إذا أوقفت الاشتراك، يبقى موقعك على الإنترنت ما دمت تدفع لشركة الاستضافة، حوالي 4 يورو شهريًا. يتوقف فقط المساعد والتقرير الشهري."], "Voir un site de salon": ["See a salon website", "Ver una web de peluquería", "شاهد موقع صالون"], "Barbier": ["Barber", "Barbería", "حلاق"], "Le client pousse la porte avant même de venir.": ["Customers step inside before they even arrive.", "El cliente cruza la puerta antes de venir.", "يدخل الزبون إلى صالونك قبل أن يأتي."], "Il entre dans votre salon depuis son téléphone, montre la coupe qu'il veut et ajoute ses soins. Vous recevez tout sur WhatsApp.": ["They enter your shop from their phone, show the cut they want and add their treatments. You receive everything on WhatsApp.", "Entra en su barbería desde el móvil, enseña el corte que quiere y añade sus cuidados. Usted lo recibe todo por WhatsApp.", "يدخل صالونك من هاتفه، يختار القصة التي يريدها ويضيف خدمات العناية. ويصلك كل شيء على واتساب."], "40 coupes en images, enfants compris": ["40 cuts in pictures, children included", "40 cortes en imágenes, niños incluidos", "40 قصة بالصور، بما فيها قصات الأطفال"], "Barbe, épilation du visage, couleur et soins": ["Beard, facial hair removal, colour and care", "Barba, depilación facial, color y cuidados", "اللحية وإزالة شعر الوجه والصبغة والعناية"], "Total et durée calculés avant de venir": ["Total and duration worked out before the visit", "Total y duración calculados antes de venir", "حساب السعر والمدة قبل الحضور"], "Votre nom sur la façade": ["Your name on the shopfront", "Su nombre en la fachada", "اسمك على واجهة الصالون"], "Voir un site de barbier": ["See a barber website", "Ver una web de barbería", "شاهد موقع حلاق"], "Bonsoir, un dégradé bas et la barbe samedi, c'est possible ?": ["Good evening, could I get a low fade and a beard trim on Saturday?", "Buenas noches, ¿podría ser un degradado bajo y la barba el sábado?", "مساء الخير، هل يمكن حجز تدريج منخفض مع اللحية يوم السبت؟"], "Bonsoir ! Oui, samedi à 11 h 30 ou 16 h 30. Coupe et barbe à 37 €, comptez une heure.": ["Good evening! Yes, Saturday at 11:30 am or 4:30 pm. Cut and beard for €37, allow an hour.", "¡Buenas noches! Sí, el sábado a las 11:30 o a las 16:30. Corte y barba por 37 €, cuente una hora.", "مساء الخير! نعم، السبت الساعة 11:30 أو 16:30. القص واللحية بـ37 يورو، والمدة حوالي ساعة."], "11 h 30, parfait": ["11:30, perfect", "11:30, perfecto", "11:30، ممتاز"], "Onglerie, nail art, soins du visage et du corps": ["Nails, nail art, face and body care", "Uñas, nail art, cuidados del rostro y del cuerpo", "الأظافر وفن الأظافر والعناية بالوجه والجسم"], "Carnet de soins selon la nature du cheveu": ["Care record based on each client's hair type", "Cuaderno de cuidados según el tipo de cabello", "دفتر عناية حسب طبيعة الشعر"], "Coupe et couleur à essayer sur soi, ongles sur modèle": ["Try cuts and colours on yourself, nails on a model", "Cortes y colores para probar en uno mismo, uñas en modelo", "تجربة القصة واللون على نفسك، والأظافر على نموذج"]};
-let LANG='fr';const LIDX={en:0,es:1,ar:2};
-const norm=t=>t.replace(/[\u00a0\u202f]/g,' ').trim();
-const MAP={};for(const k in I18N_ROWS)MAP[norm(k)]=I18N_ROWS[k];
-const tr=t=>{if(LANG==='fr')return null;const r=MAP[norm(t)];return r?r[LIDX[LANG]]:null};
-const DYN={
- msgs:{fr:n=>n+' messages',en:n=>n+' messages',es:n=>n+' mensajes',ar:n=>n+' رسالة'},
- of10:{fr:n=>n+' sur 10',en:n=>n+' out of 10',es:n=>n+' de 10',ar:n=>n+' من 10'},
- cmpHi:{fr:k=>'L\'assistant coûte 49\u00a0€ par mois, soit '+k+' fois moins que ce que vous perdez.',en:k=>'The assistant costs €49 a month, '+k+' times less than what you\'re losing.',es:k=>'El asistente cuesta 49\u00a0€ al mes, '+k+' veces menos de lo que pierde.',ar:k=>'يكلّف المساعد 49 يورو شهريًا، أي أقل بـ'+k+' '+((k>=3&&k<=10)?'مرات':'مرة')+' مما تخسره.'},
- cmpLo:{fr:()=>'Avec ces chiffres, l\'assistant à 49\u00a0€ par mois ne serait pas vite rentable. Commencez par l\'audit gratuit.',en:()=>'With these numbers, the assistant at €49 a month would not pay off quickly. Start with the free audit.',es:()=>'Con estas cifras, el asistente a 49\u00a0€ al mes no sería rentable pronto. Empiece por la auditoría gratuita.',ar:()=>'بهذه الأرقام، لن يكون المساعد بـ49 يورو شهريًا مربحًا بسرعة. ابدأ بالتدقيق المجاني.'},
- yourLoss:{fr:v=>'D\'après vos chiffres, environ '+v+'\u00a0€ vous échappent chaque mois.',en:v=>'Based on your numbers, about €'+v+' slips away every month.',es:v=>'Según sus cifras, se le escapan unos '+v+'\u00a0€ al mes.',ar:v=>'حسب أرقامك، يفوتك حوالي '+v+' يورو كل شهر.'}
-};
-const D=(k,...a)=>DYN[k][LANG](...a);
-const skipNode=el=>el.closest('script,style,svg,#wa-body,.langs,.more-langs,.wa-head,select');
-function applyLang(l){
- LANG=l;const de=document.documentElement;de.lang=l;de.dir=l==='ar'?'rtl':'ltr';
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
- while(n=w.nextNode()){if(skipNode(n.parentElement))continue;if(n.__fr===undefined)n.__fr=n.nodeValue;const src=n.__fr,t=src.trim();if(!t)continue;const x=tr(t);n.nodeValue=x?src.replace(t,x):src}
- document.querySelectorAll('[aria-label]').forEach(e=>{if(skipNode(e)&&e.tagName!=='DIV')return;if(e.__fr===undefined)e.__fr=e.getAttribute('aria-label');const x=tr(e.__fr);e.setAttribute('aria-label',x||e.__fr)});
- if(document.__frTitle===undefined)document.__frTitle=document.title;document.title=tr(document.__frTitle)||document.__frTitle;
- const sel=document.getElementById('site-lang');if(sel)sel.value=l;
- try{localStorage.setItem('q_lang',l)}catch(e){}
- if(typeof calc==='function')calc();
- 
- if(CONV[l==='ar'?'ar':l]){document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));play(l)}
-}
-// Page traduite par Google : elle vit sur translate.goog, le retour passe toujours par l'adresse d'origine
-const TRAD=/\.translate\.goog$/.test(location.hostname),retour=l=>'https://quadria.studio/?lang='+l;
-document.getElementById('site-lang').addEventListener('change',e=>{const v=e.target.value;
- if(v.startsWith('g:')){const tl=v.slice(2);location.href='https://quadria-studio.translate.goog/?_x_tr_sl=fr&_x_tr_tl='+tl+'&_x_tr_hl='+(navigator.language||'fr').slice(0,2);return}
- if(TRAD){location.href=retour(v);return}
- applyLang(v)});
-if(TRAD){
- document.getElementById('site-lang').value='g:'+(new URLSearchParams(location.search).get('_x_tr_tl')||'');
- const b=document.createElement('div');b.className='retour-lang notranslate';b.translate=false;b.dir='ltr';
- for(const [l,t] of [['fr','Français'],['en','English'],['es','Español'],['ar','العربية']]){const a=document.createElement('a');a.textContent=t;a.lang=l;a.href=retour(l);a.onclick=e=>{e.preventDefault();location.href=retour(l)};b.append(a)}
- document.body.prepend(b)}
-
-// Nav border on scroll
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
-
+<script src="/textes.js?1"></script><script src="/commun/q.js?1"></script><script src="/commun/stats.js" defer></script>
+<script>const MAISONS={"immo": ["Immo", "Chaque acquéreur rappelé, chaque visite calée.", "demo-immobilier", "#8E1F45", "#fff", "#F8EFF2"], "styling": ["Styling", "Un agenda plein et moins de rendez-vous oubliés.", "demo-salon", "#8A5F0C", "#fff", "#FAF5EA"], "barbier": ["Barber", "Le client pousse la porte avant même de venir.", "demo-barbier", "#6F3D16", "#fff", "#F7F1EB"], "automobile": ["Automobile", "Le devis part pendant que vous êtes sous la voiture.", "demo-garage", "#F6BE0A", "#0F2226", "#FAF7EC"], "clinique": ["Clinique", "Les urgences triées, l'accueil soulagé.", "demo-veterinaire", "#14603C", "#fff", "#EEF6F1"], "floral": ["Floral", "Vos clients composent leur bouquet, vous n'avez plus qu'à le réaliser.", "demo-fleuriste", "#5F2D86", "#fff", "#F6F0FA"], "habitat": ["Habitat", "Les urgences ne restent plus sur le répondeur.", "demo-artisan", "#0E5670", "#fff", "#ECF4F7"]};
+function maison(){const v=$('metier').value,m=MAISONS[v],c=$('carte');if(!m)return;c.className='carte';c.style.cssText=`background:${m[5]};--majorelle:${m[3]};--majorelle-deep:${m[3]};--sur:${m[4]}`;
+ c.innerHTML=`<img src="/logo/${v}.svg" alt="Quadria ${m[0]}" width="206" height="64"><h3>${m[1]}</h3><div class="hero-ctas"><a class="btn btn-primary" href="/${v}/">Entrer</a><a class="btn btn-ghost" href="/${m[2]}/">Voir un site d'exemple</a></div>`;
+ if(LANG!=='fr')c.querySelectorAll('h3,a').forEach(e=>{e.firstChild.__fr=e.textContent;e.textContent=tr(e.textContent)||e.textContent})}
+$('metier').onchange=()=>{maison();$('carte').scrollIntoView({block:'nearest'})};
 // Hero conversation
 const CONV={
   fr:{name:'Garage du Port',av:'G',msgs:[
@@ -708,49 +292,13 @@ async function play(lang){
     body.appendChild(bubble(m,c.rtl));await wait(m[0]==='in'?900:1300);
   }
 }
-let autoCycle=false; // la conversation reste dans la langue choisie
-document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{autoCycle=false;
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   play(b.dataset.lang);
 }));
-play('fr');
-(async()=>{const order=['fr','da','en','es','ar','it'];let k=0;while(true){await new Promise(r=>setTimeout(r,10500));if(!autoCycle)break;k=(k+1)%order.length;const l=order[k];document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));const btn=document.querySelector('.langs button[data-lang="'+l+'"]');if(btn){const bar=btn.parentElement,x=btn.getBoundingClientRect(),y=bar.getBoundingClientRect();bar.scrollBy({left:x.left<y.left?x.left-y.left:x.right>y.right?x.right-y.right:0,behavior:'smooth'})}play(l)}})();
 
-// Loss calculator
-const $=id=>document.getElementById(id);
-const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0');
-let CALC_USED=false;
-function calc(){
-  const msg=+$('c-msg').value, miss=+$('c-miss').value, conv=+$('c-conv').value, cart=+$('c-cart').value;
-  $('o-msg').textContent=D('msgs',msg); $('o-miss').textContent=D('of10',miss); $('o-conv').textContent=D('of10',conv); $('o-cart').textContent=fmt(cart)+' €';
-  const loss=msg*4.33*(miss/10)*(conv/10)*cart;
-  $('r-num').textContent=fmt(loss)+' €';
-  $('r-cmp').textContent=loss>=98 ? D('cmpHi',Math.floor(loss/49)) : D('cmpLo');
-  if(CALC_USED)$('r-loss').textContent=D('yourLoss',fmt(loss));
-}
-['c-msg','c-miss','c-conv','c-cart'].forEach(i=>$(i).addEventListener('input',()=>{CALC_USED=true;calc()}));calc();
 
-// Tabs (services + métiers), each tablist on its own
-document.querySelectorAll('[role=tablist]').forEach(list=>{
-  const tabs=[...list.querySelectorAll('[role=tab]')];
-  const select=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});
-  tabs.forEach((t,i)=>{
-    t.addEventListener('click',()=>select(t));
-    t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];select(n);n.focus()}});
-  });
-});
-document.querySelectorAll('[data-open-tab]').forEach(a=>a.addEventListener('click',()=>$(a.dataset.openTab).click()));
 
-// Legal dialogs
-document.querySelectorAll('[data-dialog]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();$(a.dataset.dialog).showModal()}));
-
-// WhatsApp number by country (Maroc → +212, sinon → +33)
-fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
-  if(d.country_code==='MA')document.querySelectorAll('.js-wa').forEach(a=>a.href='https://wa.me/212664028395');
-}).catch(()=>{});
-
-// Initial language: ?lang= then saved choice
-(()=>{if(TRAD)return;let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('q_lang')}catch(e){}}if(l&&LIDX[l]!==undefined)applyLang(l)})();
-</script>
+window.surLangue=l=>{maison();if(CONV[l]){document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));play(l)}};play('fr')</script>
 </body>
 </html>

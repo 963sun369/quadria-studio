@@ -1,0 +1,48 @@
+/* ---- volets, métiers, calcul pas à pas ---- */
+:root{--sur:#fff;--lien:var(--majorelle)}
+.btn-primary,.btn-primary:hover{color:var(--sur)}.nav-links .btn{color:var(--sur)}
+section{padding:88px 0}
+.volets{padding:0 0 88px}
+.vol{border-top:2px solid var(--ink);border-bottom:0;scroll-margin-top:80px}.vol:last-of-type{border-bottom:2px solid var(--ink)}
+.vol>summary{padding:30px 64px 30px 0;font:800 clamp(24px,3vw,34px)/1.12 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.vol>summary small{display:block;font:500 17px/1.45 var(--body);letter-spacing:0;color:var(--ink-2);margin-top:8px;max-width:60ch;text-wrap:pretty}
+.vol>summary::after{content:"";top:38px;right:8px;width:16px;height:16px;border:solid var(--lien);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.vol[open]>summary::after{transform:rotate(-135deg);top:46px}
+[dir=rtl] .vol>summary{padding:30px 0 30px 64px}[dir=rtl] .vol>summary::after{right:auto;left:8px}
+.vol-c{padding:6px 0 48px}.vol-c>p{max-width:66ch;padding:0 0 16px}
+.vol .steps{margin-top:16px}.vol .promises{margin-top:0;max-width:860px}.vol .promises li:first-child{border-top:0;padding-top:0}.vol .faq-list{margin-top:0}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.boite{border-radius:24px;padding:30px;background:var(--white);display:flex;flex-direction:column;align-items:flex-start;gap:14px}.boite.b{background:var(--ink);color:#fff}
+.boite h3{font-size:26px}.boite ul{list-style:none;flex:1}.boite li{padding:7px 0;display:flex;gap:10px}.boite li::before{content:"✓";font-weight:700;color:var(--lien)}.boite.b li::before{color:var(--saffron)}
+.boite .px{font:800 30px var(--display)}
+@media(max-width:820px){.deux{grid-template-columns:minmax(0,1fr)}section{padding:64px 0}.volets{padding-bottom:64px}}
+/* calcul */
+.cal{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+.cal .field{margin:0 0 24px}.cal .field label{display:block;margin-bottom:10px;color:#fff}
+.stp{display:flex;align-items:center;gap:8px;touch-action:manipulation}.stp button{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:600 24px/1 var(--body);cursor:pointer}.stp button:hover{background:#fff;color:var(--ink)}
+.stp input{width:92px;height:48px;border:0;border-radius:12px;text-align:center;font:700 20px var(--display);color:var(--ink);background:#fff;-moz-appearance:textfield}.stp input::-webkit-inner-spin-button{display:none}.stp span{color:#C9D1E4}
+.ch{list-style:none}.ch li{display:grid;grid-template-columns:124px 1fr;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid #ffffff33}.ch b{font:700 24px var(--display);text-align:end;font-variant-numeric:tabular-nums}.ch span{color:#DCE2F0}
+.cal .result-num{margin-top:22px;font-size:clamp(48px,6vw,72px)}.cal .compare{margin:14px 0 20px;font-weight:600}.cal p{color:#DCE2F0;padding:0;max-width:none}.cal .fine{color:#B9C2DA}.ch b{white-space:nowrap}
+@media(max-width:820px){.cal{grid-template-columns:minmax(0,1fr);margin:0 -12px}}
+/* choix du métier, accueil */
+.choix{background:var(--white)}
+.choix-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.choix select{width:100%;height:68px;border:2px solid var(--ink);border-radius:18px;padding:0 22px;font:700 21px var(--display);color:var(--ink);background:var(--white);cursor:pointer;margin-top:28px}
+.carte{min-height:330px;border-radius:28px;padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;align-items:flex-start;gap:18px;background:var(--paper)}
+.carte img{height:64px;width:auto}.carte h3{font-size:clamp(25px,2.8vw,34px)}.carte .hero-ctas{margin-top:auto}
+.carte.vide{justify-content:center;align-items:center;text-align:center;color:var(--ink-2)}.carte.vide img{height:110px}
+@media(max-width:820px){.choix-in{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* page métier */
+.mh{background:var(--majorelle);color:var(--sur);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:min(660px,calc(100vh - 72px))}
+.mh-t{padding:64px clamp(24px,5vw,72px) 64px max(24px,calc((100vw - 1160px)/2 + 24px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}[dir=rtl] .mh-t{padding-right:max(24px,calc((100vw - 1160px)/2 + 24px));padding-left:clamp(24px,5vw,72px)}
+.mh h1{font-size:clamp(38px,4.8vw,66px);font-weight:800;text-wrap:balance}.mh .lead{color:inherit;margin:22px 0 32px}
+.mh .btn-a{background:var(--sur);color:var(--majorelle-deep)}.mh .btn-b{border-color:currentColor}
+.mh-p{position:relative;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:28px;min-height:420px}
+.mh-p .quote{background:none;padding:0;width:min(400px,100%);margin-inline-start:auto}.mh-p .msg{color:var(--ink);box-shadow:0 8px 24px -10px #0008}
+@media(max-width:820px){.mh{grid-template-columns:minmax(0,1fr)}.mh-t{padding:44px 24px}.mh-p{padding:20px 16px}}
+.liste{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:40px}.liste li{padding:18px 0;border-top:1px solid var(--line);font-size:19px;font-weight:500}
+@media(max-width:820px){.liste{grid-template-columns:minmax(0,1fr)}}
+.etat{display:inline-block;font:600 14px var(--body);letter-spacing:0;padding:5px 12px;border-radius:999px;background:var(--majorelle);color:var(--sur);margin-top:12px}.etat.p{background:var(--paper-2);color:var(--ink-2)}
+.total{margin-top:20px;border:1.5px solid var(--ink);border-radius:24px;padding:26px 28px;display:grid;gap:10px}.total p{display:flex;justify-content:space-between;gap:20px}.total p:nth-of-type(3){border-top:1.5px solid var(--line);padding-top:12px;font:700 20px var(--display)}.total small{font-size:15px;color:var(--ink-2)}.total b{white-space:nowrap}
+.page-m .your-loss a,.page-m .custom a:not(.btn){color:var(--lien)}
+.vol .plans{margin-top:8px}.vol .launch{margin-top:0}.vol .your-loss{padding:0;margin:18px 0 0}.vol .plan p{padding:0}.vol .plan-fine{color:#B9C2DA;margin-top:14px}.vol .plan.pro .price-note{padding:0}

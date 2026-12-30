@@ -27,7 +27,7 @@
 .mo{display:grid}.mo button{display:grid;grid-template-columns:1fr auto;gap:2px 16px;text-align:left;border:0;border-top:1.5px solid var(--line);background:none;padding:13px 14px;min-height:60px}.mo [aria-pressed=true]{background:var(--ink);color:#fff;border-radius:18px;border-color:transparent}.mo strong:last-of-type{font-size:19px}
 form{display:grid;gap:14px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .carnet{padding-top:4px}#an{height:min(92vw,46vh)}.ra li{grid-template-columns:minmax(0,1fr) auto}.ra time{grid-column:1/-1}}
-</style></head><body>
+</style><link rel="stylesheet" href="../demo-commun/site.css?1"></head><body>
 <div id="q-top"></div>
 <div class="urg"><span>Urgence, jour et nuit</span><a href="tel:+33465710015">04 65 71 00 15</a></div>
 <div id="top"><nav><strong data-nom></strong><a href="#signes">Il ne va pas bien</a><a href="#rappels">Son carnet</a><a href="#recu">Côté clinique</a><a class="go" href="#rdv">Rendez-vous</a></nav>
@@ -45,7 +45,8 @@ form{display:grid;gap:14px}
 <form id="f"><div><b id="cr0">Créneaux de demain</b><div class="row" id="cr" style="margin-top:8px"></div></div><div class="ask"><label>Votre prénom<input id="fn" required maxlength="30" autocomplete="given-name"></label><label>Votre téléphone<input id="ft" type="tel" required maxlength="20" autocomplete="tel"></label></div><button class="go" id="ok"></button><p id="fait" role="status"></p><small>Tarifs d’exemple.</small></form></div></div></section>
 <section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
 <script src="../demo-commun/wa.js?1"></script>
-<script src="../demo-commun/base.js?2"></script>
+<script src="../demo-commun/base.js?2"></script><script src="../demo-commun/site.js?1"></script>
+<script>SITE({"metier": "clinique", "vif": "#d8ccff", "survif": "#2b1550", "fond": "#fff", "encre": "#2b1550", "rayon": "14px", "cube": ["#d8ccff", "#7a5fd0", "#2b1550"], "cacher": ["#top>nav"], "apres": ".urg", "go": ["Rendez-vous", "rdv"], "pages": {"animal": ["Mon animal", ["#top", "#rappels"]], "signes": ["Il ne va pas bien", ["#signes"]], "rdv": ["Rendez-vous", ["#rdv"]], "recu": ["Demandes reçues", ["#recu"], "pro"]}, "accueil": {"photo": "https://images.unsplash.com/photo-1630438994394-3deff7a591bf?w=1800&h=1000&fit=crop&q=70&auto=format", "pos": "60% 40%", "titre": "On le connaît avant qu’il entre", "texte": "Médecine, chirurgie et suivi des chiens, chats et petits compagnons. Son carnet est prêt quand vous arrivez.", "boutons": [["Il ne va pas bien", "signes"], ["Prendre rendez-vous", "rdv"]], "infos": [["Clinique", "3 avenue des Arènes, <span data-ville></span>"], ["Ouvert", "Du lundi au samedi, 8 h 30 à 19 h"], ["Urgences", "Jour et nuit, au 04 65 71 00 15"]], "sous": "Trois raisons de nous écrire", "liste": [["Une inquiétude", "Montrez où il a mal. On vous dit s’il faut appeler tout de suite.", "signes"], ["Son suivi", "Vaccins, vermifuge, bilans : le bon moment selon son âge.", "animal"], ["Une visite", "Le prix et le créneau sont affichés avant de réserver.", "rdv"]]}, "guide": [["animal", "Dessinez votre compagnon : son carnet se remplit tout seul."], ["signes", "Touchez l’endroit qui fait mal, la page dit s’il faut appeler."], ["recu", "Voici ce que l’équipe reçoit avant la visite."]]})</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=Q.esc;

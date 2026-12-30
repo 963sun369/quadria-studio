@@ -29,7 +29,7 @@ h1,h2,nav strong{font-stretch:118%}
 .tot .ask{grid-template-columns:1fr}
 @media(max-width:900px){.fiche,.km .in{grid-template-columns:minmax(0,1fr)}.tot{position:static}.piste{margin-top:0}#car{width:112%;margin-left:-10%}.sol{height:46px}}
 @media(max-width:560px){.l{grid-template-columns:96px minmax(0,1fr)}.l svg{width:96px;height:64px}.l .pr{text-align:left;grid-column:2}.l .row{grid-column:1/-1}}
-</style></head><body>
+</style><link rel="stylesheet" href="../demo-commun/site.css?1"></head><body>
 <div id="q-top"></div>
 <div id="top"><nav><strong data-nom></strong><a href="#fiche">La fiche</a><a href="#recu">Côté garage</a><a class="go" href="#fiche">Voir le devis</a></nav>
 <div class="tete"><h1>Votre voiture, vue de l’intérieur</h1><p>Voici ce que le mécanicien a mesuré. Faites-la rouler pour voir ce qui change si vous attendez.</p></div>
@@ -49,7 +49,8 @@ h1,h2,nav strong{font-stretch:118%}
 <small>Mesures, prix et vitesse d’usure d’exemple. Seul le contrôle au garage fait foi.</small></div></section>
 <section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
 <script src="../demo-commun/wa.js?1"></script>
-<script src="../demo-commun/base.js?2"></script>
+<script src="../demo-commun/base.js?2"></script><script src="../demo-commun/site.js?1"></script>
+<script>SITE({"metier": "automobile", "vif": "#ffd23c", "survif": "#0a3238", "fond": "#fff", "encre": "#0a3238", "rayon": "10px", "cube": ["#ffe28a", "#e0ad00", "#0a3238"], "cacher": ["#top>nav"], "go": ["Prendre rendez-vous", "fiche"], "pages": {"voiture": ["Votre voiture", ["#top"]], "fiche": ["Votre devis", ["#fiche"]], "recu": ["Accords reçus", ["#recu"], "pro"]}, "accueil": {"photo": "https://images.unsplash.com/photo-1771340012319-0b4fca008b54?w=1800&h=1000&fit=crop&q=70&auto=format", "pos": "50% 55%", "titre": "Vous voyez ce qu’on voit sous le capot", "texte": "Entretien, freins, pneus, diagnostic. Chaque mesure vous est montrée, et rien ne commence sans votre accord écrit.", "boutons": [["Voir ma voiture", "voiture"], ["Lire mon devis", "fiche"]], "infos": [["Atelier", "14 route de Turin, <span data-ville></span>"], ["Ouvert", "Du lundi au vendredi, 8 h à 18 h 30"], ["Dépôt des clés", "Possible dès 7 h, dans la boîte sécurisée"]], "sous": "Du diagnostic aux clés, sans surprise", "liste": [["On mesure", "Chaque pièce d’usure est relevée et dessinée à sa vraie valeur.", "voiture"], ["Vous décidez", "Vous acceptez ou reportez, ligne par ligne, avec le prix.", "fiche"], ["Vous savez quand revenir", "Le curseur montre ce que coûte l’attente.", "voiture"]]}, "guide": [["voiture", "Faites rouler la voiture : vous voyez les pièces s’user."], ["fiche", "Le client accepte le devis ligne par ligne, sans un appel."], ["recu", "Et voici ce que le garage reçoit."]]})</script>
 <script>
 {
 const $=i=>document.getElementById(i),f1=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
