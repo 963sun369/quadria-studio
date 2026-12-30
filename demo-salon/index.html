@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Démo salon Quadria</title>
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Quadria Studio"><meta property="og:url" content="https://quadria.studio/demo-salon/">
+<meta property="og:title" content="Vos prochains cheveux, avant de les couper"><meta property="og:description" content="Essayez une coupe et une couleur, voyez le prix et réservez. Démonstration Quadria Studio.">
+<meta property="og:image" content="https://quadria.studio/demo-salon/apercu.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="Site de démonstration pour salon de coiffure, par Quadria Studio. De vraies photos de coupes femme et homme changent de couleur, on compare avant et après, et on peut colorer ses cheveux sur sa propre photo, qui reste sur l'appareil. Une partie enfant avec tarifs par âge. Il contient aussi des looks à essayer, une journée de salon avec créneaux par coiffeur, un forfait brushing et la liste des demandes reçues. Aussi : modèle de site de coiffeur, maquette commerciale.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&display=swap">
 <style>
@@ -93,8 +96,9 @@ form{display:grid;gap:12px}.side{display:grid;gap:18px;align-content:start}
 
 <section class="band field" id="forfait"><div class="in ab"><div style="display:grid;gap:16px"><h2>Le brushing qui revient</h2><p>Un forfait mensuel, réglé d'un doigt. Plus vous venez, moins chaque passage coûte. Pause ou arrêt quand vous voulez.</p><label for="ab">Passages par mois<input type="range" id="ab" min="1" max="8"></label></div><div><output class="big" id="abp"></output><p id="abt" style="margin-top:12px"></p></div></div></section>
 
-<section class="band" id="recu"><div class="in"><h2>Ce que le salon reçoit</h2><p style="margin-top:12px">La demande arrive complète : coupe, nuance, durée et prix. Plus besoin de rappeler pour comprendre.</p><ul id="leads"></ul><small>Demandes d'exemple. Rien n'est envoyé, tout reste sur cette page.</small></div></section>
+<section class="band" id="recu"><div class="in"><h2>Ce que le salon reçoit</h2><p style="margin-top:12px">La demande arrive complète : coupe, nuance, durée et prix. Plus besoin de rappeler pour comprendre.</p><ul id="leads"></ul><small>Demandes d'exemple. Rien ne part tout seul : le message WhatsApp ne s’envoie que si vous appuyez sur Envoyer.</small></div></section>
 <footer class="band field"><div class="in"><h2>Le même site, à votre nom</h2><p style="margin-top:12px"><span data-t="name"></span>, <span data-t="city"></span>, est un salon fictif. Une réalisation Quadria Studio, <a style="color:inherit" href="https://quadria.studio">quadria.studio</a></p></div></footer>
+<script src="../demo-commun/wa.js?1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -187,7 +191,7 @@ on('lk','l',v=>{const k=LK[v];L={g:k[1],b:k[1],c:k[2],n:k[3],t:k[4]};ui();docume
 $('ab').oninput=e=>{ab=+e.target.value;sub()};
 $('s-name').oninput=e=>{C.name=e.target.value;text();keep()};$('s-city').oninput=e=>{C.city=e.target.value;text();keep()};
 $('s-mk').onchange=e=>{C.mk=e.target.value;C.city=C.mk==='dh'?'Casablanca':'Nice';$('s-city').value=C.city;text();num();sub();cards();keep()};
-$('f').onsubmit=e=>{e.preventDefault();const d=new Date(),n=$('f-n').value.trim();leads=[[String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),tec()?L.n:0,n+', '+$('f-t').value.trim(),`${slot?at(slot[1])+' avec '+ST[slot[0]]:'À rappeler'}. ${desc()}, ${hm(mins())}, ${money(cost())}`,1],...leads.map(l=>[...l.slice(0,4),0])].slice(0,6);list();e.target.reset();$('done').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit le salon</a>'};
+$('f').onsubmit=e=>{e.preventDefault();const d=new Date(),n=$('f-n').value.trim();leads=[[String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),tec()?L.n:0,n+', '+$('f-t').value.trim(),`${slot?at(slot[1])+' avec '+ST[slot[0]]:'À rappeler'}. ${desc()}, ${hm(mins())}, ${money(cost())}`,1],...leads.map(l=>[...l.slice(0,4),0])].slice(0,6);list();WA.put($('done'),C.name||'Votre salon',['Nom : '+n,'Téléphone : '+$('f-t').value.trim(),'Demande : '+leads[0][3]]);e.target.reset();$('done').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit le salon</a>'};
 $('s-name').value=C.name;$('s-mk').value=C.mk;$('s-city').value=C.city;text();ui();sub();list();cards();
 }
 </script><script>/* si le téléphone recharge la page, on revient au même endroit */

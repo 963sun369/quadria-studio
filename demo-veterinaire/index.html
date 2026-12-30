@@ -2,6 +2,9 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Démo vétérinaire Quadria</title>
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Quadria Studio"><meta property="og:url" content="https://quadria.studio/demo-veterinaire/">
+<meta property="og:title" content="Le carnet de votre animal"><meta property="og:description" content="Dessinez-le, signalez ce qui inquiète, prenez rendez-vous. Démonstration Quadria Studio.">
+<meta property="og:image" content="https://quadria.studio/demo-veterinaire/apercu.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="Site de démonstration pour clinique vétérinaire, par Quadria Studio. On crée le carnet de son animal, on touche l’endroit qui inquiète, et le site indique s’il faut appeler tout de suite ou prendre rendez-vous.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="../demo-commun/base.css">
@@ -41,7 +44,8 @@ form{display:grid;gap:14px}
 <section class="band" id="rdv"><div class="in"><h2>Le prix est affiché, le créneau aussi</h2><div class="two"><div class="mo" id="mo"></div>
 <form id="f"><div><b id="cr0">Créneaux de demain</b><div class="row" id="cr" style="margin-top:8px"></div></div><div class="ask"><label>Votre prénom<input id="fn" required maxlength="30" autocomplete="given-name"></label><label>Votre téléphone<input id="ft" type="tel" required maxlength="20" autocomplete="tel"></label></div><button class="go" id="ok"></button><p id="fait" role="status"></p><small>Tarifs d’exemple.</small></form></div></div></section>
 <section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
-<script src="../demo-commun/base.js"></script>
+<script src="../demo-commun/wa.js?1"></script>
+<script src="../demo-commun/base.js?2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=Q.esc;
@@ -92,7 +96,7 @@ on('esp','e',v=>{if(Object.values(S).some(x=>x[2]===A.n))A.n=$('nom').value=S[v]
 const va=q=>{z=q;s=-1;dessin();signes();$('signes').scrollIntoView({behavior:calm?'auto':'smooth'})};
 $('an').onclick=e=>{const g=e.target.closest('[data-z]');if(g)va(g.dataset.z)};$('an').onkeydown=e=>{const g=e.target.closest('[data-z]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();va(g.dataset.z)}};
 $('nom').oninput=e=>{A.n=e.target.value;ui()};$('age').oninput=e=>{A.a=+e.target.value;ui()};$('nom').value=A.n;
-$('f').onsubmit=e=>{e.preventDefault();const x=sig()[s];Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`${nom()}, ${S[A.e][0].toLowerCase()}, ${age()}. ${M[mo][0]}, demain ${H[h]}, ${Q.money(M[mo][2])}${x?'. Signalé : '+cap(x[0]):''}`);e.target.reset();$('fait').innerHTML='C’est réservé. <a href="#recu" style="color:inherit">Voir ce que reçoit la clinique</a>'};
+$('f').onsubmit=e=>{e.preventDefault();const x=sig()[s];Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`${nom()}, ${S[A.e][0].toLowerCase()}, ${age()}. ${M[mo][0]}, demain ${H[h]}, ${Q.money(M[mo][2])}${x?'. Signalé : '+cap(x[0]):''}`,x&&x[1]===2);e.target.reset();$('fait').innerHTML=x&&x[1]===2?'N’attendez pas ce rendez-vous : le signe choisi est une urgence. Appelez maintenant le <a href="tel:+33465710015" style="color:inherit">04 65 71 00 15</a>.':'C’est réservé. <a href="#recu" style="color:inherit">Voir ce que reçoit la clinique</a>'};
 Q.init({cle:'quadria-veto-v1',nom:'Clinique des Oliviers',fictif:'une clinique fictive',recuTitre:'Ce que la clinique reçoit',recu:'L’animal, son âge, le motif et ce que le propriétaire a remarqué. L’équipe est prête avant la visite.',leads:[['09:12','Lina B., 06 39 98 01 55','Safran, chat, 9 ans. Bilan senior, demain 11 h'],['08:40','Sam R., 06 39 98 01 32','Nino, chien, moins d’un an. Vaccination et contrôle, demain 9 h 20']],maj:rdv});
 ui();
 }

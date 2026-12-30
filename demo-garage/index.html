@@ -2,6 +2,9 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Démo garage Quadria</title>
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Quadria Studio"><meta property="og:url" content="https://quadria.studio/demo-garage/">
+<meta property="og:title" content="Votre voiture, vue de l’intérieur"><meta property="og:description" content="Voyez l’usure, acceptez ou reportez chaque réparation. Démonstration Quadria Studio.">
+<meta property="og:image" content="https://quadria.studio/demo-garage/apercu.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="Site de démonstration pour garage, par Quadria Studio. Le client voit l’état de chaque pièce, fait rouler la voiture pour comprendre ce qui se passe s’il attend, puis accepte ou reporte chaque ligne.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <link rel="stylesheet" href="../demo-commun/base.css">
@@ -45,7 +48,8 @@ h1,h2,nav strong{font-stretch:118%}
 <form class="ask" id="f"><label>Votre prénom<input id="fn" required maxlength="30" autocomplete="given-name"></label><label>Votre téléphone<input id="ft" type="tel" required maxlength="20" autocomplete="tel"></label><button class="go">Donner mon accord</button></form><p id="fait" role="status"></p></aside></div>
 <small>Mesures, prix et vitesse d’usure d’exemple. Seul le contrôle au garage fait foi.</small></div></section>
 <section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
-<script src="../demo-commun/base.js"></script>
+<script src="../demo-commun/wa.js?1"></script>
+<script src="../demo-commun/base.js?2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),f1=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
@@ -86,7 +90,7 @@ $('pins').onclick=e=>{const g=e.target.closest('[data-o]');if(g)vise(g.dataset.o
 $('lignes').onclick=e=>{const c=e.target.dataset.c,l=e.target.closest('[data-o]');if(c===undefined)return;const k=l.dataset.o;ch[k]=+c;on=k;$('fait').textContent='';pins();lignes();tot();$('l-'+k).querySelector(`[data-c="${c}"]`).focus({preventScroll:true})};
 $('jours').onclick=e=>{const i=e.target.dataset.j;if(i){j=+i;tot();$('jours').children[j].focus({preventScroll:true})}};
 $('f').onsubmit=e=>{e.preventDefault();const s=L.filter(pris);if(!s.length){$('fait').textContent='Acceptez au moins une ligne, ou appelez-nous.';return}
- Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`Accord : ${s.map(o=>o.n.toLowerCase()).join(', ')}. ${Q.money(s.reduce((x,o)=>x+o.p,0))}. Dépôt ${J[j].toLowerCase()}. Reporté : ${L.filter(o=>o.p&&!pris(o)).map(o=>o.n.toLowerCase()).join(', ')||'rien'}`);e.target.reset();$('fait').innerHTML='Accord transmis, au prix du jour. <a href="#recu" style="color:inherit">Voir ce que reçoit le garage</a>'};
+ Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`Accord : ${s.map(o=>o.n.toLowerCase()).join(', ')}. ${Q.money(s.reduce((x,o)=>x+o.p,0))}. Dépôt ${J[j].toLowerCase()}. Reporté : ${L.filter(o=>o.p&&!pris(o)).map(o=>o.n.toLowerCase()).join(', ')||'rien'}`);e.target.reset();$('fait').innerHTML='Accord noté, au prix du jour. <a href="#recu" style="color:inherit">Voir ce que reçoit le garage</a>'};
 Q.init({cle:'quadria-garage-v1',nom:'Garage Mistral',fictif:'un garage fictif',recuTitre:'Ce que le garage reçoit',recu:'Un accord écrit, ligne par ligne, et les travaux reportés à relancer plus tard.',leads:[['09:12','Lina B., 06 39 98 01 55','Accord : vidange et filtre. Dépôt jeudi, 8 h. Reporté : batterie'],['08:40','Sam R., 06 39 98 01 32','Accord : deux pneus avant. Dépôt demain, 8 h. Reporté : rien']],maj:ui});
 ui();
 }

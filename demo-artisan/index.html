@@ -2,6 +2,9 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Démo artisan Quadria</title>
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Quadria Studio"><meta property="og:url" content="https://quadria.studio/demo-artisan/">
+<meta property="og:title" content="Où est la panne ? Touchez la pièce"><meta property="og:description" content="Le prix s’affiche avant d’appeler. Démonstration Quadria Studio.">
+<meta property="og:image" content="https://quadria.studio/demo-artisan/apercu.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="description" content="Site de démonstration pour artisan, par Quadria Studio. On touche la pièce en panne sur une maison ouverte, on précise le problème et la fourchette de prix apparaît.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="../demo-commun/base.css">
@@ -28,7 +31,7 @@
 .stop{background:#c81e12;color:#fff;border-radius:12px;padding:20px;display:grid;gap:12px}.stop .go{background:#fff;color:#a5160c;font-size:20px}.stop p{font-size:17px}
 .liste{columns:2;column-gap:clamp(30px,5vw,80px);margin-top:28px}.liste section{break-inside:avoid;margin-bottom:26px}
 .liste button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:46px;align-items:center;border:0;border-top:1.5px solid var(--line);background:none;padding:6px 0;text-align:left}.liste button:hover{background:var(--soft)}.liste span:last-child{font-weight:700;white-space:nowrap}.liste h3{margin-bottom:8px}
-@media(max-width:900px){.hero{display:block;padding:0}.vue{padding:0 6px}#m text{display:none}.pan{min-height:0;padding:22px 16px 34px;border-radius:18px 18px 0 0}.liste{columns:1}}
+@media(max-width:900px){.hero{display:block;padding:0}.vue{padding:0 6px;position:relative}#m text{display:none}.pan{min-height:0;padding:22px 16px 34px;border-radius:18px 18px 0 0}.liste{columns:1}}
 </style></head><body>
 <div id="q-top"></div>
 <div id="top"><nav><strong data-nom></strong><a href="#prix-tous">Tous les prix</a><a href="#recu">Côté artisan</a><a class="go" href="tel:+33465710018">04 65 71 00 18</a></nav>
@@ -63,7 +66,8 @@
 <div class="stop" id="stop" hidden role="alert"></div></div></main></div>
 <section class="band" id="prix-tous"><div class="in"><h2>Tous les prix, sans appeler</h2><p class="lead">Déplacement compris, en journée et en semaine. Touchez une ligne pour l’ouvrir dans la maison.</p><div class="liste" id="liste"></div><small>Fourchettes d’exemple. Chaque artisan y met sa propre grille.</small></div></section>
 <section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
-<script src="../demo-commun/base.js"></script>
+<script src="../demo-commun/wa.js?1"></script>
+<script src="../demo-commun/base.js?2"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
