@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quadria Studio — L'assistant WhatsApp des commerces de proximité</title>
 <meta name="description" content="Quadria répond à vos clients sur WhatsApp, 24 h/24, dans plus de 30 langues, darija compris. Devis, rendez-vous, acomptes. Installé en 48 h, sans engagement.">
+<link rel="icon" href="/logo/symbole.svg" type="image/svg+xml">
+<link rel="icon" href="/logo/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quadria Studio">
+<meta property="og:url" content="https://quadria.studio/">
+<meta property="og:title" content="Quadria Studio">
+<meta property="og:description" content="Le site et l'assistant qui répondent à vos clients, même à 22 h. Leurs demandes arrivent sur votre WhatsApp.">
+<meta property="og:image" content="https://quadria.studio/logo/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -45,7 +57,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(238,241,246,.88);backdrop-f
 nav.scrolled{border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px var(--display);letter-spacing:-.03em}
-.logo-mark{width:30px;height:30px}
+.logo img{display:block;height:50px;width:auto;flex:none}
+footer .logo img{height:56px}
 .nav-links{display:flex;gap:30px;align-items:center}
 .nav-links a{text-decoration:none;font-weight:500;color:var(--ink-2)}
 .nav-links a:hover{color:var(--ink)}
@@ -249,8 +262,7 @@ dialog .btn{margin-top:16px}
 <nav id="nav">
   <div class="wrap nav-in">
     <a href="#" class="logo" aria-label="Quadria Studio, accueil">
-      <svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="13" height="13" rx="3" fill="#2F44C8"/><rect x="16" y="1" width="13" height="13" rx="6.5" fill="#FF6D1A"/><rect x="1" y="16" width="13" height="13" rx="6.5" fill="#0F1B3D"/><rect x="16" y="16" width="13" height="13" rx="3" fill="#2F44C8"/></svg>
-      Quadria
+      <img src="/logo/quadria-studio.svg" alt="Quadria Studio" width="161" height="50">
     </a>
     <div class="nav-links">
       <a href="#services">Services</a>
@@ -529,7 +541,7 @@ dialog .btn{margin-top:16px}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="#" class="logo" style="margin:0">Quadria Studio</a>
+      <a href="#" class="logo" style="margin:0"><img src="/logo/quadria-studio-fond-sombre.svg" alt="Quadria Studio" width="180" height="56"></a>
       <div>
         <a href="#" data-dialog="d-legal">Mentions légales</a>
         <a href="#" data-dialog="d-privacy">Confidentialité</a>
