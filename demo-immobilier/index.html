@@ -3,20 +3,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Démo immobilier Quadria</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Site de démonstration pour agence immobilière, par Quadria Studio. On choisit une heure et de vraies photos de Nice ou de Casablanca passent du jour au couchant puis à la nuit. On change aussi le nom de l'agence, la ville et la couleur. Il contient une estimation en ligne, des biens en photo, des biens confidentiels floutés, un assistant de contact et la liste des demandes reçues. Aussi : modèle de site immobilier, maquette commerciale.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Syne:wght@700;800&display=swap">
+<meta name="description" content="Site de démonstration pour agence immobilière, par Quadria Studio. On visite un appartement niçois en 3D, pièce par pièce ou en visite guidée, et un curseur change l'heure : le soleil se déplace dans les pièces. Il contient aussi un plan, une estimation en ligne, des biens filtrables, un assistant de contact et la liste des demandes reçues. Aussi : visite virtuelle, modèle de site immobilier.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Manrope:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--b:#a80f58;--bg:light-dark(#fff,#17121a);--ink:light-dark(#21131c,#f6eef3);--card:light-dark(#fff,#221a26);--line:light-dark(#dccfd6,#4d3d50);--bt:light-dark(var(--b),color-mix(in srgb,var(--b) 40%,#fff));--soft:light-dark(color-mix(in srgb,var(--b) 8%,#fff),color-mix(in srgb,var(--b) 22%,#17121a))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Syne,"Arial Black",sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Manrope,Figtree,sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:clamp(32px,4.7vw,66px)}h2{font-size:clamp(28px,4vw,52px)}h3{font-size:21px}
 p{margin:0;max-width:62ch}small{font-size:14px}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 input,select{height:46px;width:100%;border:1.5px solid var(--line);border-radius:6px;background:var(--card);padding:0 12px}
-label{display:grid;gap:5px;font-weight:600;font-size:15px}label input,label select{font-weight:400;font-size:16px}
+label[hidden]{display:none!important}label{display:grid;gap:5px;font-weight:600;font-size:15px}label input,label select{font-weight:400;font-size:16px}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--b);color:#fff;font-weight:600;text-decoration:none}
 .alt{background:none;color:var(--ink);border:1.5px solid currentColor}
 :focus-visible{outline:3px solid var(--bt);outline-offset:3px}
@@ -34,23 +34,27 @@ svg{display:block}
 .sw button{width:44px;height:44px;border-radius:50%;border:3px solid #21131c;box-shadow:0 0 0 1px #ffffff80}
 .sw [aria-pressed=true]{box-shadow:0 0 0 3px #fff}
 nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:14px max(5vw,16px)}
-nav strong{font:800 24px Syne,"Arial Black",sans-serif;margin-right:auto;overflow-wrap:anywhere}
+nav strong{font:800 24px Manrope,Figtree,sans-serif;margin-right:auto;overflow-wrap:anywhere}
 nav a:not(.go){color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
-.hero{position:relative;background:var(--b);color:#fff;overflow:hidden}
-.hero{height:clamp(600px,calc(100vh - 128px),900px)}
-#view,#view img,#tint{position:absolute;inset:0;width:100%;height:100%}#view img{object-fit:cover;object-position:50% 60%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120a1ae0,#120a1aa8 38%,#120a1a00 68%)}
-#cr{position:absolute;right:16px;top:14px;z-index:2;font-size:13px;background:#120a1ab0;padding:4px 10px;border-radius:4px}
-.say{position:absolute;z-index:2;inset:0 auto 0 0;width:min(50%,760px);padding:24px 20px 24px max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
-.say h1{font-size:clamp(34px,4.2vw,66px);min-height:4.16em;display:flex;align-items:end}
-.say .go{background:#fff;color:#21131c}.say .alt{background:#21131c;color:#fff;border-color:#21131c}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.hour{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;max-width:460px;border-top:2px solid #fff;padding-top:14px}
-.hour output{font:800 34px/1 Syne,"Arial Black",sans-serif}
-#hr{grid-column:1/-1;appearance:none;-webkit-appearance:none;height:44px;padding:0;border:0;background:linear-gradient(#fff,#fff) center/100% 4px no-repeat;cursor:grab}
-#hr::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:var(--orb,#ffd75e);border:4px solid #fff}
-#hr::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--orb,#ffd75e);border:4px solid #fff}
-@media(max-width:1040px){.hero{height:auto}.hero::after{display:none}#view,#tint{position:relative;height:330px}#tint{margin-top:-330px}.say{position:static;width:auto;padding:24px 16px 30px}.say h1{min-height:0;display:block}.hour{order:-1;border:0;padding:0;max-width:none}body.top #open{display:none}}@media(max-width:700px){nav a:not(.go){display:none}nav{flex-wrap:nowrap}nav strong{font-size:18px}nav .go{padding:0 14px;font-size:15px;flex:none}.demo summary .lg{display:none}}
+.hero{position:relative;background:#17121a;color:#fff}
+.see{position:relative;height:clamp(600px,calc(100vh - 128px),920px);overflow:hidden;background:#17121a url(img/visite.jpg) center/cover}
+#v3{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;touch-action:pan-y;cursor:grab}#v3:active{cursor:grabbing}#v3.on{opacity:1}
+.see::before,.see::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:1}.see::before{top:0;height:230px;background:linear-gradient(#120a1a9c,#120a1a00)}.see::after{bottom:0;height:230px;background:linear-gradient(#120a1a00,#120a1acc)}
+.tl{position:absolute;z-index:2;left:max(5vw,16px);top:26px;width:min(620px,calc(100% - 32px));pointer-events:none;display:grid;gap:8px}.tl h1{font-size:clamp(28px,3.1vw,44px)}.tl{text-shadow:0 1px 14px #120a1a}
+.plan{position:absolute;z-index:2;right:max(5vw,16px);top:26px;width:200px;background:#120a1ab8;border-radius:10px;padding:10px}.plan svg{width:100%;height:auto}.plan [data-r]{cursor:pointer}
+.dock{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:22px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:14px clamp(20px,3vw,48px);align-items:end}
+.rooms{display:flex;flex-wrap:wrap;gap:8px}.rooms button,.pl{min-height:44px;padding:0 16px;border-radius:6px;border:1.5px solid #ffffff90;background:#120a1a80;color:#fff}.rooms [aria-pressed=true]{background:#fff;color:#21131c;border-color:#fff;font-weight:600}
+.pl{background:var(--b);border-color:var(--b);font-weight:600;min-height:48px}
+.hour{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end}.hour output{font:800 32px/1 Manrope,Figtree,sans-serif}.hour small{grid-column:1/-1}
+#hr{grid-column:1/-1;appearance:none;-webkit-appearance:none;height:44px;padding:0;border:0;background:linear-gradient(90deg,#ff9a62,#ffe6b0 28%,#fff 50%,#ffe0a0 72%,#ff7a45 84%,#3b3f8a) center/100% 5px no-repeat;cursor:grab}
+#hr::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:var(--orb,#ffd75e);border:4px solid #fff}
+#hr::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--orb,#ffd75e);border:4px solid #fff}
+.sub{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px);background:var(--b)}.sub .go{background:#fff;color:#21131c}
+#ld{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:#120a1acc;border-radius:8px;padding:12px 20px;text-align:center}#ld[hidden]{display:none}
+body.top #open{display:none}
+@media(max-width:900px){.see{height:auto;background:none;overflow:visible}.view{position:relative;height:min(118vw,64vh);overflow:hidden;background:#17121a url(img/visite.jpg) center/cover}.see::after{display:none}.see::before{height:170px}.tl{top:16px}.tl p{display:none}.plan{top:auto;right:12px;width:124px;padding:6px;transform:translateY(calc(-100% - 12px));z-index:3}.dock{position:static;grid-template-columns:minmax(0,1fr);padding:16px}.pw{height:0;position:relative}}
+@media(min-width:901px){.view,.pw{display:contents}}
+@media(max-width:700px){nav a:not(.go){display:none}nav{flex-wrap:nowrap}nav strong{font-size:18px}nav .go{padding:0 14px;font-size:15px;flex:none}.demo summary .lg{display:none}}
 </style>
 <details class="demo" id="panel"><summary><span>Quadria Studio, démonstration<span class="lg"> avec une agence fictive</span></span><b>Adapter au client</b></summary>
 <div class="set">
@@ -61,34 +65,41 @@ nav a:not(.go){color:inherit;text-decoration:none;min-height:44px;display:flex;a
 <button class="go alt" id="s-reset" style="color:#fff">Revenir à l'exemple</button>
 </div></details>
 <nav><strong data-t="name">Maison Vérane</strong><a href="#biens">Acheter</a><a href="#agence">L'agence</a><a class="go" href="#estimer">Estimer mon bien</a></nav>
-<header class="hero">
-<div id="view" aria-hidden="true"></div><div id="tint"></div><p id="cr"></p>
-<div class="say"><p><span data-t="q0">Le Port</span>, le bien du jour</p><h1><span id="ttl">Le ciel brûle, le dîner attendra</span></h1><p id="lead"></p>
-<div class="hour"><label for="hr">Visitez-le à l'heure que vous voulez</label><output id="ho" for="hr">19 h</output><input id="hr" type="range" min="6" max="24" step="0.25" value="19"></div>
-<div class="acts"><button class="go" data-ask="visit">Demander une visite</button><button class="go alt" id="play">Dérouler la journée</button></div></div>
-</header>
+<header class="hero"><div class="see">
+<div class="view"><canvas id="v3" tabindex="0" role="img" aria-label="Visite en 3D de l'appartement. Flèches du clavier pour regarder autour."></canvas></div>
+<div class="tl"><h1>Entrez, faites le tour, changez l'heure</h1><p>Un appartement bourgeois niçois recréé en 3D. Faites glisser l'image pour regarder autour de vous.</p></div>
+<p id="ld" role="status">Ouverture de l'appartement…</p>
+<div class="pw"><div class="plan" id="plan"></div></div>
+<div class="dock"><div class="rooms" id="rooms" role="group" aria-label="Pièces"></div>
+<div class="hour"><label for="hr">Heure de la visite</label><output id="ho" for="hr"></output><input id="hr" type="range" min="6.5" max="23" step="0.05" value="17"><small id="sol"></small></div>
+<button class="pl" id="play">Visite guidée</button></div></div>
+<div class="sub"><p id="lead"></p><button class="go" data-ask="visit">Visiter pour de vrai</button></div></header>
 <style>
 .est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);margin-top:28px;align-items:start}
 .fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .wide{grid-column:1/-1}input[type=range]{padding:0;border:0;accent-color:var(--bt);background:none}
 .out{background:var(--soft);border-radius:10px;padding:clamp(20px,3vw,34px);display:grid;gap:16px}
-.out output{font:800 clamp(26px,3.2vw,38px)/1.1 Syne,"Arial Black",sans-serif;color:var(--bt)}
+.out output{font:800 clamp(26px,3.2vw,38px)/1.1 Manrope,Figtree,sans-serif;color:var(--bt)}
 .out form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end}
 @media(max-width:760px){.est{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="estimer"><div class="in"><h2>Combien vaut votre bien à <span data-t="city">Nice</span> ?</h2>
-<p style="margin-top:10px">Quatre réponses, une fourchette immédiate. Un agent l'affine ensuite sur place.</p>
+<section class="band" id="estimer"><div class="in"><h2>Combien vaut votre bien ?</h2>
+<p style="margin-top:10px">Votre code postal, quelques critères, et une fourchette immédiate. Un agent l'affine ensuite sur place.</p>
 <div class="est"><div class="fm">
-<label>Type de bien<select id="e-type"><option value="1">Appartement</option><option value="1.12">Maison ou villa</option><option value="0.94">Studio</option></select></label>
-<label>Quartier<select id="e-q"></select></label>
+<label>Type de bien<select id="e-type"><option value="1">Appartement</option><option value="1.12">Maison ou villa</option></select></label>
+<label id="lq">Quartier<select id="e-q"></select></label><label id="lcp">Code postal<input id="e-cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="06300"><small id="dep" aria-live="polite" style="font-weight:400"></small></label>
 <label>État<select id="e-etat"><option value="0.85">À rénover</option><option value="1">Bon état</option><option value="1.12">Refait à neuf</option></select></label>
+<label>Pièces<select id="e-pc"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 et plus</option></select></label>
+<label id="let">Étage<select id="e-et"><option value="0.94">Rez-de-chaussée</option><option value="1">1er ou 2e</option><option value="1.04">3e ou plus</option><option value="1.09">Dernier étage</option></select></label>
+<label>Extérieur<select id="e-ex"><option value="1">Aucun</option><option value="1.04">Balcon</option><option value="1.09">Terrasse</option><option value="1.12">Jardin</option></select></label>
+<label>Stationnement<select id="e-pk"><option value="1">Aucun</option><option value="1.03">Place de parking</option><option value="1.05">Garage fermé</option></select></label>
 <label>Surface en m²<input id="e-surf" type="number" inputmode="numeric" min="10" max="600"></label>
 <label class="wide">Ajuster la surface<input id="e-range" type="range" min="10" max="300"></label>
 </div>
 <div class="out"><p>Fourchette estimée</p><output id="val" aria-live="polite"></output>
 <form id="f"><label>Votre nom<input id="f-name" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="f-tel" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go">Affiner avec un agent</button></form>
 <p id="done" role="status"></p>
-<p><small>Calcul d'exemple, avec des prix au m² fictifs. Chaque agence y met ses propres références.</small></p></div>
+<p><small>Calcul d'exemple, avec des prix au m² approximatifs et non officiels. Chaque agence y met ses propres références.</small></p></div>
 </div></div></section>
 <style>
 .homes{background:var(--b);color:#fff}.homes article{color:var(--ink)}.homes .fil button{color:var(--ink)}.homes .fil [aria-pressed=true]{background:#21131c;color:#fff;border-color:#fff}
@@ -99,19 +110,19 @@ nav a:not(.go){color:inherit;text-decoration:none;min-height:44px;display:flex;a
 .bd button{justify-self:start;margin-top:6px}
 </style>
 <section class="band homes" id="biens"><div class="in"><h2>Des lieux qui se racontent</h2><p style="margin-top:10px">Chaque bien a son histoire. Deux d’entre eux ne se montrent que sur demande.</p><div class="fil" id="fil"></div><div id="list"></div>
-<p style="margin-top:20px"><small>Biens et prix fictifs, photos d’illustration : Vivu Vietnam, Vita Vilcina, Keren Fedida, Alexey Aladashvili, Nabih El Boustani, sur Unsplash.</small></p></div></section>
+<p style="margin-top:20px"><small>Biens et prix fictifs. Le premier est un modèle 3D, les autres des photos d’illustration : Vita Vilcina, Keren Fedida, Alexey Aladashvili, Nabih El Boustani, sur Unsplash.</small></p></div></section>
 <style>
 .team{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
-.team svg{width:100%;height:auto;border-radius:10px}
+.team img{width:100%;height:auto;border-radius:10px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 14px;border-top:2px solid var(--ink);padding-top:18px}
-.nums b{display:block;font:800 clamp(30px,5vw,56px)/1 Syne,"Arial Black",sans-serif;color:var(--bt);margin-bottom:6px}
-@media(max-width:680px){.team{grid-template-columns:minmax(0,1fr)}.team svg{max-width:260px}}
+.nums b{display:block;font:800 clamp(30px,5vw,56px)/1 Manrope,Figtree,sans-serif;color:var(--bt);margin-bottom:6px}
+@media(max-width:680px){.team{grid-template-columns:minmax(0,1fr)}.team img{max-width:300px}}
 </style>
 <section class="band" id="agence"><div class="in team">
-<svg viewBox="0 0 300 340" role="img" aria-label="Portrait dessiné de l'agente"><rect width="300" height="340" fill="var(--b)"/><circle cx="222" cy="92" r="52" fill="#fff" opacity=".16"/><path d="M84 150Q78 52 152 50Q226 52 218 158Q224 214 204 232H98Q78 210 84 150Z" fill="#2c1a22"/><path d="M130 200h42v44q-21 18-42 0z" fill="#c98d6b"/><path d="M36 340Q42 256 130 238Q151 262 172 238Q258 256 264 340Z" fill="#f6ebe4"/><path d="M172 238Q258 256 264 340H200Q204 280 172 238Z" fill="#dcc8bf"/><path d="M106 140Q106 88 151 88Q196 88 196 140Q196 214 151 218Q106 214 106 140Z" fill="#e2aa86"/><path d="M196 140Q196 214 151 218Q180 196 180 140Z" fill="#c98d6b"/><path d="M104 146Q104 92 160 92Q142 124 104 146Z" fill="#2c1a22"/><path d="M160 90Q196 98 198 146Q178 128 160 90Z" fill="#2c1a22"/><g fill="#2c1a22"><circle cx="132" cy="150" r="4.500"/><circle cx="170" cy="150" r="4.500"/></g><path d="M134 184q17 14 34 0" fill="none" stroke="#8a2f3c" stroke-width="5" stroke-linecap="round"/></svg>
+<img src="img/agente.jpg" alt="L'agente, en tailleur clair, devant une fenêtre" width="800" height="960">
 <div><h2>Une seule personne, de l'estimation à la remise des clés</h2><p style="margin-top:14px">Claire Montel connaît les immeubles, les syndics et les voisins. Vous avez son numéro direct, et elle répond.</p>
 <div class="nums"><div><b>212</b>ventes accompagnées</div><div><b>47 j</b>délai moyen de vente</div><div><b>4</b>quartiers suivis</div></div>
-<p><small>Portrait et chiffres d'exemple, à remplacer par ceux de l'agence.</small></p></div></div></section>
+<p><small>Agente et chiffres d'exemple. Photo d'illustration : Michael Guertin, Unsplash.</small></p></div></div></section>
 <style>
 .desk{background:#21131c;color:#fff}
 #leads{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid #fff}
@@ -144,57 +155,57 @@ autre:{city:'Votre ville',cur:'€',r:1000,q:[['Bord de mer',5200],['Centre',410
 const COL=[['Bougainvillier','#a80f58'],['Bleu cobalt','#1f3fc4'],['Vert pin','#17614a'],['Terre cuite','#a5421c'],['Encre','#3a3144']];
 // [quartier, surface, pièces, titre, récit, dessin, confidentiel]
 const H=[
-[0,94,4,'La fenêtre sur la mer','Le petit déjeuner se prend volets ouverts, face au large.','flat',0],
+[0,98,3,'L’appartement traversant','Le séjour regarde la mer au sud, la chambre prend le matin, la cuisine garde le soir.','flat',0],
 [1,162,6,'La villa sous la vigne','Une piscine, une cour et la table d’été sous la vigne.','villa',0],
 [3,58,2,'L’atelier de brique','Ancien atelier, parquet blond et mezzanine pour dormir.','loft',0],
 [2,140,5,'Dernier étage, vue réservée','','flat',1],
 [1,48,2,'Le premier chez-soi','De grandes fenêtres, une pièce claire, tout à pied.','flat',0],
 [2,230,7,'Maison de famille, vue réservée','','villa',1]];
+const DEP='Ain,Aisne,Allier,Alpes-de-Haute-Provence,Hautes-Alpes,Alpes-Maritimes,Ardèche,Ardennes,Ariège,Aube,Aude,Aveyron,Bouches-du-Rhône,Calvados,Cantal,Charente,Charente-Maritime,Cher,Corrèze,Corse,Côte-d’Or,Côtes-d’Armor,Creuse,Dordogne,Doubs,Drôme,Eure,Eure-et-Loir,Finistère,Gard,Haute-Garonne,Gers,Gironde,Hérault,Ille-et-Vilaine,Indre,Indre-et-Loire,Isère,Jura,Landes,Loir-et-Cher,Loire,Haute-Loire,Loire-Atlantique,Loiret,Lot,Lot-et-Garonne,Lozère,Maine-et-Loire,Manche,Marne,Haute-Marne,Mayenne,Meurthe-et-Moselle,Meuse,Morbihan,Moselle,Nièvre,Nord,Oise,Orne,Pas-de-Calais,Puy-de-Dôme,Pyrénées-Atlantiques,Hautes-Pyrénées,Pyrénées-Orientales,Bas-Rhin,Haut-Rhin,Rhône,Haute-Saône,Saône-et-Loire,Sarthe,Savoie,Haute-Savoie,Paris,Seine-Maritime,Seine-et-Marne,Yvelines,Deux-Sèvres,Somme,Tarn,Tarn-et-Garonne,Var,Vaucluse,Vendée,Vienne,Haute-Vienne,Vosges,Yonne,Territoire de Belfort,Essonne,Hauts-de-Seine,Seine-Saint-Denis,Val-de-Marne,Val-d’Oise'.split(','),OM={971:'Guadeloupe',972:'Martinique',973:'Guyane',974:'La Réunion',976:'Mayotte'};
+// prix au m² d'exemple, par département
+const PM={75:9400,92:6600,94:5000,93:3900,78:4400,91:3200,95:3100,77:3100,6:5200,74:4800,73:3900,69:4000,13:3700,83:4300,33:4000,34:3300,31:3300,44:3500,35:3400,64:3400,67:3200,38:2700,17:3500,56:3200,85:3000,59:2700,20:3600,84:2700,40:3000};
 const ASK={est:['Faire estimer mon bien','Demande d’estimation'],visit:['Visiter un bien','Demande de visite'],conf:['Voir les biens confidentiels','Accès aux biens confidentiels'],hum:['Parler à quelqu’un','Souhaite être rappelé']};
 const KEY='quadria-immo-v1',base=()=>({name:'Maison Vérane',preset:'nice',city:'Nice',col:0});
-const fresh=()=>({c:base(),h:19,e:{type:'1',q:0,etat:'1',surf:75},f:-1,leads:[['09:12','Nadia B., 06 55 55 01 55','Demande de visite, La villa sous la vigne',0],['08:40','Paul R., 06 55 55 01 32','Demande d’estimation, appartement de 68 m²',0]]});
+const fresh=()=>({c:base(),h:17,e:{type:'1',q:0,etat:'1',surf:75,cp:'06300',pc:2,et:'1',ex:'1',pk:'1'},f:-1,leads:[['09:12','Nadia B., 06 55 55 01 55','Demande de visite, La villa sous la vigne',0],['08:40','Paul R., 06 55 55 01 32','Demande d’estimation, appartement de 68 m²',0]]});
 let S=fresh(),ask=null,about='';
 const m=()=>M[S.c.preset],money=n=>(Math.round(n/m().r)*m().r).toLocaleString('fr-FR')+' '+m().cur;
 const price=h=>m().q[h[0]][1]*h[1]*(h[5]==='villa'?1.12:1);
-const PIC=['fenetre','villa','atelier','secret-1','salon','secret-2'],ALT=['Fenêtre ouverte sur la mer','Villa et piscine éclairées le soir','Loft en brique avec parquet','Photo floutée','Salon clair aux grandes fenêtres','Photo floutée'];
-const KF=[[6,'#7f86c4','#ffc9a3','#7d86b4','#3a4f86',.35],[8.5,'#7cc4e4','#ffe6c2','#4aa6bf','#17718f',0],[13,'#2f9fdc','#b9e6f2','#1fa3b8','#0a6a8c',0],[17.5,'#4a9fd0','#ffe0ab','#2f93b0','#0d5f80',0],[19.5,'#6d63b0','#ff9a62','#a86a86','#3c3f78',.12],[21.3,'#241f5c','#a34a7a','#3a2f6a','#161a4a',.8],[24,'#0b0d2e','#26235c','#14184a','#080a26',1]];
-const VUE={nice:[[6,'nice-jour','Nice vue du Château','Constantin'],[18.4,'nice-soir','Promenade des Anglais','Marcus Löfvenberg'],[20.6,'nice-toits','Toits de Nice','Alexandro Pasqualicchio'],[22.2,'nice-nuit','Quai des États-Unis','Albert Canite']],
-casa:[[6,'casa-matin','Casablanca, vue des toits','Imad Ghazal'],[9.500,'casa-jour','Mosquée Hassan II','Localize'],[18.4,'casa-soir','Corniche de Casablanca','Oussama Rahib'],[21,'casa-nuit','Mosquée Hassan II','Kristijan Nikodinovski']],
-autre:[[6,'fenetre','Vue mer','Vivu Vietnam']]};
-const TT=[[10,'Le café refroidit, vous regardez la ville'],[16.500,'À midi, toute la lumière est pour vous'],[20.4,'Le ciel brûle, le dîner attendra'],[25,'La nuit, la ville s’allume sous vos fenêtres']];
-const hx=(c,i)=>parseInt(c.slice(1+i*2,3+i*2),16),mix=(a,b,t)=>'rgb('+[0,1,2].map(i=>Math.round(hx(a,i)+(hx(b,i)-hx(a,i))*t)).join()+')';
-function hour(h){S.h=h;let i=0;while(i<KF.length-2&&h>KF[i+1][0])i++;const a=KF[i],b=KF[i+1],t=(h-a[0])/(b[0]-a[0]),n=a[5]+(b[5]-a[5])*t,R=document.documentElement.style;
- ['--k1','--k2','--e1','--e2'].forEach((k,j)=>R.setProperty(k,mix(a[j+1],b[j+1],t)));
- R.setProperty('--n',n);R.setProperty('--w',mix('#244a5a','#ffd873',Math.min(1,n*1.3)));
- const low=Math.min(1,Math.abs(h-13.500)/7);R.setProperty('--orb',n>.75?'#fdf6df':mix('#fff3c4','#ff8a4a',low**3));
- const V=VUE[S.c.preset],im=$('view').children;let j=0;while(j<V.length-1&&h>=V[j+1][0])j++;const nx=V[j+1],gap=nx?nx[0]-V[j][0]:1,f=nx?Math.min(1,Math.max(0,(h-nx[0]+Math.min(1.2,gap*.6))/Math.min(1.2,gap*.6))):0;
- for(let i=0;i<im.length;i++)im[i].style.opacity=i<=j?1:i===j+1?f:0;
- const cur=V[f>.5?j+1:j];$('cr').textContent=cur[2]+', photo '+cur[3]+', Unsplash';
- const dawn=Math.max(0,(8.5-h)/2.5)*.38;$('tint').style.background=h<9?'#ff9a6a':'#120a3a';$('tint').style.opacity=h<9?(S.c.preset==='casa'?0:dawn):S.c.preset==='autre'?n*.62:0;
- const H0=Math.floor(h)%24,mn=Math.round((h%1)*60);$('ho').textContent=(H0||'0')+' h'+(mn?' '+String(mn).padStart(2,'0'):'');$('hr').value=h;$('hr').setAttribute('aria-valuetext',$('ho').textContent);
- const tt=TT.find(q=>h<q[0])[1];if($('ttl').textContent!==tt)$('ttl').textContent=tt}
-let run=0;const stop=()=>{cancelAnimationFrame(run);run=0;$('play').textContent='Dérouler la journée'};
+const PIC=['visite','villa','atelier','secret-1','salon','secret-2'],ALT=['Séjour de l’appartement en 3D','Villa et piscine éclairées le soir','Loft en brique avec parquet','Photo floutée','Salon clair aux grandes fenêtres','Photo floutée'];
+let V3=null,room=0;const RN=['Séjour','Coin cheminée','Cuisine','Entrée','Chambre','Salle de bains'];
+function sunInfo(h){const f=43.7*Math.PI/180,d=10*Math.PI/180,H=(h-13.5)*Math.PI/12,e=-Math.cos(d)*Math.sin(H),n=Math.cos(f)*Math.sin(d)-Math.sin(f)*Math.cos(d)*Math.cos(H),u=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H);return{az:(Math.atan2(e,n)*180/Math.PI+360)%360,el:Math.asin(u)*180/Math.PI}}
+function hour(h){S.h=h;const s=sunInfo(h),D=['au nord','au nord-est','à l’est','au sud-est','au sud','au sud-ouest','à l’ouest','au nord-ouest'][Math.round(s.az/45)%8];
+ const H0=Math.floor(h+.001),mn=Math.round((h-H0)*60);$('ho').textContent=H0+' h '+String(mn).padStart(2,'0');$('hr').value=h;$('hr').setAttribute('aria-valuetext',$('ho').textContent);
+ $('sol').textContent=s.el>0?`Soleil ${D}, à ${Math.round(s.el)}° de hauteur, à Nice en avril.`:'Le soleil est couché, les lampes prennent le relais.';
+ document.documentElement.style.setProperty('--orb',s.el<0?'#c9d2ff':s.el<14?'#ff9a5a':'#ffe08a');const a=$('sunA');if(a){a.setAttribute('transform',`rotate(${s.az} 1.6 .4)`);a.style.opacity=s.el>0?1:0}V3&&V3.hour(h)}
+function plan(){const R=[['Séjour',-4,0,7,5,0],['Cuisine',-4,-4.15,4,4,2],['Entrée',.15,-4.15,2.85,4,3],['Chambre',3.15,0,4,5,4],['Bains',3.15,-2.9,4,2.75,5]];
+ $('plan').innerHTML=`<svg viewBox="-5.6 -5.9 14.4 13" role="img" aria-label="Plan de l'appartement, nord en haut"><g stroke="#fff" stroke-width=".13" fill="#ffffff18">${R.map(r=>`<rect data-r="${r[5]}" x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}"/>`).join('')}</g><g fill="#fff" font-size=".92" text-anchor="middle" style="pointer-events:none">${R.map(r=>`<text x="${r[1]+r[3]/2}" y="${r[2]+r[4]/2+.3}">${r[0]}</text>`).join('')}</g><g stroke="#8fd0ff" stroke-width=".3">${[[-3.1,5,-1.7,5],[.7,5,2.1,5],[4.45,5,5.85,5],[-4,2.2,-4,3.4],[-4,-3,-4,-1.4],[7.15,2,7.15,3.2],[7.15,-1.9,7.15,-1]].map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join('')}</g><g id="sunA"><circle cx="1.6" cy="-5.9" r=".62" fill="#ffd75e"/></g><g id="me"><path d="M0 0L-1.1 -2.1A2.4 2.4 0 0 1 1.1 -2.1Z" fill="#ffffff66"/><circle r=".42" fill="var(--b)" stroke="#fff" stroke-width=".16"/></g></svg>`}
+function rooms(){$('rooms').innerHTML=RN.map((n,i)=>`<button data-r="${i}" aria-pressed="${i===room}">${n}</button>`).join('')}
+function views(){}
+const enter=i=>{if(V3){$('play').textContent='Visite guidée';V3.go(i)}};
+async function open3d(){try{const t=await import('./visite/tour.min.js');V3=await t.start($('v3'),'visite/',{progress:p=>{$('ld').textContent=`Ouverture de l'appartement, ${Math.round(p*100)} %`},room:i=>{room=i;rooms()},pose:(x,z,y)=>$('me').setAttribute('transform',`translate(${x.toFixed(2)} ${z.toFixed(2)}) rotate(${(180-y*180/Math.PI).toFixed(1)})`),end:()=>{$('play').textContent='Visite guidée'},busy:()=>false});V3.hour(S.h);$('v3').classList.add('on');$('ld').hidden=true;window.V3=V3}catch(e){console.warn(e);$('ld').textContent='La visite 3D ne démarre pas sur cet appareil. Voici une vue du séjour.'}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S.c))}catch(e){}}
 function views(){$('view').innerHTML=VUE[S.c.preset].map(v=>`<img src="img/${v[1]}.jpg" alt="">`).join('')}
 function look(){
  document.documentElement.style.setProperty('--b',COL[S.c.col][1]);
  const t={name:S.c.name||'Votre agence',city:S.c.city||m().city,q0:m().q[0][0]};
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t[n.dataset.t]);
- $('lead').textContent=`${H[0][1]} m², ${H[0][2]} pièces, et cette vue. ${money(price(H[0]))}, bien et prix fictifs.`;
+ $('lead').textContent=`${m().q[0][0]}, ${H[0][1]} m², ${H[0][2]} pièces, ${money(price(H[0]))}. Bien et prix fictifs.`;
  $('sw').innerHTML=COL.map((c,i)=>`<button data-i="${i}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===S.c.col}"></button>`).join('');
 }
 function fields(){$('s-name').value=S.c.name;$('s-city').value=S.c.city;$('s-preset').value=S.c.preset;
  $('e-q').innerHTML=m().q.map((q,i)=>`<option value="${i}">${q[0]}</option>`).join('');
- $('e-q').value=S.e.q;$('e-type').value=S.e.type;$('e-etat').value=S.e.etat;$('e-surf').value=S.e.surf;$('e-range').value=S.e.surf}
-const span=()=>{const v=m().q[S.e.q][1]*S.e.surf*S.e.type*S.e.etat;return S.e.surf>=10?`${money(v*.93)} à ${money(v*1.07)}`:''};
-function calc(){$('val').textContent=span()||'Indiquez au moins 10 m²'}
+ $('e-q').value=S.e.q;$('e-type').value=S.e.type;$('e-cp').value=S.e.cp;$('e-pc').selectedIndex=S.e.pc;$('e-et').value=S.e.et;$('e-ex').value=S.e.ex;$('e-pk').value=S.e.pk;$('e-etat').value=S.e.etat;$('e-surf').value=S.e.surf;$('e-range').value=S.e.surf}
+const FR=()=>S.c.preset!=='casa',dep=()=>{const c=S.e.cp;if(!/^\d{5}$/.test(c))return null;const o=+c.slice(0,3);if(OM[o])return[o,OM[o]];const d=+c.slice(0,2);return DEP[d-1]?[d,DEP[d-1]]:null};
+const pm=()=>{if(!FR())return m().q[S.e.q][1];const d=dep();return d?PM[d[0]]||2100:0};
+const span=()=>{const v=pm()*S.e.surf*S.e.type*S.e.etat*(S.e.type==='1'?S.e.et:1)*S.e.ex*S.e.pk*[1.06,1.03,1,1,.98,.97][S.e.pc];return v&&S.e.surf>=10?`${money(v*.93)} à ${money(v*1.07)}`:''};
+function calc(){const d=dep();$('lq').hidden=FR();$('lcp').hidden=!FR();$('let').hidden=S.e.type!=='1';$('dep').textContent=d?d[1]:S.e.cp.length>4?'Code postal inconnu':'5 chiffres';$('val').textContent=span()||(FR()&&!d?'Indiquez votre code postal':'Indiquez au moins 10 m²')}
 function homes(){
  $('fil').innerHTML=[['Tous',-1],...m().q.map((q,i)=>[q[0],i]),['Confidentiels',9]].map(f=>`<button data-f="${f[1]}" aria-pressed="${f[1]===S.f}">${f[0]}</button>`).join('');
- $('list').innerHTML=H.map((h,i)=>[h,i]).filter(([h])=>S.f<0||(S.f===9?h[6]:h[0]===S.f)).map(([h,i])=>`<article><div class="ph"><img loading="lazy" src="img/${PIC[i]}.jpg" alt="${ALT[i]}">${h[6]?"<b>Confidentiel</b>":""}</div><div class="bd"><h3>${h[3]}</h3><p>${m().q[h[0]][0]}, ${h[1]} m², ${h[2]} pièces</p>${h[6]?`<p>Le propriétaire préfère la discrétion. Photos et prix sur demande.</p><button class="go" data-ask="conf" data-h="${i}">Demander l’accès</button>`:`<p>${h[4]}</p><b>${money(price(h))}</b><button class="go alt" data-ask="visit" data-h="${i}">Visiter</button>`}</div></article>`).join('');
+ $('list').innerHTML=H.map((h,i)=>[h,i]).filter(([h])=>S.f<0||(S.f===9?h[6]:h[0]===S.f)).map(([h,i])=>`<article><div class="ph"><img loading="lazy" src="img/${PIC[i]}.jpg" alt="${ALT[i]}">${h[6]?"<b>Confidentiel</b>":""}</div><div class="bd"><h3>${h[3]}</h3><p>${m().q[h[0]][0]}, ${h[1]} m², ${h[2]} pièces</p>${h[6]?`<p>Le propriétaire préfère la discrétion. Photos et prix sur demande.</p><button class="go" data-ask="conf" data-h="${i}">Demander l’accès</button>`:`<p>${h[4]}</p><b>${money(price(h))}</b>${i?`<button class="go alt" data-ask="visit" data-h="${i}">Visiter</button>`:'<button class="go" id="to3d">Visiter en 3D</button>'}`}</div></article>`).join('');
 }
 function leads(){$('leads').innerHTML=S.leads.map(l=>`<li class="${l[3]?'new':''}"><time>${esc(l[0])}</time><b>${esc(l[1])}</b><span>${esc(l[2])}</span></li>`).join('')}
 function push(n,t,w){const d=new Date();S.leads=[[String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),n.trim()+', '+t.trim(),w,1],...S.leads.map(l=>[l[0],l[1],l[2],0])].slice(0,6);leads()}
-function all(){views();hour(S.h||19);look();fields();calc();homes();leads()}
+function all(){if(!$('me'))plan();rooms();hour(S.h||17);look();fields();calc();homes();leads()}
 function chat(k,h){
  $('chat').hidden=false;$('open').setAttribute('aria-expanded','true');ask=k||null;about=h===undefined?'':H[h][3];
  $('cf').hidden=!ask;
@@ -208,20 +219,27 @@ $('s-city').oninput=e=>{S.c.city=e.target.value;look();save()};
 $('s-preset').onchange=e=>{S.c.preset=e.target.value;S.c.city=m().city;S.f=-1;S.e.q=0;all();save()};
 $('sw').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){S.c.col=+i;look();save()}};
 $('s-reset').onclick=()=>{S=fresh();all();save()};
-for(const [i,k] of [['e-type','type'],['e-etat','etat']])$(i).onchange=e=>{S.e[k]=e.target.value;calc()};
-$('e-q').onchange=e=>{S.e.q=+e.target.value;calc()};
+for(const [i,k] of [['e-type','type'],['e-etat','etat'],['e-et','et'],['e-ex','ex'],['e-pk','pk']])$(i).onchange=e=>{S.e[k]=e.target.value;calc()};
+$('e-q').onchange=e=>{S.e.q=+e.target.value;calc()};$('e-cp').oninput=e=>{S.e.cp=e.target.value=e.target.value.replace(/\D/g,'');calc()};$('e-pc').onchange=e=>{S.e.pc=e.target.selectedIndex;calc()};
 for(const i of ['e-surf','e-range'])$(i).oninput=e=>{S.e.surf=Math.min(600,Math.max(0,+e.target.value||0));$(i==='e-surf'?'e-range':'e-surf').value=S.e.surf;calc()};
-$('f').onsubmit=e=>{e.preventDefault();if(!span())return;push($('f-name').value,$('f-tel').value,`Demande d’estimation, ${$('e-type').selectedOptions[0].text.toLowerCase()} de ${S.e.surf} m², ${m().q[S.e.q][0]}, ${span()}`);e.target.reset();$('done').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’agence</a>'};
+$('f').onsubmit=e=>{e.preventDefault();if(!span())return;push($('f-name').value,$('f-tel').value,`Demande d’estimation, ${$('e-type').selectedOptions[0].text.toLowerCase()} de ${S.e.surf} m², ${$('e-pc').value} pièces, ${FR()?S.e.cp+' '+dep()[1]:m().q[S.e.q][0]}, ${span()}`);e.target.reset();$('done').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’agence</a>'};
 $('fil').onclick=e=>{const f=e.target.dataset.f;if(f!==undefined){S.f=+f;homes()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)chat(b.dataset.ask,b.dataset.h===undefined?0:+b.dataset.h)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chat').hidden)shut()});
-$('hr').oninput=e=>{stop();hour(+e.target.value)};
-$('play').onclick=()=>{if(run)return stop();$('play').textContent='Arrêter';const t0=performance.now();const f=t=>{const p=Math.min(1,Math.max(0,t-t0)/11000);hour(6+Math.round(p*180)/10);if(p<1)run=requestAnimationFrame(f);else stop()};run=requestAnimationFrame(f)};
+$('hr').oninput=e=>hour(+e.target.value);
+$('rooms').onclick=$('plan').onclick=e=>{const b=e.target.closest('[data-r]');if(b)enter(+b.dataset.r)};
+$('play').onclick=()=>{if(!V3)return;const on=!V3.st.play;V3.play(on);$('play').textContent=on?'Arrêter la visite':'Visite guidée'};
+$('v3').onkeydown=e=>{const k={ArrowLeft:[.14,0],ArrowRight:[-.14,0],ArrowUp:[0,.09],ArrowDown:[0,-.09]}[e.key];if(k&&V3){e.preventDefault();V3.look(...k)}};
+$('list').addEventListener('click',e=>{if(e.target.id==='to3d'){document.querySelector('.hero').scrollIntoView();if(V3&&!V3.st.play)$('play').click()}});
 $('open').onclick=()=>$('chat').hidden?chat():shut();$('x').onclick=shut;
 $('ch').onclick=e=>{const a=e.target.dataset.a;if(a==='est'){shut();$('estimer').scrollIntoView()}else if(a)chat(a)};
 $('cf').onsubmit=e=>{e.preventDefault();push($('c-name').value,$('c-tel').value,ASK[ask][1]+(about?', '+about:''));e.target.reset();$('cf').hidden=true;$('cm').textContent='C’est transmis, un agent vous rappelle. La demande apparaît dans la liste de l’agence, plus bas.'};
 const start=d=>{if(d&&d.c&&M[d.c.preset])S=d;else try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&M[c.preset]&&COL[c.col])S.c={...base(),...c}}catch(e){}all()};
 const io=new IntersectionObserver(e=>document.body.classList.toggle('top',e[0].isIntersecting));io.observe(document.querySelector('.hero'));
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+open3d();const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
-</script></body></html>
+</script><script>/* si le téléphone recharge la page, on revient au même endroit */
+(()=>{const k='pos-'+location.pathname;let t,o;try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(o&&Date.now()-o.t<18e4&&o.y>0){try{history.scrollRestoration='manual'}catch(e){}let n=0,stop=0;for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>stop=1,{once:true,passive:true});const go=()=>{if(stop)return;scrollTo({top:o.y,behavior:'instant'});if(Math.abs(scrollY-o.y)>4&&n++<25)setTimeout(go,120)};go()}
+addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{try{sessionStorage.setItem(k,JSON.stringify({y:scrollY,t:Date.now()}))}catch(e){}},150)},{passive:true})})()</script>
+</body></html>

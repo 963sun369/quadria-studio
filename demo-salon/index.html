@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo salon Quadria</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site de démonstration pour salon de coiffure, par Quadria Studio. De vraies photos de coupes femme et homme changent de couleur, on compare avant et après, et on peut colorer ses cheveux sur sa propre photo, qui reste sur l'appareil. Une partie enfant avec tarifs par âge. Il contient aussi des looks à essayer, une journée de salon avec créneaux par coiffeur, un forfait brushing et la liste des demandes reçues. Aussi : modèle de site de coiffeur, maquette commerciale.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--f:#1f3f8f;--fi:#fff;--bg:light-dark(#fff,#16111c);--ink:light-dark(#1d1420,#f7f0f5);--line:light-dark(#d9cfd9,#4b4053);--card:light-dark(#fff,#221a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,62px)}h2{font-size:clamp(29px,3.8vw,50px)}h3{font-size:23px}
+p{margin:0;max-width:62ch}small{font-size:14px;display:block}
+.band{padding:clamp(40px,5vw,76px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+.field{background:var(--f);color:var(--fi);transition:background .5s,color .5s}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+input:not([type=range]),select{height:46px;width:100%;border:1.5px solid var(--line);border-radius:23px;background:var(--card);padding:0 16px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}label input,label select{font-weight:400;font-size:16px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.field .go{background:var(--fi);color:var(--f)}
+.pill{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid currentColor;background:none}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}.field .pill[aria-pressed=true]{background:var(--fi);color:var(--f)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat;cursor:grab}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:currentColor;border:0}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:currentColor;border:0}
+.demo{background:#1d1420;color:#fff;padding:0 max(5vw,16px)}
+.demo summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:15px}
+.demo summary::-webkit-details-marker{display:none}.demo summary b{border:1.5px solid #fff;border-radius:18px;padding:6px 14px;flex:none}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;padding:8px 0 22px}
+.set input,.set select{background:#fff!important;color:#1d1420;border-color:#fff!important}
+.hero{position:relative;overflow:hidden}
+.hero nav{position:relative;z-index:2;display:flex;align-items:center;gap:4px 26px;padding:14px max(5vw,16px)}
+nav strong{font:800 25px "DM Sans",system-ui,sans-serif;margin-right:auto;overflow-wrap:anywhere}
+nav a:not(.go){color:inherit;min-height:44px;display:flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:clamp(640px,calc(100vh - 128px),900px)}
+figure{margin:0;position:relative;overflow:hidden;background:#15101a}#ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;touch-action:pan-y;cursor:ew-resize}
+#ph.me{touch-action:none;cursor:crosshair;object-fit:contain;object-position:50% 50%}
+figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:13px;color:#fff;pointer-events:none}figcaption span{background:#15101ac0;padding:4px 10px;border-radius:12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#empty{position:absolute;inset:0;display:grid;align-content:center;justify-items:start;gap:16px;padding:8%;color:#fff}#empty[hidden],#bme[hidden]{display:none}
+.ctl{display:grid;gap:18px;align-content:center;padding:18px max(5vw,16px) 26px clamp(20px,3.5vw,56px)}
+.ctl h1{font-size:clamp(29px,3vw,46px)}.ctl>div>b{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}.ctl b span{font-weight:400}
+.cuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cuts button{border:0;background:none;padding:0;font-size:14px;line-height:1.2;text-align:left;display:grid;gap:5px;align-content:start}
+.cuts img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%;border-radius:12px;display:block}.cuts [aria-pressed=true] img{outline:3px solid var(--fi);outline-offset:3px}.cuts [aria-pressed=true]{font-weight:600}
+.cuts.txt{display:flex;flex-wrap:wrap}.cuts.txt button{border:1.5px solid;border-radius:22px;padding:0 16px;min-height:44px;font-size:16px;align-content:center}.cuts.txt [aria-pressed=true]{background:var(--fi);color:var(--f)}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,42px));gap:8px}.sw button{aspect-ratio:1;border-radius:50%;border:2px solid var(--fi);padding:0}.sw [aria-pressed=true]{outline:3px solid var(--fi);outline-offset:3px}
+.bill{border-top:2px solid;padding-top:14px;display:grid;gap:10px;justify-items:start}.pr{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}.bill output{font:800 clamp(36px,3.6vw,52px)/1 "DM Sans",system-ui,sans-serif}
+@media(max-width:900px){.stage{min-height:0;grid-template-columns:minmax(0,1fr)}figure{height:min(112vw,560px)}.ctl{padding:22px 16px 34px}}
+@media(max-width:700px){nav a:not(.go){display:none}nav .go{padding:0 16px;font-size:15px;flex:none}.demo .lg{display:none}.sw{gap:5px}.cuts:not(.txt){display:flex;overflow-x:auto;margin:0 -16px;padding:5px 16px}.cuts:not(.txt) button{flex:0 0 88px}}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.looks article{display:grid;gap:8px;align-content:start}.looks canvas{width:100%;aspect-ratio:4/5;border-radius:18px;display:block}
+.day{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.cal{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr));gap:0 8px}
+.cal>b{text-align:center;padding-bottom:8px}.hrs{position:relative;height:500px}.hrs span{position:absolute;font-size:13px;transform:translateY(-50%)}
+.col{position:relative;height:500px;border-radius:12px;background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 50px),light-dark(#f6f1f6,#1f1826)}
+.col i{position:absolute;left:4px;right:4px;border-radius:9px;background:light-dark(#d8ccd8,#463a50);font-style:normal;font-size:13px;padding:4px 7px;overflow:hidden;line-height:1.25}
+.col i.me{background:var(--f);color:var(--fi);font-weight:600;transition:top .45s cubic-bezier(.3,1.4,.5,1)}
+form{display:grid;gap:12px}.side{display:grid;gap:18px;align-content:start}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.big{font:800 clamp(44px,7vw,92px)/1 "DM Sans",system-ui,sans-serif}
+#leads{list-style:none;margin:24px 0 10px;padding:0}#leads li{display:grid;grid-template-columns:60px 22px minmax(0,1fr) minmax(0,2fr);gap:6px 14px;align-items:center;padding:14px 0;border-top:1.5px solid var(--line)}
+#leads u{width:22px;height:22px;border-radius:50%}#leads .new{font-weight:600}
+@media(max-width:820px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}.day,.ab{grid-template-columns:minmax(0,1fr)}#leads li{grid-template-columns:48px 22px minmax(0,1fr)}#leads li span{grid-column:3}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style></head><body>
+<details class="demo"><summary><span>Quadria Studio, démonstration<span class="lg"> avec un salon fictif</span></span><b>Adapter au client</b></summary>
+<div class="set"><label>Nom du salon<input id="s-name" maxlength="26" autocomplete="off"></label>
+<label>Marché<select id="s-mk"><option value="eur">France, en euros</option><option value="dh">Maroc, en dirhams</option></select></label>
+<label>Ville<input id="s-city" maxlength="26" autocomplete="off"></label></div></details>
+
+<header class="hero field"><nav><strong data-t="name"></strong><a href="#looks">Les looks</a><a href="#journee">Créneaux</a><a href="#forfait">Forfait</a><a class="go" href="#journee">Réserver</a></nav>
+<div class="stage"><figure><canvas id="ph" width="800" height="960" role="img"></canvas><div id="empty" hidden><h2>À votre tour</h2><p>Prenez une photo de vous, puis passez le doigt sur vos cheveux pour les colorer.</p><button class="go" id="pick">Prendre ou choisir une photo</button><small>Pour les adultes. La photo reste sur votre appareil.</small></div><figcaption id="cap"></figcaption></figure>
+<div class="ctl"><h1>Vos prochains cheveux, avant de les couper</h1>
+<div class="row tabs" id="who1"></div>
+<div id="bcut"><b id="cutT"></b><div class="cuts" id="cuts"></div></div>
+<div id="bcol"><b>Nuance<span id="colN"></span></b><div class="sw" id="sw"></div></div>
+<div id="btec"><b>Technique</b><div class="row" id="tec"></div></div>
+<div id="bme" hidden><div class="row"><button class="pill" id="again">Autre photo</button><button class="pill" id="wipe">Effacer la couleur</button></div><small style="margin-top:8px">Ici, la couleur s'essaie sur votre photo. L'essai de coupe n'est pas encore branché.</small></div>
+<p id="kid" hidden>Pas de photo d'enfant ici : on choisit l'âge, et on parle de la coupe au fauteuil, avec vous.</p>
+<div class="bill"><small id="what"></small><div class="pr"><output id="price"></output><span id="dur"></span></div><a class="go" href="#journee">Trouver un créneau</a></div></div></div>
+<input type="file" id="file" accept="image/*" hidden></header>
+
+<section class="band" id="looks"><div class="in"><h2>Quatre envies à essayer</h2><p style="margin-top:12px">Choisissez-en une, elle s'installe en haut de la page. Couleurs simulées sur de vraies photos.</p><div class="looks" id="lk"></div></div></section>
+
+<section class="band" id="journee" style="padding-top:0"><div class="in"><h2>Votre place dans la journée</h2><p style="margin-top:12px" id="need"></p>
+<div class="day"><div><div class="cal" id="cal"></div><small style="margin-top:10px">Journée, équipe et tarifs d'exemple.</small></div>
+<div class="side"><div><b>Avec qui ?</b><div class="row" id="who" style="margin-top:8px"></div></div>
+<div><b>Créneaux assez longs</b><p id="sorry" aria-live="polite"></p><div class="row" id="slots" style="margin-top:8px"></div></div>
+<form id="f"><label>Votre prénom<input id="f-n" required maxlength="30" autocomplete="given-name"></label><label>Votre téléphone<input id="f-t" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go" id="ok"></button></form><p id="done" aria-live="polite"></p></div></div></div></section>
+
+<section class="band field" id="forfait"><div class="in ab"><div style="display:grid;gap:16px"><h2>Le brushing qui revient</h2><p>Un forfait mensuel, réglé d'un doigt. Plus vous venez, moins chaque passage coûte. Pause ou arrêt quand vous voulez.</p><label for="ab">Passages par mois<input type="range" id="ab" min="1" max="8"></label></div><div><output class="big" id="abp"></output><p id="abt" style="margin-top:12px"></p></div></div></section>
+
+<section class="band" id="recu"><div class="in"><h2>Ce que le salon reçoit</h2><p style="margin-top:12px">La demande arrive complète : coupe, nuance, durée et prix. Plus besoin de rappeler pour comprendre.</p><ul id="leads"></ul><small>Demandes d'exemple. Rien n'est envoyé, tout reste sur cette page.</small></div></section>
+<footer class="band field"><div class="in"><h2>Le même site, à votre nom</h2><p style="margin-top:12px"><span data-t="name"></span>, <span data-t="city"></span>, est un salon fictif. Une réalisation Quadria Studio, <a style="color:inherit" href="https://quadria.studio">quadria.studio</a></p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// nom, ombre, base, lumière, décor, texte
+const N=[['Noir encre','#0b0b14','#25253d','#7d84b8','#ff7a59','#1d0d0a'],['Châtain café','#26130a','#5e3621','#b67d52','#93d6ca','#10201d'],['Auburn','#3a0d10','#8c2b22','#e27a55','#f6c6d4','#3a0d16'],['Cuivre','#6b2408','#cc581c','#ffb273','#1f3f8f','#ffffff'],['Blond miel','#6d4517','#cf963f','#ffe6ad','#7a1f3d','#ffffff'],['Blond polaire','#8a8598','#dcd6df','#ffffff','#175452','#ffffff'],['Rose dragée','#a32f62','#ef7fae','#ffd6e6','#ffd23f','#2b1020'],['Bleu nuit','#0b1b57','#2549cf','#8fb8ff','#ffb89e','#1b1030']];
+// nom, photo, [prix,min], [couleur], [balayage], auteur
+const CU={f:[['Carré net','carre',[38,45],[52,75],[80,90],'Viktor Bystrov'],['Carré dégradé','degrade',[42,45],[52,75],[85,90],'Hàn Vi Phạm Thị'],['Long lisse','long',[45,45],[78,90],[120,135],'Anastasiya Badun'],['Long ondulé','ondule',[52,60],[78,90],[120,135],'Julia D.'],['Bouclé','boucle',[48,60],[62,90],[95,120],'Tamas Pap']],
+h:[['Ciseaux','homme',[24,30],[35,45],[45,60],'George Huffman'],['Dégradé et barbe','barbe',[35,45],[35,45],[45,60],'Ahmad Ebadi'],['Tondeuse','tondeuse',[18,30],0,0,'Tá Focando']],
+e:[['Moins de 6 ans','fauteuil',[16,30],0,0,'Stefan Vibes'],['6 à 11 ans','fauteuil',[20,30],0,0,'Stefan Vibes'],['12 à 15 ans','fauteuil',[24,30],0,0,'Stefan Vibes']]};
+const GR=[['f','Femme'],['h','Homme'],['e','Enfant'],['p','Ma photo']],T=[['Au naturel'],['Couleur entière'],['Balayage']];
+const LK=[['Bleu de minuit','f',0,7,1],['Miel fondu','f',1,4,2],['Boucles cuivre','f',4,3,1],['Polaire court','h',0,5,1]];
+const ST=['Inès','Malik','Rosa'],BK=[[[9,10.5,'Couleur'],[13,14,'Coupe'],[17,18.5,'Balayage']],[[9.5,10.5,'Coupe'],[12,13,'Pause'],[15.5,16.5,'Coupe']],[[9,11,'Balayage'],[12.5,13.5,'Pause'],[14,16.5,'Mariée']]];
+const base=()=>({name:'Salon Ondevive',mk:'eur',city:'Nice'});
+let C=base(),L={g:'f',b:'f',c:2,n:3,t:1},who=-1,slot=null,ab=3,leads=[['09:12',4,'Lina B., 06 55 55 01 55','Femme, long ondulé, balayage blond miel, 3 h 15, 172 €',0],['08:40',0,'Sam R., 06 55 55 01 32','Homme, ciseaux, sans couleur, 30 min, 24 €',0]];
+try{C={...C,...JSON.parse(localStorage.getItem('quadria-salon-v1')||'{}')}}catch(e){}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const money=n=>C.mk==='dh'?(Math.round(n*5/10)*10).toLocaleString('fr-FR')+' DH':n+' €';
+const cut=()=>CU[L.g==='p'?L.b:L.g][L.c],tec=()=>cut()[3]?L.t:0,priceOf=(k,t)=>k[2][0]+(t?k[2+t][0]:0),cost=()=>priceOf(cut(),tec()),mins=()=>cut()[2][1]+(tec()?cut()[2+tec()][1]:0);
+const hm=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):''),at=h=>Math.floor(h)+' h'+(h%1?' '+Math.round(h%1*60):'');
+const gname=()=>({f:'Femme',h:'Homme',e:'Enfant'})[L.g==='p'?L.b:L.g];
+const desc=()=>gname()+', '+cut()[0].toLowerCase()+(cut()[3]?', '+(tec()?(tec()===1?'couleur ':'balayage ')+N[L.n][0].toLowerCase():'sans couleur'):'')+(L.g==='p'&&me?', essayé sur sa photo':'');
+
+/* photo et couleur */
+const W=800,H=960,cv=$('ph'),g=cv.getContext('2d'),PH={};let me=null,A=null,B=null,cmp=230,raf=0,anim=1,seq=0;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mx=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+const mk=(w=W,h=H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+function stats(p){const h=new Uint32Array(256);let n=0,y0=H,y1=0;for(let i=0,q=0;i<p.a.length;i++,q+=4)if(p.a[i]>150){h[(p.d[q]*77+p.d[q+1]*150+p.d[q+2]*29)>>8]++;n++;const y=i/W|0;if(y<y0)y0=y;if(y>y1)y1=y}
+ const pc=f=>{let s=0,i=0;while(i<255&&(s+=h[i])<n*f)i++;return i};p.lo=pc(.02);p.hi=Math.max(p.lo+28,pc(.985));p.md=Math.min(.75,Math.max(.12,(pc(.5)-p.lo)/(p.hi-p.lo)));p.y0=y0;p.y1=y1;p.n=n}
+async function photo(k){if(PH[k])return PH[k];const im=await load('img/'+k+'.jpg'),c=mk(),q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0,W,H);const p={c};
+ if(k!=='tondeuse'&&k!=='fauteuil'){p.d=q.getImageData(0,0,W,H).data;const m=await load('img/'+k+'-m.jpg'),e=mk().getContext('2d',{willReadFrequently:true});e.drawImage(m,0,0,W,H);const z=e.getImageData(0,0,W,H).data;p.a=new Uint8Array(W*H);for(let i=0;i<p.a.length;i++)p.a[i]=z[i*4]<10?0:z[i*4];stats(p)}return PH[k]=p}
+function dye(p,n,t){const c=mk(),q=c.getContext('2d');q.drawImage(p.c,0,0);if(!t||!p.a||!p.n)return c;const im=q.getImageData(0,0,W,H),d=im.data,[dk,md,li]=[1,2,3].map(i=>rgb(N[n][i])),lut=new Uint8ClampedArray(768),gm=Math.log(.34)/Math.log(p.md);
+ for(let i=0;i<256;i++){const v=Math.pow(Math.max(0,Math.min(1.15,(i-p.lo)/(p.hi-p.lo))),gm);const D=mx(dk,[0,0,0],.62),k=v<.5?mx(D,md,Math.pow(v/.5,1.05)*.94):mx(mx(D,md,.94),mx(md,li,.72),Math.min(1,(v-.5)/.62));lut.set(k,i*3)}
+ for(let i=0,j=0;i<p.a.length;i++,j+=4){let a=p.a[i]/255;if(!a)continue;if(t===2){const y=((i/W|0)-p.y0)/(p.y1-p.y0),k=Math.max(0,Math.min(1,(y-.22+(((i%W)*7919%97)/97-.5)*.04)/.42));a*=k*k*(3-2*k)}
+  const l=((d[j]*77+d[j+1]*150+d[j+2]*29)>>8)*3;const cr=(d[j]-l/3)*.22,cg=(d[j+1]-l/3)*.22,cb=(d[j+2]-l/3)*.22;d[j]+=(lut[l]+cr-d[j])*a;d[j+1]+=(lut[l+1]+cg-d[j+1])*a;d[j+2]+=(lut[l+2]+cb-d[j+2])*a}
+ q.putImageData(im,0,0);return c}
+let O=null;
+function frame(){raf=0;g.clearRect(0,0,W,H);if(!B)return;const e=anim>=1?1:1-(1-anim)**2;if(e<1&&A){g.drawImage(A,0,0);g.save();g.beginPath();g.moveTo(0,-9);for(let x=0;x<=W;x+=20)g.lineTo(x,e*(H+160)-80+Math.sin(x*.021+3)*34+Math.sin(x*.057)*18);g.lineTo(W,-9);g.clip();g.drawImage(B,0,0);g.restore();anim+=.028;kick()}else{g.drawImage(B,0,0)}
+ if(cmp>0&&O&&L.g!=='p'){g.save();g.beginPath();g.rect(0,0,cmp,H);g.clip();g.drawImage(O,0,0);g.restore();g.fillStyle='#fff';g.fillRect(cmp-2,0,4,H);g.beginPath();g.arc(cmp,H*.62,30,0,7);g.fill();g.fillStyle='#15101a';for(const d of[-1,1]){g.beginPath();g.moveTo(cmp+d*20,H*.62);g.lineTo(cmp+d*7,H*.62-10);g.lineTo(cmp+d*7,H*.62+10);g.fill()}}}
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+async function show(){const id=++seq,mine=L.g==='p';$('empty').hidden=!(mine&&!me);cv.classList.toggle('me',mine);cv.style.visibility=mine&&!me?'hidden':'';
+ $('cap').innerHTML='<span>'+(mine?(me?(me.n?'Continuez, ou changez de nuance.':'Passez le doigt sur vos cheveux.'):''):(cut()[3]&&tec()?'Avant à gauche, après à droite : déplacez le trait. ':'')+'Photo '+cut()[5]+', Unsplash')+'</span>';if(mine&&!me)$('cap').innerHTML='';
+ if(mine&&!me)return;let p;try{p=mine?me:await photo(cut()[1])}catch(e){$('cap').innerHTML='<span>La photo ne s’est pas chargée.</span>';return}if(id!==seq)return;
+ cv.setAttribute('aria-label',mine?'Votre photo':cut()[0]+', '+desc());A=B;O=p.c;B=dye(p,L.n,tec());anim=calm||!A?1:0;kick()}
+/* geste : comparer, ou peindre sa photo */
+const pt=e=>{const r=cv.getBoundingClientRect(),me1=L.g==='p',k=(me1?Math.min:Math.max)(r.width/W,r.height/H);return[(e.clientX-r.left-(r.width-W*k)*.5)/k,(e.clientY-r.top-(r.height-H*k)*(me1?.5:.3))/k]};
+let down=0,ref=null,lastP=null,live=null;
+function brush(x,y){const p=me,R=48;if(!ref){let s=[0,0,0],n=0;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const X=Math.round(x+i),Y=Math.round(y+j);if(X<0||Y<0||X>=W||Y>=H)continue;const q=(Y*W+X)*4;for(let c=0;c<3;c++)s[c]+=p.d[q+c];n++}if(!n)return;ref=s.map(v=>v/n)}
+ for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const X=Math.round(x+i),Y=Math.round(y+j),d2=i*i+j*j;if(d2>R*R||X<0||Y<0||X>=W||Y>=H)continue;const k=Y*W+X,q=k*4,r=p.d[q]-ref[0],v=p.d[q+1]-ref[1],b=p.d[q+2]-ref[2],l=(r+v+b)/3,D=l*l*.55+((r-l)**2+(v-l)**2+(b-l)**2)*2.2,a=255*Math.min(1,1.6*(1-d2/(R*R)))*Math.exp(-D/4200);if(a>p.a[k])p.a[k]=a}}
+let pend=0;const repaint=()=>{if(pend)return;pend=1;setTimeout(()=>{pend=0;stats(me);B=dye(me,L.n,L.t||1);anim=1;kick()},60)};
+cv.onpointerdown=e=>{down=1;try{cv.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=pt(e);if(L.g==='p'){if(!me)return;ref=null;lastP=[x,y];brush(x,y);repaint()}else if(e.pointerType==='mouse'){cmp=x;kick()}};
+cv.onpointermove=e=>{const[x,y]=pt(e);if(L.g==='p'){if(!down||!me)return;const[a,b]=lastP,n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/22));for(let i=1;i<=n;i++)brush(a+(x-a)*i/n,b+(y-b)*i/n);lastP=[x,y];repaint()}else if(tec()&&down){cmp=Math.max(0,Math.min(W,x));kick()}};
+cv.onpointerup=cv.onpointercancel=()=>{if(down&&L.g==='p'&&me){repaint();$('cap').innerHTML='<span>Continuez, ou changez de nuance.</span>'}down=0};
+$('pick').onclick=$('again').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);try{const im=await load(u),k=Math.max(W/im.width,H/im.height),c=mk(),q=c.getContext('2d',{willReadFrequently:true});q.drawImage(im,(W-im.width*k)/2,(H-im.height*k)*.3,im.width*k,im.height*k);me={c,d:q.getImageData(0,0,W,H).data,a:new Uint8Array(W*H),n:0,lo:0,hi:255,md:.4,y0:0,y1:H};if(!L.t)L.t=1;A=B=null;ui()}catch(_){$('empty').querySelector('p').textContent='Ce fichier ne s’ouvre pas. Essayez une autre photo.'}URL.revokeObjectURL(u)};
+$('wipe').onclick=()=>{if(me){me.a.fill(0);me.n=0;show()}};
+
+/* réservation */
+const free=(i,h,d)=>h+d<=19&&BK[i].every(b=>h+d<=b[0]||h>=b[1]);
+function find(i){const d=mins()/60,r=[];for(let h=9;h<19;h+=.5)if(free(i,h,d))r.push([i,h]);return r}
+function plan(){const d=mins()/60;let s=(who<0?[0,1,2]:[who]).flatMap(find).sort((a,b)=>a[1]-b[1]);
+ $('sorry').textContent='';if(!s.length){const o=[0,1,2].flatMap(find).sort((a,b)=>a[1]-b[1]);if(o.length){$('sorry').textContent=`${ST[who]} n'a plus assez de temps ce jour-là. ${ST[o[0][0]]} peut vous prendre à ${at(o[0][1])}.`;s=o}else $('sorry').textContent='Plus de créneau assez long ce jour-là. Laissez votre numéro, on vous propose le lendemain.'}
+ if(!slot||!s.some(o=>o[0]===slot[0]&&o[1]===slot[1]))slot=s[0]||null;
+ const show=[];for(const o of s)if(!show.some(p=>p[1]===o[1])||(o[0]===slot[0]&&o[1]===slot[1]))show.push(o);
+ $('need').textContent=`Il faut ${hm(mins())}. On ne vous montre que les créneaux où ça tient vraiment.`;
+ $('slots').innerHTML=show.slice(0,8).map(o=>`<button class="pill" data-s="${o}" aria-pressed="${o[0]===slot[0]&&o[1]===slot[1]}">${at(o[1])}, ${ST[o[0]]}</button>`).join('');
+ $('who').innerHTML=['Peu importe',...ST].map((n,i)=>`<button class="pill" data-w="${i-1}" aria-pressed="${who===i-1}">${n}</button>`).join('');
+ const y=h=>(h-9)*50;$('cal').innerHTML='<span></span>'+ST.map(n=>`<b>${n}</b>`).join('')+'<div class="hrs">'+[10,12,14,16,18].map(h=>`<span style="top:${y(h)}px">${h} h</span>`).join('')+'</div>'+ST.map((n,i)=>`<div class="col">${BK[i].map(b=>`<i style="top:${y(b[0])+2}px;height:${(b[1]-b[0])*50-4}px">${b[2]}</i>`).join('')}${slot&&slot[0]===i?`<i class="me" style="top:${y(slot[1])+2}px;height:${d*50-4}px">Vous, ${at(slot[1])}</i>`:''}</div>`).join('');
+ $('ok').textContent=slot?`Réserver à ${at(slot[1])} avec ${ST[slot[0]]}`:'Être rappelé'}
+function list(){$('leads').innerHTML=leads.map(l=>`<li class="${l[4]?'new':''}"><time>${l[0]}</time><u style="background:${N[l[1]][2]}"></u><b>${esc(l[2])}</b><span>${esc(l[3])}</span></li>`).join('')}
+async function cards(){$('lk').innerHTML=LK.map((k,i)=>`<article><canvas data-c="${i}" width="480" height="600"></canvas><h3>${k[0]}</h3><span>${CU[k[1]][k[2]][0]}, ${money(priceOf(CU[k[1]][k[2]],k[4]))}</span><button class="pill" data-l="${i}">Essayer ce look</button></article>`).join('');
+ for(const [i,k] of LK.entries()){try{const c=dye(await photo(CU[k[1]][k[2]][1]),k[3],k[4]);document.querySelector(`[data-c="${i}"]`).getContext('2d').drawImage(c,16,0,768,960,0,0,480,600)}catch(e){}}}
+function sub(){const u=[28,26,24,22,21,20,19,18][ab-1];$('ab').value=ab;$('abp').textContent=money(u*ab);$('abt').textContent=`par mois pour ${ab} passage${ab>1?'s':''}, soit ${money(u)} le brushing.`}
+function ui(){const kid=L.g==='e',mine=L.g==='p',col=!!cut()[3],n=N[kid?6:L.n],R=document.documentElement.style;R.setProperty('--f',n[4]);R.setProperty('--fi',n[5]);
+ $('who1').innerHTML=GR.map(x=>`<button class="pill" data-g="${x[0]}" aria-pressed="${x[0]===L.g}">${x[1]}</button>`).join('');
+ $('cutT').textContent=kid?'Âge de l’enfant':'Coupe';$('cuts').className='cuts'+(kid||mine?' txt':'');
+ $('cuts').innerHTML=CU[mine?L.b:L.g].map((k,i)=>`<button data-k="${i}" aria-pressed="${i===L.c}">${kid||mine?'':`<img src="img/${k[1]}.jpg" alt="">`}${k[0]}</button>`).join('');
+ $('bcol').hidden=$('btec').hidden=!col;$('bme').hidden=!(mine&&me);$('kid').hidden=!kid;$('colN').textContent=n[0];
+ $('tec').innerHTML=T.map((x,i)=>`<button class="pill" data-t="${i}" aria-pressed="${i===L.t}">${x[0]}</button>`).join('');
+ $('sw').innerHTML=N.map((x,i)=>`<button data-n="${i}" style="background:linear-gradient(135deg,${x[3]},${x[2]} 45%,${x[1]})" aria-label="${x[0]}" title="${x[0]}" aria-pressed="${i===L.n}"></button>`).join('');
+ num();show()}
+function num(){$('what').textContent=desc();$('price').textContent=money(cost());$('dur').textContent=hm(mins())+', prix d’exemple';plan()}
+function text(){const t={name:C.name||'Votre salon',city:C.city||'votre ville'};document.querySelectorAll('span[data-t],strong[data-t]').forEach(n=>n.textContent=t[n.dataset.t])}
+const keep=()=>{try{localStorage.setItem('quadria-salon-v1',JSON.stringify(C))}catch(e){}};
+const on=(id,k,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest(`[data-${k}]`);if(!b)return;const v=b.dataset[k];f(v);$(id).querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true})});
+on('who1','g',v=>{if(v!=='p'){if(v!==L.g&&!(L.g==='p'&&v===L.b))L.c=v==='f'?2:0;if(v!=='e')L.b=v}else if(L.g==='e'){L.b='f';L.c=2}if(v==='p'&&!cut0(L.b,L.c)){L.c=0}L.g=v;ui();if(v==='p'&&innerWidth<901)document.querySelector('figure').scrollIntoView({behavior:calm?'auto':'smooth'})});const cut0=(b,c)=>CU[b][c]&&CU[b][c][3];
+on('cuts','k',v=>{L.c=+v;ui()});on('sw','n',v=>{L.n=+v;if(!L.t)L.t=1;ui()});on('tec','t',v=>{L.t=+v;ui()});
+on('who','w',v=>{who=+v;slot=null;plan()});on('slots','s',v=>{slot=v.split(',').map(Number);plan()});
+on('lk','l',v=>{const k=LK[v];L={g:k[1],b:k[1],c:k[2],n:k[3],t:k[4]};ui();document.querySelector('.hero').scrollIntoView({behavior:calm?'auto':'smooth'})});
+$('ab').oninput=e=>{ab=+e.target.value;sub()};
+$('s-name').oninput=e=>{C.name=e.target.value;text();keep()};$('s-city').oninput=e=>{C.city=e.target.value;text();keep()};
+$('s-mk').onchange=e=>{C.mk=e.target.value;C.city=C.mk==='dh'?'Casablanca':'Nice';$('s-city').value=C.city;text();num();sub();cards();keep()};
+$('f').onsubmit=e=>{e.preventDefault();const d=new Date(),n=$('f-n').value.trim();leads=[[String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),tec()?L.n:0,n+', '+$('f-t').value.trim(),`${slot?at(slot[1])+' avec '+ST[slot[0]]:'À rappeler'}. ${desc()}, ${hm(mins())}, ${money(cost())}`,1],...leads.map(l=>[...l.slice(0,4),0])].slice(0,6);list();e.target.reset();$('done').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit le salon</a>'};
+$('s-name').value=C.name;$('s-mk').value=C.mk;$('s-city').value=C.city;text();ui();sub();list();cards();
+}
+</script><script>/* si le téléphone recharge la page, on revient au même endroit */
+(()=>{const k='pos-'+location.pathname;let t,o;try{o=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(o&&Date.now()-o.t<18e4&&o.y>0){try{history.scrollRestoration='manual'}catch(e){}let n=0,stop=0;for(const e of['touchstart','wheel','keydown'])addEventListener(e,()=>stop=1,{once:true,passive:true});const go=()=>{if(stop)return;scrollTo({top:o.y,behavior:'instant'});if(Math.abs(scrollY-o.y)>4&&n++<25)setTimeout(go,120)};go()}
+addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{try{sessionStorage.setItem(k,JSON.stringify({y:scrollY,t:Date.now()}))}catch(e){}},150)},{passive:true})})()</script>
+</body></html>
