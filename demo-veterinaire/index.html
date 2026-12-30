@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo vétérinaire Quadria</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site de démonstration pour clinique vétérinaire, par Quadria Studio. On crée le carnet de son animal, on touche l’endroit qui inquiète, et le site indique s’il faut appeler tout de suite ou prendre rendez-vous.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../demo-commun/base.css">
+<style>
+:root{--ft:Gabarito;--ink:#2b1550;--ac:#d8ccff;--aci:#2b1550;--soft:#f5f2fd;--line:#cfc5e6;--sc:#d8ccff}
+.go,.pill,input:not([type=range]),select{border-radius:24px}
+.urg{background:#b3211c;color:#fff;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;justify-content:space-between}.urg a{color:#fff;font-weight:800;font-size:20px;min-height:44px;display:flex;align-items:center}
+#top{background:var(--sc);transition:background .6s}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(20px,4vw,64px);padding:0 max(5vw,16px);align-items:end}
+#an{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);min-height:300px;align-self:start;position:sticky;top:0}
+#an .z{cursor:pointer}#an .z circle{fill:#fff;stroke:#2b1550;stroke-width:5}#an .z.on circle{fill:#2b1550}#an .z:focus{outline:none}#an .z:focus-visible circle{stroke:#b3211c;stroke-width:9}
+#an text{font:800 30px Gabarito,system-ui,sans-serif;text-anchor:middle;fill:#2b1550}
+.carnet{align-self:center;display:grid;gap:18px;padding:18px 0 34px}.carnet b{display:block;margin-bottom:8px}
+.co{display:flex;gap:10px}.co button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;padding:0}.co [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.age{display:flex;justify-content:space-between;gap:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:34px clamp(30px,5vw,80px);align-items:start;margin-top:26px}
+.sg{display:grid;gap:8px;margin-top:16px}.sg .pill{min-height:50px;padding:8px 20px}
+.av{border-radius:24px;padding:clamp(20px,2.6vw,34px);display:grid;gap:14px;justify-items:start;background:var(--soft)}.av.u{background:#b3211c;color:#fff}.av.u .go{background:#fff;color:#97160f;font-size:21px;min-height:58px}.av.j{background:#ffe9a3}
+.ra{margin:26px 0 0;padding:0;list-style:none}.ra li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:14px 0;border-top:1.5px solid var(--line)}.ra time{font-weight:800;font-size:19px}
+.mo{display:grid}.mo button{display:grid;grid-template-columns:1fr auto;gap:2px 16px;text-align:left;border:0;border-top:1.5px solid var(--line);background:none;padding:13px 14px;min-height:60px}.mo [aria-pressed=true]{background:var(--ink);color:#fff;border-radius:18px;border-color:transparent}.mo strong:last-of-type{font-size:19px}
+form{display:grid;gap:14px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .carnet{padding-top:4px}#an{height:min(92vw,46vh)}.ra li{grid-template-columns:minmax(0,1fr) auto}.ra time{grid-column:1/-1}}
+</style></head><body>
+<div id="q-top"></div>
+<div class="urg"><span>Urgence, jour et nuit</span><a href="tel:+33465710015">04 65 71 00 15</a></div>
+<div id="top"><nav><strong data-nom></strong><a href="#signes">Il ne va pas bien</a><a href="#rappels">Son carnet</a><a href="#recu">Côté clinique</a><a class="go" href="#rdv">Rendez-vous</a></nav>
+<main class="hero"><svg id="an" viewBox="60 20 480 500" role="group" aria-label="Votre animal"></svg>
+<div class="carnet"><h1>Qui est-ce qu’on soigne ?</h1><p>Dessinez votre compagnon en quatre gestes. Son carnet se remplit tout seul.</p>
+<div class="row" id="esp" role="group" aria-label="Espèce"></div>
+<label>Son nom<input id="nom" maxlength="14" autocomplete="off"></label>
+<div><b>Son pelage</b><div class="co" id="co"></div></div>
+<label for="age"><span class="age"><span>Son âge</span><span id="aget"></span></span><input type="range" id="age" min="0" max="16" step="1"></label>
+<div class="row"><a class="go" href="#signes" id="cta"></a></div></div></main></div>
+<section class="band" id="signes"><div class="in"><h2 id="st"></h2><p class="lead">Touchez l’endroit, puis ce que vous voyez. On vous dit s’il faut appeler ou prendre rendez-vous, jamais ce que c’est : seul un examen peut le dire.</p>
+<div class="row" id="zo" style="margin-top:22px"></div><div class="two"><div><h3 id="zt"></h3><div class="sg" id="sg"></div></div><div class="av" id="av" aria-live="polite"></div></div></div></section>
+<section class="band" id="rappels" style="background:var(--soft)"><div class="in"><h2 id="ct"></h2><p class="lead" id="cp"></p><ul class="ra" id="ra"></ul><small>Dates d’exemple. Le vétérinaire fixe le calendrier de chaque animal.</small></div></section>
+<section class="band" id="rdv"><div class="in"><h2>Le prix est affiché, le créneau aussi</h2><div class="two"><div class="mo" id="mo"></div>
+<form id="f"><div><b id="cr0">Créneaux de demain</b><div class="row" id="cr" style="margin-top:8px"></div></div><div class="ask"><label>Votre prénom<input id="fn" required maxlength="30" autocomplete="given-name"></label><label>Votre téléphone<input id="ft" type="tel" required maxlength="20" autocomplete="tel"></label></div><button class="go" id="ok"></button><p id="fait" role="status"></p><small>Tarifs d’exemple.</small></form></div></div></section>
+<section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
+<script src="../demo-commun/base.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=Q.esc;
+const S={chien:['Chien','#d8ccff','Nino'],chat:['Chat','#bfeeda','Safran'],lapin:['Lapin','#ffd6b8','Biscuit']};
+// base, ombre, clair
+const C=[['Caramel','#d98c45','#a9612a','#ffe6c7'],['Noir','#3b3547','#221d2c','#d9d3e2'],['Gris','#97a0b3','#6c7489','#eef0f5'],['Crème','#f3dfbd','#cfae7c','#fffaf0'],['Roux','#c9572b','#93381a','#ffdcc0']];
+// signe, niveau : 2 appeler maintenant, 1 voir aujourd'hui, 0 rendez-vous ; espèces concernées si précisé
+const Z={
+yeux:['Les yeux',344,176,[['Il garde un œil fermé ou semble avoir mal',1],['L’œil est blessé ou sort de sa place',2],['Un écoulement clair, sans gêne',0]]],
+oreilles:['Les oreilles',0,0,[['Il se gratte ou secoue la tête',0],['La tête penche ou il perd l’équilibre',1],['L’oreille saigne sans s’arrêter',2]]],
+bouche:['La bouche et le souffle',300,236,[['Il respire mal, ou ses gencives sont pâles ou bleues',2],['Il a avalé un produit, un médicament ou un objet',2],['Il ne mange plus depuis ce matin',2,'lapin'],['Il ne mange plus depuis hier',1,'chien chat'],['Mauvaise haleine',0]]],
+ventre:['Le ventre',300,372,[['Son ventre est gonflé et dur',2],['Il essaie d’uriner sans y arriver',2],['Il ne fait plus de crottes',2,'lapin'],['Il vomit plusieurs fois de suite',1,'chien chat'],['Il a grossi ou maigri peu à peu',0]]],
+pattes:['Les pattes',250,476,[['Il ne tient plus debout',2],['Il ne pose plus une patte',1],['Il est raide au réveil',0]]],
+peau:['La peau et le pelage',392,400,[['Une plaie profonde ou qui saigne beaucoup',2],['Le museau ou la face gonfle d’un coup',2],['Une boule que vous n’aviez pas vue',0],['Il perd ses poils ou se gratte',0]]],
+tout:['Son comportement',0,0,[['Il convulse ou perd connaissance',2],['Il est abattu et ne réagit presque plus',2],['Il se cache et ne veut plus bouger',1],['Il boit beaucoup plus que d’habitude',1]]]};
+const M=[['Consultation','30 min',48],['Vaccination et contrôle','20 min',62],['Contrôle des dents','20 min',42],['Bilan senior','45 min',98]],H=['9 h 20','11 h','14 h 40','17 h 10'];
+let A={e:'chien',n:'Nino',c:0,a:4},z='ventre',s=-1,mo=0,h=0,al={};
+try{const o=JSON.parse(localStorage.getItem('quadria-veto-animal'));if(o&&S[o.e]&&C[o.c])A={...A,...o}}catch(e){}
+const nom=()=>A.n.trim()||S[A.e][2],calm=Q.calm,cap=t=>t.replace(/^Il ne /,nom()+' ne ').replace(/^Il /,nom()+' ');
+const vieux=()=>A.a>=(A.e==='lapin'?6:8);
+function dessin(){const[,b,d,l]=C[A.c],I='#2b1550',st=`stroke="${I}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"`,mz=vieux()?'#fff':l,e=A.e,bb=A.a<1,k=bb?.78:1,hk=bb?1.0:1;
+ const or={chien:`<path d="M212 128Q150 120 146 206q-2 60 32 62 34-6 42-82ZM388 128q62-8 66 78 2 60-32 62-34-6-42-82Z" fill="${d}" ${st}/>`,
+ chat:`<path d="M206 170 200 62 276 112ZM394 170 400 62 324 112Z" fill="${b}" ${st}/><path d="M220 130 217 90 246 110ZM380 130 383 90 354 110Z" fill="#ffb3b3"/>`,
+ lapin:`<path d="M258 120Q208 30 226 26q40-14 62 88ZM342 120q50-90 32-94-40-14-62 88Z" fill="${b}" ${st}/><path d="M262 104Q234 48 240 44q20-2 34 64ZM338 104q28-56 22-60-20-2-34 64Z" fill="#ffb3b3"/>`}[e];
+ const qu={chien:`<path d="M394 440q74-20 66-92-2-18-20-12-6 52-60 60Z" fill="${b}" ${st}/>`,chat:`<path d="M384 478q104 14 96-84-4-52-36-46-20 8 2 40 14 44-66 44Z" fill="${b}" ${st}/>`,lapin:`<circle cx="410" cy="446" r="30" fill="${l}" ${st}/>`}[e];
+ const mu={chien:`<ellipse cx="300" cy="226" rx="56" ry="42" fill="${mz}" ${st}/><path d="M276 204q24-14 48 0-4 24-24 24t-24-24Z" fill="${I}"/><path d="M300 228v14M300 242q-14 14-28 2M300 242q14 14 28 2" fill="none" ${st}/>`,
+ chat:`<ellipse cx="300" cy="226" rx="42" ry="28" fill="${mz}"/><path d="M288 210h24l-12 13Z" fill="#e0607a" stroke="${I}" stroke-width="4"/><path d="M300 224q-10 18-24 8M300 224q10 18 24 8" fill="none" ${st}/><path d="M238 218l-58-12M238 232l-58 8M362 218l58-12M362 232l58 8" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`,
+ lapin:`<ellipse cx="272" cy="230" rx="32" ry="26" fill="${mz}"/><ellipse cx="328" cy="230" rx="32" ry="26" fill="${mz}"/><path d="M289 208h22l-11 11Z" fill="#e0607a" stroke="${I}" stroke-width="4"/><path d="M300 220v14" ${st}/><path d="M290 238h20v18h-20ZM300 238v18" fill="#fff" stroke="${I}" stroke-width="4"/>`}[e];
+ const pos={oreilles:e==='chien'?[434,196]:e==='chat'?[386,112]:[352,72]};
+ $('an').innerHTML=`<g transform="translate(${300*(1-k)} ${506*(1-k)}) scale(${k})">${qu}<path d="M198 506Q178 296 300 286t102 220Z" fill="${b}" ${st}/><path d="M250 330q50 26 100 0 18 96-50 120-68-24-50-120Z" fill="${l}"/><path d="M226 506q-22-30 4-46h34q24 16 6 46ZM374 506q22-30-4-46h-34q-24 16-6 46Z" fill="${b}" ${st}/>${or}<ellipse cx="300" cy="184" rx="${e==='lapin'?92:106}" ry="${e==='chat'?84:92}" fill="${b}" ${st}/>${e==='chien'?`<path d="M300 94q58 2 74 62-20 40-52 24-22-20-22-86Z" fill="${l}"/>`:e==='chat'?`<path d="M300 102v26M276 106l6 22M324 106l-6 22" stroke="${d}" stroke-width="9" stroke-linecap="round"/>`:''}
+ ${[256,344].map(x=>`<ellipse cx="${x}" cy="174" rx="${bb?17:14}" ry="${bb?20:17}" fill="${e==='chat'?'#ffe27a':I}" stroke="${I}" stroke-width="5"/>${e==='chat'?`<ellipse cx="${x}" cy="174" rx="5" ry="13" fill="${I}"/>`:''}<circle cx="${x+5}" cy="167" r="5" fill="#fff"/>`).join('')}${mu}
+ <path d="M216 284q84 40 168 0" fill="none" stroke="${I}" stroke-width="24" stroke-linecap="round"/><path d="M216 284q84 40 168 0" fill="none" stroke="#e0607a" stroke-width="13" stroke-linecap="round"/><circle cx="300" cy="330" r="29" fill="#ffd84d" ${st}/><text x="300" y="341">${esc(nom()[0].toUpperCase())}</text>
+ ${Object.entries(Z).filter(([q])=>q!=='tout').map(([q,v])=>{let[x,y]=pos[q]||[v[1],v[2]];if(q==='ventre')y=410;if(q==='yeux')[x,y]=[398,176];if(q==='bouche')[x,y]=[300,266];if(q==='peau')[x,y]=[214,392];if(q==='pattes')[x,y]=[350,482];return `<g class="z ${q===z?'on':''}" data-z="${q}" tabindex="0" role="button" aria-label="${v[0]}"><circle cx="${x}" cy="${y}" r="12"/><circle cx="${x}" cy="${y}" r="32" style="fill:transparent;stroke:none"/></g>`}).join('')}</g>`}
+const sig=()=>Z[z][3].filter(x=>!x[2]||x[2].includes(A.e));
+function signes(){$('st').textContent=`${nom()} ne va pas bien ?`;$('zo').innerHTML=Object.entries(Z).map(([k,v])=>`<button class="pill" data-z="${k}" aria-pressed="${k===z}">${v[0]}</button>`).join('');$('zt').textContent=Z[z][0];
+ $('sg').innerHTML=sig().map((x,i)=>`<button class="pill" data-s="${i}" aria-pressed="${i===s}">${esc(cap(x[0]))}</button>`).join('');
+ const x=sig()[s],a=$('av');a.className='av'+(x?['',' j',' u'][x[1]]:'');
+ a.innerHTML=!x?`<h3>Choisissez ce que vous voyez</h3><p>Si vous hésitez ou si son état change vite, appelez. Mieux vaut un appel de trop.</p>`:x[1]===2?`<h3>Appelez maintenant</h3><p>Ce signe ne doit pas attendre. Appelez avant de partir, l’équipe vous dit quoi faire et se prépare.</p><a class="go" href="tel:+33465710015">04 65 71 00 15</a><p>Ne lui donnez aucun médicament sans leur avis.</p>`:x[1]?`<h3>À voir aujourd’hui</h3><p>Appelez la clinique, on lui trouve une place dans la journée. Si son état s’aggrave, c’est une urgence.</p><a class="go" href="tel:+33465710010">04 65 71 00 10</a>`:`<h3>Prenez rendez-vous</h3><p>${esc(nom())} peut être vu dans les prochains jours. Si un autre signe apparaît, revenez ici ou appelez.</p><a class="go" href="#rdv">Choisir un créneau</a>`}
+function carnet(){const N=esc(nom()),d=m=>{const t=new Date();t.setMonth(t.getMonth()+m);return t.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})},v=vieux();
+ $('ct').textContent=`Le carnet de ${nom()}`;$('cp').textContent=`${S[A.e][0]}, ${age()}, pelage ${C[A.c][0].toLowerCase()}. Un message part avant chaque date, vous n’avez rien à retenir.`;
+ const R=A.a<1?[[1,'Première visite de vaccination'],[2,'Deuxième visite de vaccination'],[3,'Pesée et point alimentation'],[6,'Discussion sur la stérilisation']]:[[1,'Protection contre les parasites'],[v?2:5,v?'Bilan senior':'Pesée et contrôle des dents'],[8,'Visite de vaccination'],...(v?[[8,'Deuxième contrôle de l’année']]:[])];
+ $('ra').innerHTML=R.map(([m,t])=>`<li><time>${d(m)}</time><span>${t}</span><button class="pill" data-r="${t}" aria-pressed="${al[t]!==0}">${al[t]!==0?'Rappel activé':'Me rappeler'}</button></li>`).join('')}
+const age=()=>A.a<1?'moins d’un an':A.a+' an'+(A.a>1?'s':'');
+function rdv(){$('mo').innerHTML=M.map((x,i)=>`<button data-m="${i}" aria-pressed="${i===mo}"><strong>${x[0]}</strong><strong>${Q.money(x[2])}</strong><span>${x[1]}</span></button>`).join('');$('cr').innerHTML=H.map((x,i)=>`<button type="button" class="pill" data-h="${i}" aria-pressed="${i===h}">${x}</button>`).join('');$('ok').textContent=`Réserver demain à ${H[h]} pour ${nom()}`}
+function ui(){document.documentElement.style.setProperty('--sc',S[A.e][1]);$('esp').innerHTML=Object.entries(S).map(([k,v])=>`<button class="pill" data-e="${k}" aria-pressed="${k===A.e}">${v[0]}</button>`).join('');$('co').innerHTML=C.map((c,i)=>`<button data-c="${i}" style="background:${c[1]}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i===A.c}"></button>`).join('');$('age').value=A.a;$('aget').textContent=age();$('cta').textContent=`${nom()} ne va pas bien ?`;dessin();signes();carnet();rdv();try{localStorage.setItem('quadria-veto-animal',JSON.stringify(A))}catch(e){}}
+const on=(id,k,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest(`[data-${k}]`);if(!b)return;const v=b.dataset[k];f(v);$(id).querySelector(`[data-${k}="${v}"]`)?.focus({preventScroll:true})});
+on('esp','e',v=>{if(Object.values(S).some(x=>x[2]===A.n))A.n=$('nom').value=S[v][2];A.e=v;s=-1;ui()});on('co','c',v=>{A.c=+v;ui()});on('zo','z',v=>{z=v;s=-1;dessin();signes()});on('sg','s',v=>{s=+v;signes()});on('ra','r',v=>{al[v]=al[v]===0?1:0;carnet()});on('mo','m',v=>{mo=+v;rdv()});on('cr','h',v=>{h=+v;rdv()});
+const va=q=>{z=q;s=-1;dessin();signes();$('signes').scrollIntoView({behavior:calm?'auto':'smooth'})};
+$('an').onclick=e=>{const g=e.target.closest('[data-z]');if(g)va(g.dataset.z)};$('an').onkeydown=e=>{const g=e.target.closest('[data-z]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();va(g.dataset.z)}};
+$('nom').oninput=e=>{A.n=e.target.value;ui()};$('age').oninput=e=>{A.a=+e.target.value;ui()};$('nom').value=A.n;
+$('f').onsubmit=e=>{e.preventDefault();const x=sig()[s];Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`${nom()}, ${S[A.e][0].toLowerCase()}, ${age()}. ${M[mo][0]}, demain ${H[h]}, ${Q.money(M[mo][2])}${x?'. Signalé : '+cap(x[0]):''}`);e.target.reset();$('fait').innerHTML='C’est réservé. <a href="#recu" style="color:inherit">Voir ce que reçoit la clinique</a>'};
+Q.init({cle:'quadria-veto-v1',nom:'Clinique des Oliviers',fictif:'une clinique fictive',recuTitre:'Ce que la clinique reçoit',recu:'L’animal, son âge, le motif et ce que le propriétaire a remarqué. L’équipe est prête avant la visite.',leads:[['09:12','Lina B., 06 39 98 01 55','Safran, chat, 9 ans. Bilan senior, demain 11 h'],['08:40','Sam R., 06 39 98 01 32','Nino, chien, moins d’un an. Vaccination et contrôle, demain 9 h 20']],maj:rdv});
+ui();
+}
+</script></body></html>

@@ -64,7 +64,7 @@ body.top #open{display:none}
 <div><b style="font-size:15px">Couleur</b><div class="sw" id="sw"></div></div>
 <button class="go alt" id="s-reset" style="color:#fff">Revenir à l'exemple</button>
 </div></details>
-<nav><strong data-t="name">Maison Vérane</strong><a href="#biens">Acheter</a><a href="#agence">L'agence</a><a class="go" href="#estimer">Estimer mon bien</a></nav>
+<nav><strong data-t="name">Maison Vérane</strong><a href="#projet">Votre projet</a><a href="#biens">Les biens</a><a href="#agence">L'agence</a><a class="go" href="#estimer">Estimer mon bien</a></nav>
 <header class="hero"><div class="see">
 <div class="view"><canvas id="v3" tabindex="0" role="img" aria-label="Visite en 3D de l'appartement. Flèches du clavier pour regarder autour."></canvas></div>
 <div class="tl"><h1>Entrez, faites le tour, changez l'heure</h1><p>Un appartement bourgeois niçois recréé en 3D. Faites glisser l'image pour regarder autour de vous.</p></div>
@@ -83,6 +83,14 @@ body.top #open{display:none}
 .out form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end}
 @media(max-width:760px){.est{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.pj{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:26px}.pj button{min-height:112px;padding:16px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--card);display:grid;align-content:space-between;gap:10px;line-height:1.3}.pj b{font:800 21px/1.1 Manrope,Figtree,sans-serif}.pj [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.pq{margin-top:26px;display:grid;gap:20px}.pq .fil{margin:8px 0 0}.pq form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:end;max-width:820px}
+@media(max-width:980px){.pj{grid-template-columns:repeat(2,minmax(0,1fr))}.pj button{min-height:98px;padding:14px}}
+</style>
+<section class="band" id="projet" style="padding-bottom:0"><div class="in"><h2>Quel est votre projet ?</h2><p style="margin-top:10px">Acheter, louer, vendre ou céder en viager : les questions changent selon votre réponse, et le bon interlocuteur vous rappelle.</p>
+<div class="pj" id="pj" role="group" aria-label="Votre projet"></div><div class="pq" id="pq" hidden><div id="pqs" style="display:grid;gap:18px"></div>
+<form id="pf"><label>Votre nom<input id="p-n" required maxlength="40" autocomplete="name"></label><label>Votre téléphone<input id="p-t" required type="tel" maxlength="20" autocomplete="tel"></label><button class="go">Être rappelé</button></form></div><p id="pd" role="status" style="margin-top:14px"></p></div></section>
 <section class="band" id="estimer"><div class="in"><h2>Combien vaut votre bien ?</h2>
 <p style="margin-top:10px">Votre code postal, quelques critères, et une fourchette immédiate. Un agent l'affine ensuite sur place.</p>
 <div class="est"><div class="fm">
@@ -109,7 +117,7 @@ body.top #open{display:none}
 .ph{position:relative}.ph img{display:block;width:100%;height:290px;object-fit:cover}#list .ph b{position:absolute;left:16px;bottom:16px;background:#21131c;color:#fff;font-size:15px;padding:5px 12px;border-radius:4px}@media(max-width:980px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}#list article:nth-child(n){grid-column:auto}}@media(max-width:600px){#list{grid-template-columns:minmax(0,1fr)}.ph img{height:230px}}.bd{padding:18px;display:grid;gap:8px;flex:1;align-content:start}.bd b{font-size:19px;color:var(--bt)}
 .bd button{justify-self:start;margin-top:6px}
 </style>
-<section class="band homes" id="biens"><div class="in"><h2>Des lieux qui se racontent</h2><p style="margin-top:10px">Chaque bien a son histoire. Deux d’entre eux ne se montrent que sur demande.</p><div class="fil" id="fil"></div><div id="list"></div>
+<section class="band homes" id="biens"><div class="in"><h2>Des lieux qui se racontent</h2><p style="margin-top:10px">Chaque bien a son histoire. Certains se vendent, d’autres se louent ou se cèdent en viager. Deux ne se montrent que sur demande.</p><div class="fil" id="fil"></div><div id="list"></div>
 <p style="margin-top:20px"><small>Biens et prix fictifs. Le premier est un modèle 3D, les autres des photos d’illustration : Vita Vilcina, Keren Fedida, Alexey Aladashvili, Nabih El Boustani, sur Unsplash.</small></p></div></section>
 <style>
 .team{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
@@ -155,12 +163,12 @@ autre:{city:'Votre ville',cur:'€',r:1000,q:[['Bord de mer',5200],['Centre',410
 const COL=[['Bougainvillier','#a80f58'],['Bleu cobalt','#1f3fc4'],['Vert pin','#17614a'],['Terre cuite','#a5421c'],['Encre','#3a3144']];
 // [quartier, surface, pièces, titre, récit, dessin, confidentiel]
 const H=[
-[0,98,3,'L’appartement traversant','Le séjour regarde la mer au sud, la chambre prend le matin, la cuisine garde le soir.','flat',0],
-[1,162,6,'La villa sous la vigne','Une piscine, une cour et la table d’été sous la vigne.','villa',0],
-[3,58,2,'L’atelier de brique','Ancien atelier, parquet blond et mezzanine pour dormir.','loft',0],
-[2,140,5,'Dernier étage, vue réservée','','flat',1],
-[1,48,2,'Le premier chez-soi','De grandes fenêtres, une pièce claire, tout à pied.','flat',0],
-[2,230,7,'Maison de famille, vue réservée','','villa',1]];
+[0,98,3,'L’appartement traversant','Le séjour regarde la mer au sud, la chambre prend le matin, la cuisine garde le soir.','flat',0,0],
+[1,162,6,'La villa sous la vigne','Une piscine et une cour. Sa propriétaire, 81 ans, y vit encore.','villa',0,2],
+[3,58,2,'L’atelier de brique','Ancien atelier, parquet blond et mezzanine pour dormir.','loft',0,1],
+[2,140,5,'Dernier étage, vue réservée','','flat',1,0],
+[1,48,2,'Le premier chez-soi','De grandes fenêtres, une pièce claire, tout à pied.','flat',0,1],
+[2,230,7,'Maison de famille, vue réservée','','villa',1,0]];
 const DEP='Ain,Aisne,Allier,Alpes-de-Haute-Provence,Hautes-Alpes,Alpes-Maritimes,Ardèche,Ardennes,Ariège,Aube,Aude,Aveyron,Bouches-du-Rhône,Calvados,Cantal,Charente,Charente-Maritime,Cher,Corrèze,Corse,Côte-d’Or,Côtes-d’Armor,Creuse,Dordogne,Doubs,Drôme,Eure,Eure-et-Loir,Finistère,Gard,Haute-Garonne,Gers,Gironde,Hérault,Ille-et-Vilaine,Indre,Indre-et-Loire,Isère,Jura,Landes,Loir-et-Cher,Loire,Haute-Loire,Loire-Atlantique,Loiret,Lot,Lot-et-Garonne,Lozère,Maine-et-Loire,Manche,Marne,Haute-Marne,Mayenne,Meurthe-et-Moselle,Meuse,Morbihan,Moselle,Nièvre,Nord,Oise,Orne,Pas-de-Calais,Puy-de-Dôme,Pyrénées-Atlantiques,Hautes-Pyrénées,Pyrénées-Orientales,Bas-Rhin,Haut-Rhin,Rhône,Haute-Saône,Saône-et-Loire,Sarthe,Savoie,Haute-Savoie,Paris,Seine-Maritime,Seine-et-Marne,Yvelines,Deux-Sèvres,Somme,Tarn,Tarn-et-Garonne,Var,Vaucluse,Vendée,Vienne,Haute-Vienne,Vosges,Yonne,Territoire de Belfort,Essonne,Hauts-de-Seine,Seine-Saint-Denis,Val-de-Marne,Val-d’Oise'.split(','),OM={971:'Guadeloupe',972:'Martinique',973:'Guyane',974:'La Réunion',976:'Mayotte'};
 // prix au m² d'exemple, par département
 const PM={75:9400,92:6600,94:5000,93:3900,78:4400,91:3200,95:3100,77:3100,6:5200,74:4800,73:3900,69:4000,13:3700,83:4300,33:4000,34:3300,31:3300,44:3500,35:3400,64:3400,67:3200,38:2700,17:3500,56:3200,85:3000,59:2700,20:3600,84:2700,40:3000};
@@ -199,9 +207,25 @@ const FR=()=>S.c.preset!=='casa',dep=()=>{const c=S.e.cp;if(!/^\d{5}$/.test(c))r
 const pm=()=>{if(!FR())return m().q[S.e.q][1];const d=dep();return d?PM[d[0]]||2100:0};
 const span=()=>{const v=pm()*S.e.surf*S.e.type*S.e.etat*(S.e.type==='1'?S.e.et:1)*S.e.ex*S.e.pk*[1.06,1.03,1,1,.98,.97][S.e.pc];return v&&S.e.surf>=10?`${money(v*.93)} à ${money(v*1.07)}`:''};
 function calc(){const d=dep();$('lq').hidden=FR();$('lcp').hidden=!FR();$('let').hidden=S.e.type!=='1';$('dep').textContent=d?d[1]:S.e.cp.length>4?'Code postal inconnu':'5 chiffres';$('val').textContent=span()||(FR()&&!d?'Indiquez votre code postal':'Indiquez au moins 10 m²')}
+const DL=['À vendre','À louer','En viager'],dix=n=>(Math.round(n/10)*10).toLocaleString('fr-FR')+' '+m().cur;
+const tarif=h=>h[7]===1?dix(price(h)*.0042)+' par mois':h[7]===2?money(price(h)*.25)+' de bouquet, puis '+dix(price(h)*.0022)+' par mois':money(price(h));
+// projet : [titre, précision, intitulé reçu, questions]
+const DQ=['Quand ?',['Dès que possible','D’ici 3 mois','D’ici un an','Je me renseigne']];
+const PJ=[['Acheter','Un logement ou un investissement','Souhaite acheter',[['Pour quoi faire ?',['Y habiter','Louer ensuite','Résidence secondaire']],['Votre financement ?',['Accord de la banque','En cours','Pas encore commencé']],DQ]],
+['Louer','Trouver un logement','Cherche une location',[['Quel type ?',['Vide','Meublé','Saisonnier']],['Combien de pièces ?',['1','2','3','4 et plus']],DQ]],
+['Vendre','Confier mon bien','Souhaite vendre',[['Quel bien ?',['Appartement','Maison ou villa','Terrain ou local']],['Déjà en vente ailleurs ?',['Non','Oui, en direct','Oui, avec une agence']],DQ]],
+['Mettre en location','Louer ou faire gérer mon bien','Souhaite mettre en location',[['Que confier ?',['Trouver le locataire','Toute la gestion','Location saisonnière']],['Le bien est','Libre,Occupé,Bientôt libre'.split(',')],DQ]],
+['Viager','Vendre et rester chez soi, ou investir','Projet en viager',[['Vous êtes',['Propriétaire','Acheteur','Un proche']],['Le logement sera',['Occupé par le vendeur','Libre','Je ne sais pas']],DQ]],
+['Je ne sais pas encore','En parler avec quelqu’un','Veut en parler',[['Vous êtes',['Propriétaire','Locataire','Héritier d’un bien']],DQ]]];
+let pj=-1,pa=[];
+function projet(){$('pj').innerHTML=PJ.map((x,i)=>`<button data-j="${i}" aria-pressed="${i===pj}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');$('pq').hidden=pj<0;if(pj>=0)$('pqs').innerHTML=PJ[pj][3].map((q,i)=>`<div><b>${q[0]}</b><div class="fil">${q[1].map((o,k)=>`<button type="button" data-q="${i}" data-k="${k}" aria-pressed="${pa[i]===k}">${o}</button>`).join('')}</div></div>`).join('')}
+$('pj').onclick=e=>{const b=e.target.closest('[data-j]');if(b){pj=+b.dataset.j;pa=[];$('pd').textContent='';projet();$('pj').children[pj].focus({preventScroll:true});if(pj===1||pj===4){S.f=pj===1?1:2;homes()}else if(!pj){S.f=0;homes()}}};
+$('pqs').onclick=e=>{const d=e.target.dataset;if(d.q){pa[d.q]=+d.k;projet();$('pqs').querySelector(`[data-q="${d.q}"][data-k="${d.k}"]`).focus({preventScroll:true})}};
+$('pf').onsubmit=e=>{e.preventDefault();const x=PJ[pj],r=x[3].map((q,i)=>pa[i]===undefined?'':q[0].replace(' ?','')+' : '+q[1][pa[i]].toLowerCase()).filter(Boolean).join('. ');push($('p-n').value,$('p-t').value,x[2]+(r?'. '+r:''));e.target.reset();pj=-1;projet();$('pd').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’agence</a>'};
+projet();
 function homes(){
- $('fil').innerHTML=[['Tous',-1],...m().q.map((q,i)=>[q[0],i]),['Confidentiels',9]].map(f=>`<button data-f="${f[1]}" aria-pressed="${f[1]===S.f}">${f[0]}</button>`).join('');
- $('list').innerHTML=H.map((h,i)=>[h,i]).filter(([h])=>S.f<0||(S.f===9?h[6]:h[0]===S.f)).map(([h,i])=>`<article><div class="ph"><img loading="lazy" src="img/${PIC[i]}.jpg" alt="${ALT[i]}">${h[6]?"<b>Confidentiel</b>":""}</div><div class="bd"><h3>${h[3]}</h3><p>${m().q[h[0]][0]}, ${h[1]} m², ${h[2]} pièces</p>${h[6]?`<p>Le propriétaire préfère la discrétion. Photos et prix sur demande.</p><button class="go" data-ask="conf" data-h="${i}">Demander l’accès</button>`:`<p>${h[4]}</p><b>${money(price(h))}</b>${i?`<button class="go alt" data-ask="visit" data-h="${i}">Visiter</button>`:'<button class="go" id="to3d">Visiter en 3D</button>'}`}</div></article>`).join('');
+ $('fil').innerHTML=[['Tous',-1],['À vendre',0],['À louer',1],['En viager',2],['Confidentiels',9]].map(f=>`<button data-f="${f[1]}" aria-pressed="${f[1]===S.f}">${f[0]}</button>`).join('');
+ $('list').innerHTML=H.map((h,i)=>[h,i]).filter(([h])=>S.f<0||(S.f===9?h[6]:h[7]===S.f)).map(([h,i])=>`<article><div class="ph"><img loading="lazy" src="img/${PIC[i]}.jpg" alt="${ALT[i]}"><b>${h[6]?"Confidentiel":DL[h[7]]}</b></div><div class="bd"><h3>${h[3]}</h3><p>${m().q[h[0]][0]}, ${h[1]} m², ${h[2]} pièces</p>${h[6]?`<p>Le propriétaire préfère la discrétion. Photos et prix sur demande.</p><button class="go" data-ask="conf" data-h="${i}">Demander l’accès</button>`:`<p>${h[4]}</p><b>${tarif(h)}</b>${i?`<button class="go alt" data-ask="visit" data-h="${i}">Visiter</button>`:'<button class="go" id="to3d">Visiter en 3D</button>'}`}</div></article>`).join('');
 }
 function leads(){$('leads').innerHTML=S.leads.map(l=>`<li class="${l[3]?'new':''}"><time>${esc(l[0])}</time><b>${esc(l[1])}</b><span>${esc(l[2])}</span></li>`).join('')}
 function push(n,t,w){const d=new Date();S.leads=[[String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),n.trim()+', '+t.trim(),w,1],...S.leads.map(l=>[l[0],l[1],l[2],0])].slice(0,6);leads()}

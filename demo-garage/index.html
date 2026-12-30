@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo garage Quadria</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site de démonstration pour garage, par Quadria Studio. Le client voit l’état de chaque pièce, fait rouler la voiture pour comprendre ce qui se passe s’il attend, puis accepte ou reporte chaque ligne.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="../demo-commun/base.css">
+<style>
+:root{--ft:Archivo;--ink:#0a3238;--ac:#ffd23c;--aci:#0a3238;--soft:#eaf0f0;--line:#b9c8c9;--ok:#1d7a45;--mid:#e08a00;--ko:#cf2a1b}
+h1,h2,nav strong{font-stretch:118%}
+#top{background:#07484f;color:#fff}#top nav .go{background:var(--ac);color:var(--aci)}
+.tete{padding:18px max(5vw,16px) 0;display:grid;gap:10px}.tete h1{max-width:17ch;font-size:clamp(30px,4vw,56px)}
+.piste{position:relative;overflow:hidden;margin-top:-10px}
+#car{display:block;width:min(1240px,100%);height:auto;margin:auto;overflow:visible}
+#car .pin{cursor:pointer}#car .pin circle{stroke:#fff;stroke-width:4;transition:fill .3s}#car .pin.on circle{stroke:var(--ac);stroke-width:9}#car .pin:focus{outline:none}#car .pin:focus-visible circle{stroke:#000}
+#car .pin text{font:800 24px Archivo,system-ui,sans-serif;fill:#fff;text-anchor:middle}
+.sol{height:70px;background:#0a3238 linear-gradient(90deg,var(--ac) 0 60%,transparent 60%) var(--x,0) 50%/150px 7px repeat-x}
+.km{background:var(--ac);color:var(--aci)}.km .in{padding:18px max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px 40px;align-items:center;max-width:1376px}
+.km output{font-weight:800;font-size:clamp(25px,2.8vw,38px);line-height:1.1;font-stretch:112%;display:block}.km input::-webkit-slider-thumb{background:#fff}.km input::-moz-range-thumb{background:#fff}
+.fiche{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:28px}
+.l{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-top:2px solid var(--line);align-items:center;scroll-margin-top:20px}.l.on{border-top-color:var(--ink)}
+.l svg{width:132px;height:88px;background:var(--soft);border-radius:8px;display:block}
+.l h3{font-size:20px}.et{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:15px}.et i{width:13px;height:13px;border-radius:50%;background:var(--c)}
+.l p{font-size:16px}.l .pr{text-align:right;font-weight:800;font-size:22px;white-space:nowrap}.l .row{grid-column:2/-1}
+.tot{position:sticky;top:16px;background:#07484f;color:#fff;border-radius:14px;padding:clamp(20px,2.4vw,32px);display:grid;gap:16px}.tot output{font-weight:800;font-size:clamp(42px,4.6vw,66px);line-height:1;letter-spacing:-.03em}.tot .go{background:var(--ac);color:var(--aci)}.tot .pill[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.tot .ask{grid-template-columns:1fr}
+@media(max-width:900px){.fiche,.km .in{grid-template-columns:minmax(0,1fr)}.tot{position:static}.piste{margin-top:0}#car{width:112%;margin-left:-10%}.sol{height:46px}}
+@media(max-width:560px){.l{grid-template-columns:96px minmax(0,1fr)}.l svg{width:96px;height:64px}.l .pr{text-align:left;grid-column:2}.l .row{grid-column:1/-1}}
+</style></head><body>
+<div id="q-top"></div>
+<div id="top"><nav><strong data-nom></strong><a href="#fiche">La fiche</a><a href="#recu">Côté garage</a><a class="go" href="#fiche">Voir le devis</a></nav>
+<div class="tete"><h1>Votre voiture, vue de l’intérieur</h1><p>Voici ce que le mécanicien a mesuré. Faites-la rouler pour voir ce qui change si vous attendez.</p></div>
+<div class="piste"><svg id="car" viewBox="0 60 1000 330" role="group" aria-label="Voiture vue de côté, touchez un point">
+<g id="caisse"><path d="M62 318Q48 250 104 228L226 206Q300 118 404 106L566 102Q652 106 732 198L880 220Q946 234 946 318Z" fill="#f2f6f4" fill-opacity=".2" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M262 204Q322 136 406 129L468 126V204ZM490 126 562 124Q626 128 690 204H490Z" fill="#9fe0e6" fill-opacity=".4" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M480 126V312M524 232h34M302 232h34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="752" y="222" width="86" height="52" rx="8" fill="#fff" fill-opacity=".85"/><path d="M766 222v-14h58v14M766 240h58M766 256h58" stroke="#07484f" stroke-width="4" fill="none"/><rect x="858" y="238" width="44" height="34" rx="4" fill="#ffd23c"/><path d="M868 238v-8M892 238v-8" stroke="#ffd23c" stroke-width="6"/>
+<path d="M752 290H300q-30 0-50 14H92" stroke="#fff" stroke-opacity=".6" stroke-width="7" fill="none"/><path d="M216 218h28M216 230l28 8-28 8 28 8-28 8 28 8" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M914 246q24 4 28 26h-26Z" fill="#ffd23c"/><path id="faisceau" d="M944 254 1000 236v60l-56-24Z" fill="#ffd23c" opacity=".35"/><path d="M62 262h22v26H60Z" fill="#cf2a1b"/></g>
+<g class="roue" data-x="230"><g></g></g><g class="roue" data-x="770"><g></g></g>
+<g stroke="#fff" stroke-width="3" fill="none"><path d="M795 150v66M892 160v72M660 372l52-14"/></g><g id="pins"></g></svg><div class="sol" id="sol"></div></div>
+<div class="km"><div class="in"><label for="km">Et si j’attends encore<output id="kmt" for="km"></output></label><input type="range" id="km" min="0" max="15000" step="250" value="0"></div></div></div>
+<section class="band" id="fiche"><div class="in"><h2 id="bilan"></h2><p class="lead">Vous acceptez ou vous reportez, ligne par ligne. Rien n’est commencé sans votre accord.</p>
+<div class="fiche"><div id="lignes"></div><aside class="tot"><div><b id="totl"></b><br><output id="tot" aria-live="polite"></output></div><p id="ecart"></p>
+<div><b>Je dépose la voiture</b><div class="row" id="jours" style="margin-top:8px"></div></div>
+<form class="ask" id="f"><label>Votre prénom<input id="fn" required maxlength="30" autocomplete="given-name"></label><label>Votre téléphone<input id="ft" type="tel" required maxlength="20" autocomplete="tel"></label><button class="go">Donner mon accord</button></form><p id="fait" role="status"></p></aside></div>
+<small>Mesures, prix et vitesse d’usure d’exemple. Seul le contrôle au garage fait foi.</small></div></section>
+<section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
+<script src="../demo-commun/base.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),f1=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
+// v : mesure, u : usure pour 1 000 km, a : à surveiller, r : à faire, p : prix, q : prix si on attend trop
+const L=[
+{id:'plaq',n:'Plaquettes avant',x:770,y:318,v:2.3,u:.25,a:4,r:2.5,p:140,q:290,m:v=>`${f1(v)} mm de garniture, à changer sous 2,5 mm.`,k:'Plaquettes finies : les disques s’abîment et se changent aussi.'},
+{id:'pneu',n:'Deux pneus avant',x:640,y:372,v:3.1,u:.2,a:3.2,r:1.6,p:190,q:190,m:v=>`${f1(v)} mm de sculpture, limite à 1,6 mm.`,k:'Sous la limite, la voiture ne doit plus rouler.'},
+{id:'batt',n:'Batterie',x:892,y:148,v:66,u:1.4,a:70,r:50,p:135,q:215,m:v=>`${Math.round(v)} % de sa capacité d’origine.`,k:'Risque de panne au démarrage, avec un dépannage en plus.'},
+{id:'huile',n:'Vidange et filtre',x:795,y:136,v:5200,u:1000,a:3000,r:0,p:95,q:95,m:v=>v>0?`Encore ${Math.round(v).toLocaleString('fr-FR')} km avant l’échéance.`:`Dépassée de ${Math.round(-v).toLocaleString('fr-FR')} km.`,k:'Une huile trop vieille protège mal le moteur.',neg:1},
+{id:'amor',n:'Amortisseurs arrière',x:230,y:196,v:74,u:1.1,a:65,r:50,p:320,q:320,m:v=>`${Math.round(v)} % d’efficacité au banc.`,k:'La voiture freine plus long et tient moins la route.'},
+{id:'feux',n:'Éclairage',x:950,y:268,v:100,u:0,a:50,r:20,p:0,q:0,m:()=>'Tous les feux fonctionnent, réglage correct.',k:''}];
+const J=['Demain, 8 h','Jeudi, 8 h','Vendredi, 13 h 30'],E=[['En bon état','var(--ok)','✓'],['À surveiller','var(--mid)','!'],['À faire','var(--ko)','×']];
+let km=0,on='plaq',j=0,ch={plaq:1};
+const val=o=>{const v=o.v-o.u*km/1000;return o.neg?v:Math.max(0,v)},et=(o,v=val(o))=>v<=o.r?2:v<=o.a?1:0,prix=o=>km&&et(o)===2?o.q:o.p;
+const pris=o=>o.p&&(ch[o.id]??0);
+function roue(){document.querySelectorAll('.roue').forEach(g=>{const x=+g.dataset.x;g.setAttribute('transform',`translate(${x} 318)`);const w=val(L[1]);g.firstElementChild.setAttribute('transform',`rotate(${km*.09})`);const R=x>500?52+w*4:66;
+ g.firstElementChild.innerHTML=`<circle r="${R}" fill="#0a3238" stroke="#fff" stroke-width="4"/>${Array.from({length:18},(_,i)=>`<path d="M0 ${-R}v7" stroke="#fff" stroke-width="3" transform="rotate(${i*20})"/>`).join('')}<circle r="41" fill="#cfd9d9"/><circle r="41" fill="none" stroke="#0a3238" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<path d="M0-12V-36" stroke="#0a3238" stroke-width="8" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}<circle r="9" fill="#0a3238"/>`})}
+// la pièce mesurée, dessinée à sa valeur
+function vue(o){const v=val(o),c=E[et(o)][1],I='#0a3238',s=`fill="none" stroke="${I}" stroke-width="3"`;return `<svg viewBox="0 0 132 88" aria-hidden="true">${{
+plaq:()=>`<rect x="60" y="8" width="14" height="72" fill="#9db0b2" stroke="${I}" stroke-width="3"/><rect x="${74}" y="18" width="${v*5+.1}" height="52" fill="${c}"/><rect x="${74+v*5}" y="14" width="10" height="60" fill="${I}"/><rect x="${60-v*5}" y="18" width="${v*5+.1}" height="52" fill="${c}"/><rect x="${50-v*5}" y="14" width="10" height="60" fill="${I}"/>`,
+pneu:()=>`<rect x="10" y="48" width="112" height="30" fill="${I}"/>${[0,1,2,3].map(i=>`<rect x="${12+i*28}" y="${48-v*10}" width="22" height="${v*10}" fill="${I}"/>`).join('')}<path d="M6 32h120" stroke="var(--ko)" stroke-width="3" stroke-dasharray="7 5"/>`,
+batt:()=>`<rect x="22" y="22" width="88" height="52" rx="5" fill="#fff" stroke="${I}" stroke-width="3"/><path d="M38 22v-9M94 22v-9" stroke="${I}" stroke-width="9"/><rect x="26" y="26" width="${80*v/100}" height="44" fill="${c}"/>`,
+huile:()=>`<path d="M66 6v38" ${s}/><rect x="54" y="4" width="24" height="9" rx="4" fill="${I}"/><rect x="59" y="42" width="14" height="40" rx="3" fill="#fff" stroke="${I}" stroke-width="3"/><rect x="61" y="54" width="10" height="26" fill="${v>3000?'#e0a83c':v>0?'#8a5a1c':'#2a1a0c'}"/>`,
+amor:()=>`<path d="M66 6v14M66 70v14" ${s}/><path d="M42 ${20+(100-v)*.28}l48 8-48 9 48 8-48 9 48 8" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><path d="M36 ${18+(100-v)*.28}h60M36 72h60" ${s}/>`,
+feux:()=>`<path d="M24 24q30-4 30 20t-30 20Z" fill="#fff" stroke="${I}" stroke-width="3"/><path d="M58 34l58-14v48l-58-14Z" fill="#ffd23c"/>`}[o.id]()}</svg>`}
+function pins(){$('pins').innerHTML=L.map(o=>`<g class="pin ${o.id===on?'on':''}" data-o="${o.id}" tabindex="0" role="button" aria-label="${o.n}, ${E[et(o)][0]}"><circle cx="${o.x}" cy="${o.y}" r="25" fill="${E[et(o)][1]}"/><text x="${o.x}" y="${o.y+8}">${E[et(o)][2]}</text></g>`).join('')}
+function lignes(){$('lignes').innerHTML=L.slice().sort((a,b)=>et(b,b.v)-et(a,a.v)).map(o=>{const e=et(o),pp=pris(o);return `<div class="l ${o.id===on?'on':''}" id="l-${o.id}" data-o="${o.id}">${vue(o)}<div><h3>${o.n}</h3><span class="et" style="--c:${E[e][1]}"><i></i>${E[e][0]}</span><p>${o.m(val(o))}${e===2&&km&&o.k?' '+o.k:''}</p></div><div class="pr">${o.p?Q.money(prix(o)):''}</div>${o.p?`<div class="row"><button class="pill" data-c="1" aria-pressed="${!!pp}">J’accepte</button><button class="pill" data-c="0" aria-pressed="${!pp}">Plus tard</button></div>`:''}</div>`}).join('')}
+function tot(){const s=L.filter(pris),a=s.reduce((x,o)=>x+prix(o),0),b=s.reduce((x,o)=>x+o.p,0),k=[0,1,2].map(i=>L.filter(o=>et(o)===i).length);
+ $('totl').textContent=km?`Votre accord, dans ${km.toLocaleString('fr-FR')} km`:'Votre accord, aujourd’hui';$('tot').textContent=Q.money(a);
+ $('ecart').textContent=!s.length?'Aucune ligne acceptée pour l’instant.':a>b?`Les mêmes travaux coûtent ${Q.money(b)} si vous les faites maintenant, soit ${Q.money(a-b)} de moins.`:`${s.length} ligne${s.length>1?'s':''} : ${s.map(o=>o.n.toLowerCase()).join(', ')}.`;
+ $('bilan').textContent=(km?`Dans ${km.toLocaleString('fr-FR')} km : `:'Aujourd’hui : ')+`${k[2]} à faire, ${k[1]} à surveiller, ${k[0]} en bon état`;
+ $('kmt').textContent=km?km.toLocaleString('fr-FR')+' km':'0 km, je vois l’état du jour';$('km').setAttribute('aria-valuetext',km+' km');$('sol').style.setProperty('--x',-km*.12+'px');
+ $('jours').innerHTML=J.map((x,i)=>`<button type="button" class="pill" data-j="${i}" aria-pressed="${i===j}">${x}</button>`).join('')}
+const ui=()=>{roue();pins();lignes();tot()};
+const vise=k=>{on=k;pins();lignes();$('l-'+k).scrollIntoView({behavior:Q.calm?'auto':'smooth',block:'center'})};
+$('km').oninput=e=>{km=+e.target.value;ui()};
+$('pins').onclick=e=>{const g=e.target.closest('[data-o]');if(g)vise(g.dataset.o)};$('pins').onkeydown=e=>{const g=e.target.closest('[data-o]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();vise(g.dataset.o)}};
+$('lignes').onclick=e=>{const c=e.target.dataset.c,l=e.target.closest('[data-o]');if(c===undefined)return;const k=l.dataset.o;ch[k]=+c;on=k;$('fait').textContent='';pins();lignes();tot();$('l-'+k).querySelector(`[data-c="${c}"]`).focus({preventScroll:true})};
+$('jours').onclick=e=>{const i=e.target.dataset.j;if(i){j=+i;tot();$('jours').children[j].focus({preventScroll:true})}};
+$('f').onsubmit=e=>{e.preventDefault();const s=L.filter(pris);if(!s.length){$('fait').textContent='Acceptez au moins une ligne, ou appelez-nous.';return}
+ Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`Accord : ${s.map(o=>o.n.toLowerCase()).join(', ')}. ${Q.money(s.reduce((x,o)=>x+o.p,0))}. Dépôt ${J[j].toLowerCase()}. Reporté : ${L.filter(o=>o.p&&!pris(o)).map(o=>o.n.toLowerCase()).join(', ')||'rien'}`);e.target.reset();$('fait').innerHTML='Accord transmis, au prix du jour. <a href="#recu" style="color:inherit">Voir ce que reçoit le garage</a>'};
+Q.init({cle:'quadria-garage-v1',nom:'Garage Mistral',fictif:'un garage fictif',recuTitre:'Ce que le garage reçoit',recu:'Un accord écrit, ligne par ligne, et les travaux reportés à relancer plus tard.',leads:[['09:12','Lina B., 06 39 98 01 55','Accord : vidange et filtre. Dépôt jeudi, 8 h. Reporté : batterie'],['08:40','Sam R., 06 39 98 01 32','Accord : deux pneus avant. Dépôt demain, 8 h. Reporté : rien']],maj:ui});
+ui();
+}
+</script></body></html>

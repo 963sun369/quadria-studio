@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo artisan Quadria</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site de démonstration pour artisan, par Quadria Studio. On touche la pièce en panne sur une maison ouverte, on précise le problème et la fourchette de prix apparaît.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../demo-commun/base.css">
+<style>
+:root{--ft:"Bricolage Grotesque";--eau:#2f8fe0}
+#top{background:var(--ac);color:var(--ink);transition:background .7s,color .7s}
+#top.nuit{background:#10244a;color:#fff}#top.nuit nav .go{background:var(--ac);color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 clamp(20px,3vw,48px);padding:8px max(3vw,16px) 0;align-items:end}
+.vue{position:sticky;top:0;align-self:start;padding-bottom:20px}#m.zoom{border-radius:18px}
+#m{display:block;width:100%;height:auto;aspect-ratio:1000/620;max-height:calc(100vh - 150px)}
+#m .p{cursor:pointer}#m .p:focus{outline:none}#m .p:focus-visible .mur{stroke:#e8371f;stroke-width:9}
+#m .p:hover .mur{fill:#fff}#m text{font:700 19px "Bricolage Grotesque",system-ui,sans-serif;fill:#10244a;stroke:none;transition:opacity .3s}
+#m.zoom text{opacity:0}.mur{transition:fill .25s}
+#all{position:absolute;left:0;top:8px;background:#fff;color:var(--ink);border-color:var(--ink)}
+.goutte{animation:g 1.1s infinite ease-in}.goutte:nth-child(2){animation-delay:.36s}.goutte:nth-child(3){animation-delay:.72s}
+@keyframes g{0%{transform:translateY(0)}85%{opacity:1}100%{transform:translateY(var(--h));opacity:0}}
+.clin{animation:c 1.3s infinite steps(1)}@keyframes c{0%,100%{opacity:1}35%{opacity:.15}45%{opacity:1}60%{opacity:.2}}
+.monte{animation:mo 1.6s ease-out both;transform-box:fill-box;transform-origin:bottom}@keyframes mo{from{transform:scaleY(0)}}
+.pan{background:#fff;color:var(--ink);border-radius:18px 18px 0 0;padding:clamp(20px,2.4vw,34px);display:grid;gap:18px;align-content:start;min-height:min(620px,calc(100vh - 170px))}
+.pan h1{font-size:clamp(29px,3.1vw,46px)}.pan b{display:block;margin-bottom:8px}
+#prix{font-weight:800;font-size:clamp(34px,3.5vw,52px);line-height:1;letter-spacing:-.035em;display:block}
+.res{border-top:3px solid var(--ink);padding-top:16px;display:grid;gap:10px}
+.tip{background:#fff2c4;border-radius:10px;padding:12px 15px;font-size:16px}
+.stop{background:#c81e12;color:#fff;border-radius:12px;padding:20px;display:grid;gap:12px}.stop .go{background:#fff;color:#a5160c;font-size:20px}.stop p{font-size:17px}
+.liste{columns:2;column-gap:clamp(30px,5vw,80px);margin-top:28px}.liste section{break-inside:avoid;margin-bottom:26px}
+.liste button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:46px;align-items:center;border:0;border-top:1.5px solid var(--line);background:none;padding:6px 0;text-align:left}.liste button:hover{background:var(--soft)}.liste span:last-child{font-weight:700;white-space:nowrap}.liste h3{margin-bottom:8px}
+@media(max-width:900px){.hero{display:block;padding:0}.vue{padding:0 6px}#m text{display:none}.pan{min-height:0;padding:22px 16px 34px;border-radius:18px 18px 0 0}.liste{columns:1}}
+</style></head><body>
+<div id="q-top"></div>
+<div id="top"><nav><strong data-nom></strong><a href="#prix-tous">Tous les prix</a><a href="#recu">Côté artisan</a><a class="go" href="tel:+33465710018">04 65 71 00 18</a></nav>
+<main class="hero"><div class="vue"><svg id="m" viewBox="0 0 1000 620" role="group" aria-label="Plan de la maison, touchez une pièce">
+<g stroke="#10244a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M690 120V58h52v84" fill="#e8604a"/><path d="M112 204 500 34 888 204Z" fill="#e8604a"/><circle cx="500" cy="136" r="27" fill="#bfe3ff"/><path d="M500 109v54M473 136h54" fill="none"/>
+<path d="M20 572h960" fill="none" stroke-width="7"/>
+<g class="p" data-p="bains" tabindex="0" role="button" aria-label="Salle de bains"><rect class="mur" x="160" y="204" width="260" height="180" fill="#d3ecf5"/>
+<path d="M278 322h122v22q0 30-30 30h-62q-30 0-30-30Z" fill="#fff"/><path d="M390 322v-74h-34v14" fill="none"/><path d="M346 262h22" /><path d="M182 304h66v14q0 12-14 12h-38q-14 0-14-12Z" fill="#fff"/><path d="M215 330v52M215 304v-14h14" fill="none"/><rect x="188" y="222" width="54" height="50" rx="25" fill="#fff"/></g>
+<g class="p" data-p="chambre" tabindex="0" role="button" aria-label="Chambre"><rect class="mur" x="420" y="204" width="220" height="180" fill="#f5d9e4"/>
+<path d="M436 380v-52h132v52M436 350h132" fill="#fff"/><rect x="442" y="314" width="42" height="24" rx="8" fill="#ffc21a"/><rect x="586" y="318" width="42" height="56" fill="#fff"/><path d="M600 318v56M614 318v56"/><rect x="438" y="222" width="70" height="56" fill="#bfe3ff"/><path d="M473 222v56"/></g>
+<g class="p" data-p="wc" tabindex="0" role="button" aria-label="WC"><rect class="mur" x="640" y="204" width="200" height="180" fill="#dff0d0"/>
+<rect x="700" y="268" width="66" height="50" rx="5" fill="#fff"/><path d="M692 322h82q0 34-28 38v20h-26v-20q-28-4-28-38Z" fill="#fff"/><path d="M724 258h18"/><circle cx="806" cy="308" r="13" fill="#fff"/></g>
+<g class="p" data-p="chaufferie" tabindex="0" role="button" aria-label="Chaufferie"><rect class="mur" x="160" y="386" width="170" height="184" fill="#ffd9b0"/>
+<rect x="184" y="428" width="62" height="92" rx="5" fill="#fff"/><circle cx="215" cy="456" r="13" fill="#ffc21a"/><path d="M200 520v48M230 520v48M215 428v-40" fill="none"/><rect x="268" y="436" width="44" height="106" rx="20" fill="#fff"/><path d="M290 542v26" /></g>
+<g class="p" data-p="cuisine" tabindex="0" role="button" aria-label="Cuisine"><rect class="mur" x="330" y="386" width="230" height="184" fill="#fff0bd"/>
+<rect x="346" y="496" width="148" height="72" fill="#fff"/><path d="M420 496v72M338 496h164"/><path d="M384 496v-32q0-12 12-12t12 12v6" fill="none"/><rect x="508" y="440" width="42" height="128" rx="4" fill="#fff"/><path d="M508 484h42"/><rect x="446" y="464" width="22" height="20" rx="4" fill="#fff"/><path d="M350 412h108v26H350Z" fill="#fff"/></g>
+<g class="p" data-p="sejour" tabindex="0" role="button" aria-label="Séjour"><rect class="mur" x="560" y="386" width="180" height="184" fill="#d9d6f7"/>
+<path d="M578 528q0-34 24-34h60q24 0 24 34v26H578Z" fill="#e8604a"/><path d="M586 554v14M678 554v14"/><path d="M712 568V452M696 452h32l-8-26h-16Z" fill="#ffc21a"/><path d="M632 388v22M616 426q0-16 16-16t16 16Z" fill="#ffc21a"/></g>
+<g class="p" data-p="entree" tabindex="0" role="button" aria-label="Entrée"><rect class="mur" x="740" y="386" width="100" height="184" fill="#cfeadf"/>
+<rect x="772" y="446" width="56" height="122" fill="#2f6fb5"/><circle cx="783" cy="512" r="5" fill="#ffc21a"/><rect x="746" y="438" width="20" height="40" rx="3" fill="#fff"/><path d="M752 450h8M752 458h8M752 466h8" stroke-width="3"/></g>
+</g>
+<g text-anchor="middle"><text x="332" y="232">Salle de bains</text><text x="576" y="236">Chambre</text><text x="740" y="236">WC</text><text x="246" y="414">Chaufferie</text><text x="506" y="414">Cuisine</text><text x="690" y="414" >Séjour</text><text x="790" y="414">Entrée</text></g>
+<g id="fx" style="pointer-events:none"></g></svg>
+<button class="pill" id="all" hidden>Toute la maison</button></div>
+<div class="pan" id="pan"><h1 id="titre">Où est la panne ?</h1><p id="intro">Touchez la pièce. Vous précisez le problème, et vous voyez la fourchette de prix avant d’appeler.</p>
+<div class="row" id="pieces" role="group" aria-label="Pièces"></div>
+<div id="b1" hidden><b>Que se passe-t-il ?</b><div class="row" id="pannes"></div></div>
+<div id="b2" hidden><b>Pour quand ?</b><div class="row" id="quand"></div></div>
+<div class="res" id="res" hidden><span id="prix" aria-live="polite"></span><p id="det"></p><p class="tip" id="tip"></p>
+<form class="ask" id="f"><label>Votre prénom<input id="fn" required maxlength="30" autocomplete="given-name"></label><label>Votre téléphone<input id="ft" type="tel" required maxlength="20" autocomplete="tel"></label><button class="go" id="ok">Demander le passage</button></form><p id="fait" role="status"></p></div>
+<div class="stop" id="stop" hidden role="alert"></div></div></main></div>
+<section class="band" id="prix-tous"><div class="in"><h2>Tous les prix, sans appeler</h2><p class="lead">Déplacement compris, en journée et en semaine. Touchez une ligne pour l’ouvrir dans la maison.</p><div class="liste" id="liste"></div><small>Fourchettes d’exemple. Chaque artisan y met sa propre grille.</small></div></section>
+<section class="band" id="recu" style="background:var(--soft)"></section><footer class="band" id="pied"></footer>
+<script src="../demo-commun/base.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// nom, cadre [x,y,l,h], pannes : [nom, mini, maxi, durée, effet, x, y, en attendant]
+const EAU='Fermez le robinet d’arrêt de l’appareil, ou l’arrivée d’eau générale.',COUR='Coupez le circuit au tableau et n’y touchez plus.';
+const P={
+bains:['Salle de bains',[160,204,260,180],[['Fuite sous le lavabo',90,160,'1 h','eau',215,334,EAU],['Baignoire bouchée',110,220,'1 h 30','monte',339,352,'N’utilisez plus la baignoire et évitez les produits déboucheurs.'],['Plus d’eau chaude',120,320,'1 à 2 h','froid',0,0,'Vérifiez si le disjoncteur du chauffe-eau a sauté.']]],
+wc:['WC',[640,204,200,180],[['Chasse qui coule sans arrêt',80,150,'45 min','eau',733,320,'Fermez le petit robinet à côté du réservoir.'],['WC bouchés',110,240,'1 h','monte',733,340,'Ne tirez plus la chasse.']]],
+chambre:['Chambre',[420,204,220,180],[['Prise sans courant',85,170,'1 h','noir',0,0,COUR],['Radiateur froid',90,190,'1 h','froid',0,0,'Vérifiez que le robinet du radiateur est ouvert.']]],
+chaufferie:['Chaufferie',[160,386,170,184],[['Chaudière arrêtée',120,350,'1 à 2 h','froid',0,0,'Notez le code affiché sur la chaudière, il nous fait gagner du temps.'],['Chauffe-eau qui coule',130,290,'1 h 30','eau',290,546,EAU],['Odeur de gaz',0,0,'','gaz',215,456,'']]],
+cuisine:['Cuisine',[330,386,230,184],[['Évier bouché',95,190,'1 h','monte',384,494,'N’utilisez plus l’évier et évitez les produits déboucheurs.'],['Robinet qui fuit',85,180,'1 h','eau',408,474,EAU],['Prise noircie',95,210,'1 h','feu',457,474,COUR]]],
+sejour:['Séjour',[560,386,180,184],[['Lumière qui clignote',85,190,'1 h','clin',632,424,COUR],['Ajouter une prise',110,230,'2 h','rien',0,0,'Repérez l’endroit voulu et la prise la plus proche.']]],
+entree:['Entrée',[740,386,100,184],[['Porte claquée',90,180,'45 min','feu',783,512,'Préparez une pièce d’identité, elle vous sera demandée.'],['Serrure bloquée',120,290,'1 h','feu',783,512,'Ne forcez pas la clé.'],['Le disjoncteur saute',90,220,'1 h','noir',0,0,'Débranchez les appareils un par un avant de réenclencher.']]]};
+const T=[['Cette semaine',1],['Aujourd’hui',1.2],['Nuit ou dimanche',1.6]];
+let p='',n=-1,t=0,vb=[0,0,1000,620],raf=0;
+const svg=$('m'),r5=x=>Math.round(x/5)*5,rng=(a,k)=>Q.money(r5(a[1]*k))+' à '+Q.money(r5(a[2]*k));
+function cam(to){cancelAnimationFrame(raf);const a=vb.slice(),s=performance.now();if(Q.calm){vb=to;svg.setAttribute('viewBox',vb.join(' '));return}
+ const st=now=>{const u=Math.min(1,(now-s)/750),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;vb=a.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.join(' '));if(u<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+function box(k){const[x,y,w,h]=P[k][1],W=Math.max(w*1.35,h*1.35/.62),H=W*.62;return[x+w/2-W/2,y+h/2-H/2,W,H]}
+function fx(){const g=$('fx');g.innerHTML='';if(n<0)return;const[x,y,w,h]=P[p][1],a=P[p][2][n],[,,,,e,X,Y]=a,sol=y+h-6,I='#10244a';
+ g.innerHTML=e==='eau'?`<ellipse class="monte" cx="${X}" cy="${sol}" rx="46" ry="8" fill="#2f8fe0"/><g>${[0,1,2].map(()=>`<circle class="goutte" style="--h:${sol-Y}px" cx="${X}" cy="${Y}" r="6" fill="#2f8fe0"/>`).join('')}</g>`
+ :e==='monte'?`<rect class="monte" x="${X-34}" y="${Y-20}" width="68" height="${20}" rx="4" fill="#2f8fe0"/><rect class="monte" x="${x+4}" y="${sol-13}" width="${w-8}" height="17" fill="#2f8fe0" opacity=".75"/>`
+ :e==='froid'?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#4aa3ff" opacity=".34"/><g stroke="#fff" stroke-width="5" stroke-linecap="round">${[[.24,.3],[.72,.26],[.5,.55]].map(([a,b])=>[0,60,120].map(d=>`<path d="M-13 0H13" transform="translate(${x+w*a} ${y+h*b}) rotate(${d})"/>`).join('')).join('')}</g>`
+ :e==='noir'?`<rect class="clin" x="${x}" y="${y}" width="${w}" height="${h}" fill="${I}" opacity=".7"/>`
+ :e==='clin'?`<path class="clin" d="M${X-14} ${Y+4}h28l48 ${sol-Y-4}h-124Z" fill="#ffe27a" opacity=".85"/>`
+ :e==='feu'?`<path class="clin" transform="translate(${X} ${Y})" d="M0-26 7-9 25-13 13 2 24 17 6 12 0 28-6 12-24 17-13 2-25-13-7-9Z" fill="#e8371f" stroke="${I}" stroke-width="4"/>`
+ :e==='gaz'?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c81e12" opacity=".55"/>`:''}
+function ui(){const R=P[p],a=R&&R[2][n],gaz=a&&!a[1];
+ $('pieces').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pill" data-p="${k}" aria-pressed="${k===p}">${v[0]}</button>`).join('');
+ $('titre').textContent=R?R[0]:'Où est la panne ?';$('intro').hidden=!!R;$('all').hidden=!R;svg.classList.toggle('zoom',!!R);
+ $('b1').hidden=!R;if(R)$('pannes').innerHTML=R[2].map((x,i)=>`<button class="pill" data-n="${i}" aria-pressed="${i===n}">${x[0]}</button>`).join('');
+ $('b2').hidden=$('res').hidden=!a||gaz;$('stop').hidden=!gaz;$('quand').innerHTML=T.map((x,i)=>`<button class="pill" data-t="${i}" aria-pressed="${i===t}">${x[0]}</button>`).join('');
+ $('top').classList.toggle('nuit',t===2&&!!a&&!gaz);
+ if(gaz){const f=!Q.dh();$('stop').innerHTML=`<h3>Sortez, puis appelez depuis l’extérieur</h3><p>N’allumez rien, n’éteignez rien, pas de flamme. Ouvrez les fenêtres si c’est sur votre chemin.</p><a class="go" href="tel:${f?'0800473333':'15'}">${f?'Urgence gaz : 0 800 47 33 33':'Protection civile : 15'}</a><p>Pas de prix ici : ce n’est pas une demande de rendez-vous.</p>`}
+ else if(a){$('prix').textContent=rng(a,T[t][1]);$('det').textContent=`${a[0]}, ${T[t][0].toLowerCase()}. Environ ${a[3]} sur place, déplacement compris. Au-delà du maximum, on vous demande votre accord avant de continuer.`;$('tip').innerHTML='<strong>En attendant.</strong> '+a[7]}
+ fx()}
+function piece(k,m=-1){p=k;n=m;$('fait').textContent='';if(m<0)t=0;ui();cam(k?box(k):[0,0,1000,620])}
+function liste(){$('liste').innerHTML=Object.entries(P).map(([k,v])=>`<section><h3>${v[0]}</h3>${v[2].map((a,i)=>a[1]?`<button data-k="${k}" data-i="${i}"><span>${a[0]}</span><span>${rng(a,1)}</span></button>`:'').join('')}</section>`).join('')}
+svg.onclick=e=>{const g=e.target.closest('.p');if(g&&g.dataset.p!==p)piece(g.dataset.p)};svg.onkeydown=e=>{const g=e.target.closest('.p');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();piece(g.dataset.p)}};
+const foc=(id,s)=>$(id).querySelector(s)?.focus({preventScroll:true});
+$('pieces').onclick=e=>{const k=e.target.dataset.p;if(k){piece(k);foc('pieces',`[data-p=${k}]`);if(innerWidth<901)$('top').scrollIntoView({behavior:Q.calm?'auto':'smooth'})}};
+$('pannes').onclick=e=>{const i=e.target.dataset.n;if(i){n=+i;$('fait').textContent='';ui();foc('pannes',`[data-n="${i}"]`)}};
+$('quand').onclick=e=>{const i=e.target.dataset.t;if(i){t=+i;ui();foc('quand',`[data-t="${i}"]`)}};
+$('all').onclick=()=>piece('');
+$('liste').onclick=e=>{const b=e.target.closest('[data-k]');if(b){piece(b.dataset.k,+b.dataset.i);$('top').scrollIntoView({behavior:Q.calm?'auto':'smooth'})}};
+$('f').onsubmit=e=>{e.preventDefault();const a=P[p][2][n];Q.lead($('fn').value.trim()+', '+$('ft').value.trim(),`${P[p][0]} : ${a[0].toLowerCase()}. ${T[t][0]}. Annoncé ${rng(a,T[t][1])}`);e.target.reset();$('fait').innerHTML='C’est noté. <a href="#recu" style="color:inherit">Voir ce que reçoit l’artisan</a>'};
+Q.init({cle:'quadria-artisan-v1',nom:'Atelier Barral',fictif:'un artisan fictif',recuTitre:'Ce que l’artisan reçoit',recu:'La pièce, la panne, l’urgence et le prix annoncé. Il sait quoi mettre dans le camion avant de partir.',leads:[['09:12','Lina B., 06 39 98 01 55','WC : wc bouchés. Aujourd’hui'],['08:40','Sam R., 06 39 98 01 32','Séjour : ajouter une prise. Cette semaine']],maj:()=>{liste();ui()}});
+liste();ui();
+}
+</script></body></html>
