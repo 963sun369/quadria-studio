@@ -64,8 +64,9 @@ footer .logo img{height:56px}
 .nav-links a:hover{color:var(--ink)}
 .nav-links .btn{padding:12px 20px;font-size:15px;color:#fff}
 @media(max-width:820px){.nav-links a:not(.btn){display:none}.nav-links{gap:10px}.nav-links .btn{padding:10px 14px;font-size:14px}}
+.retour-lang{background:var(--ink);color:#fff;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;align-items:center;font:600 15px var(--body)}.retour-lang a{color:#fff;border:1.5px solid #fff;border-radius:999px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 .site-lang select{font:600 14px var(--body);color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:999px;padding:9px 12px;cursor:pointer;max-width:150px}
-@media(max-width:480px){.nav-links .btn{display:none}.site-lang select{max-width:140px}}
+@media(max-width:480px){.retour-lang{padding:8px;gap:6px;font-size:14px}.retour-lang a{padding:0 12px}.nav-links .btn{display:none}.site-lang select{max-width:140px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 [dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .btn,[dir=rtl] summary,[dir=rtl] .price,[dir=rtl] .result-num{font-family:"IBM Plex Sans Arabic",var(--body);letter-spacing:0}
 [dir=rtl] summary{padding:24px 0 24px 40px}[dir=rtl] summary::after{right:auto;left:4px}
@@ -270,9 +271,9 @@ dialog .btn{margin-top:16px}
       <a href="#metiers">Métiers</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#faq">Questions</a>
-      <label class="site-lang"><span class="sr">Langue</span><select id="site-lang" aria-label="Langue du site / Language">
-        <option value="fr">🌐 Français</option><option value="en">English</option><option value="es">Español</option><option value="ar">العربية</option>
-        <optgroup label="Traduction automatique / Auto-translate"><option value="g:de">Deutsch</option><option value="g:it">Italiano</option><option value="g:pt">Português</option><option value="g:nl">Nederlands</option><option value="g:tr">Türkçe</option><option value="g:ru">Русский</option><option value="g:zh-CN">中文</option><option value="g:pl">Polski</option><option value="g:ro">Română</option><option value="g:el">Ελληνικά</option><option value="g:uk">Українська</option><option value="g:hi">हिन्दी</option><option value="g:ja">日本語</option><option value="g:ko">한국어</option><option value="g:sv">Svenska</option><option value="g:vi">Tiếng Việt</option><option value="g:id">Bahasa Indonesia</option></optgroup>
+      <label class="site-lang"><span class="sr">Langue</span><select id="site-lang" class="notranslate" translate="no" aria-label="Langue du site / Language">
+        <option class="notranslate" translate="no" value="fr">🌐 Français</option><option class="notranslate" translate="no" value="en">English</option><option class="notranslate" translate="no" value="es">Español</option><option class="notranslate" translate="no" value="ar">العربية</option>
+        <optgroup class="notranslate" translate="no" label="Traduction automatique / Auto-translate"><option class="notranslate" translate="no" value="g:de">Deutsch</option><option class="notranslate" translate="no" value="g:it">Italiano</option><option class="notranslate" translate="no" value="g:pt">Português</option><option class="notranslate" translate="no" value="g:nl">Nederlands</option><option class="notranslate" translate="no" value="g:tr">Türkçe</option><option class="notranslate" translate="no" value="g:ru">Русский</option><option class="notranslate" translate="no" value="g:zh-CN">中文</option><option class="notranslate" translate="no" value="g:pl">Polski</option><option class="notranslate" translate="no" value="g:ro">Română</option><option class="notranslate" translate="no" value="g:el">Ελληνικά</option><option class="notranslate" translate="no" value="g:uk">Українська</option><option class="notranslate" translate="no" value="g:hi">हिन्दी</option><option class="notranslate" translate="no" value="g:ja">日本語</option><option class="notranslate" translate="no" value="g:ko">한국어</option><option class="notranslate" translate="no" value="g:sv">Svenska</option><option class="notranslate" translate="no" value="g:vi">Tiếng Việt</option><option class="notranslate" translate="no" value="g:id">Bahasa Indonesia</option></optgroup>
       </select></label>
       <a class="btn btn-primary" href="https://calendly.com/slaoui-aymar/audit-express-quadria-15-min" target="_blank" rel="noopener">Réserver une démo</a>
     </div>
@@ -304,7 +305,7 @@ dialog .btn{margin-top:16px}
 
     <div class="phone-col">
       <div class="langs-head">🌐 Rejouez la démo en 12 langues</div>
-      <div class="langs" role="group" aria-label="Langue de la conversation">
+      <div class="langs notranslate" translate="no" role="group" aria-label="Langue de la conversation">
         <button type="button" data-lang="fr" aria-pressed="true">Français</button>
         <button type="button" data-lang="da" aria-pressed="false">Darija</button>
         <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
@@ -601,9 +602,17 @@ function applyLang(l){
  
  if(CONV[l==='ar'?'ar':l]){document.querySelectorAll('.langs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));play(l)}
 }
+// Page traduite par Google : elle vit sur translate.goog, le retour passe toujours par l'adresse d'origine
+const TRAD=/\.translate\.goog$/.test(location.hostname),retour=l=>'https://quadria.studio/?lang='+l;
 document.getElementById('site-lang').addEventListener('change',e=>{const v=e.target.value;
- if(v.startsWith('g:')){const tl=v.slice(2);location.href='https://quadria-studio.translate.goog/?_x_tr_sl=fr&_x_tr_tl='+tl+'&_x_tr_hl='+tl;return}
+ if(v.startsWith('g:')){const tl=v.slice(2);location.href='https://quadria-studio.translate.goog/?_x_tr_sl=fr&_x_tr_tl='+tl+'&_x_tr_hl='+(navigator.language||'fr').slice(0,2);return}
+ if(TRAD){location.href=retour(v);return}
  applyLang(v)});
+if(TRAD){
+ document.getElementById('site-lang').value='g:'+(new URLSearchParams(location.search).get('_x_tr_tl')||'');
+ const b=document.createElement('div');b.className='retour-lang notranslate';b.translate=false;b.dir='ltr';
+ for(const [l,t] of [['fr','Français'],['en','English'],['es','Español'],['ar','العربية']]){const a=document.createElement('a');a.textContent=t;a.lang=l;a.href=retour(l);a.onclick=e=>{e.preventDefault();location.href=retour(l)};b.append(a)}
+ document.body.prepend(b)}
 
 // Nav border on scroll
 const nav=document.getElementById('nav');
@@ -735,7 +744,7 @@ fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 
 // Initial language: ?lang= then saved choice
-(()=>{let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('q_lang')}catch(e){}}if(l&&LIDX[l]!==undefined)applyLang(l)})();
+(()=>{if(TRAD)return;let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('q_lang')}catch(e){}}if(l&&LIDX[l]!==undefined)applyLang(l)})();
 </script>
 </body>
 </html>
